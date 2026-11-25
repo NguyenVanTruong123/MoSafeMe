@@ -14,7 +14,7 @@ apps/extension    (chưa tạo) WXT + React, Chrome Manifest V3
 
 - TypeScript chế độ strict ở mọi nơi. Không dùng `any`.
 - Web: Next.js 15 (không dùng 16 vì Amplify chưa xác nhận hỗ trợ), Tailwind.
-- Gọi AI: AI SDK (`ai`) với provider Amazon Bedrock hoặc Anthropic, chọn qua biến môi trường `AI_PROVIDER` và `MODEL_ID`. Không ghi cứng tên model.
+- Gọi AI: AI SDK (`ai`) với provider DeepSeek hoặc Amazon Bedrock, chọn qua biến môi trường `AI_PROVIDER` và `MODEL_ID`. Cần Node 22 trở lên. Không ghi cứng tên model.
 - Kết quả AI luôn kiểm tra lại bằng zod, kể cả khi dùng chế độ đầu ra có khuôn.
 - URL: tldts, chuẩn hoá ký tự giả dạng (Unicode TR39), Google Safe Browsing, RDAP.
 - QR: zxing-wasm làm chính, jsQR dự phòng, giải mã phía trình duyệt.

@@ -33,6 +33,15 @@ export function levelFromSystemEvidence(evidence: readonly Evidence[]): RiskLeve
   return evidence.length > 0 ? "caution" : "no_signal";
 }
 
+/** Câu thay cho lời của AI khi mức cuối cùng làm lời đó sai hoặc dễ hiểu nhầm. */
+export const NO_SIGNAL_SUMMARY =
+  "Chưa thấy dấu hiệu lừa đảo trong đoạn này. Điều đó không bảo đảm là không có rủi ro.";
+export const SYSTEM_RAISED_SUMMARY = "Kiểm tra đường link phát hiện dấu hiệu đáng ngờ. Xem bằng chứng bên dưới.";
+const SYSTEM_RAISED_ACTIONS = [
+  "Không bấm vào đường link, không nhập thông tin hay mã OTP.",
+  "Tự mở ứng dụng hoặc trang chính thức để kiểm tra.",
+];
+
 function clampScore(score: number, level: RiskLevel): number {
   const { min, max } = SCORE_RANGE[level];
   return Math.min(Math.max(score, min), max);
@@ -61,21 +70,28 @@ export function finalizeAnalysis(
   }
 
   const proposed = parsed.data;
-  const aiEvidence = filterValidEvidence(sourceText, proposed.evidence, knownKnowledgeIds);
+  // "verified" chỉ được đến từ `systemEvidence`; AI tự nhận là đã kiểm chứng thì bỏ.
+  const unverified = proposed.evidence.filter((e) => e.level !== "verified");
+  const aiEvidence = filterValidEvidence(sourceText, unverified, knownKnowledgeIds);
   const evidence = [...systemEvidence, ...aiEvidence];
   const target = maxLevel(proposed.level, levelFromSystemEvidence(systemEvidence));
   const level = capRiskLevel(target, evidence);
 
+  const raisedBySystem = LEVEL_RANK[level] > LEVEL_RANK[proposed.level];
+  const result: AnalysisResult = { ...proposed, level, score: clampScore(proposed.score, level), evidence };
+  if (level === "no_signal") {
+    result.summary = NO_SIGNAL_SUMMARY;
+    delete result.scamType;
+  } else if (raisedBySystem) {
+    result.summary = SYSTEM_RAISED_SUMMARY;
+    result.actions = [...SYSTEM_RAISED_ACTIONS];
+  }
+
   return {
     ok: true,
-    result: {
-      ...proposed,
-      level,
-      score: clampScore(proposed.score, level),
-      evidence,
-    },
+    result,
     downgraded: LEVEL_RANK[level] < LEVEL_RANK[proposed.level],
-    raisedBySystem: LEVEL_RANK[level] > LEVEL_RANK[proposed.level],
+    raisedBySystem,
     droppedEvidence: proposed.evidence.length - aiEvidence.length,
   };
 }

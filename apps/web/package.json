@@ -10,7 +10,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@ai-sdk/amazon-bedrock": "^5.0.147",
+    "@ai-sdk/deepseek": "^3.0.89",
     "@scamlens/core": "*",
+    "ai": "^7.0.181",
     "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",

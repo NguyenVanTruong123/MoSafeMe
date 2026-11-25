@@ -1,4 +1,4 @@
-import type { Evidence, EvidenceLevel, RiskLevel } from "@scamlens/core";
+import { GOOGLE_ADVISORY_NAME, type Evidence, type EvidenceLevel, type RiskLevel } from "@scamlens/core";
 import type { AnalyzeResponse } from "@/lib/api-contract";
 
 const RISK_STYLE: Record<RiskLevel, { label: string; badge: string; bar: string }> = {
@@ -21,8 +21,9 @@ type Props = {
 
 export function ResultPanel({ analyzedText, response }: Props) {
   const { result, downgraded, raisedBySystem, droppedEvidence, redactedCount, checkedLinks } = response;
+  const { aiModel, safeBrowsing } = response;
+  const hasGoogleEvidence = result.evidence.some((e) => e.source?.name === GOOGLE_ADVISORY_NAME);
   const risk = RISK_STYLE[result.level];
-  const hasNotes = downgraded || raisedBySystem || droppedEvidence > 0 || redactedCount > 0 || checkedLinks > 0;
 
   return (
     <div className="flex flex-col gap-4">
@@ -40,9 +41,19 @@ export function ResultPanel({ analyzedText, response }: Props) {
       {result.scamType && <p className="text-sm font-semibold">{result.scamType}</p>}
       <p className="text-[15px] leading-relaxed">{result.summary}</p>
 
-      {hasNotes && (
-        <div className="flex flex-col gap-1 rounded-lg bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-600 ring-1 ring-slate-200">
+      {aiModel === null && (
+        <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200" role="status">
+          AI đang không phản hồi nên phần lời lẽ <b>chưa được phân tích</b>. Kết quả dưới đây chỉ dựa trên đường link.
+        </p>
+      )}
+
+      <div className="flex flex-col gap-1 rounded-lg bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-600 ring-1 ring-slate-200">
           {checkedLinks > 0 && <p>Đã kiểm tra {checkedLinks} đường link trong đoạn này.</p>}
+          {safeBrowsing === "checked" && <p>Đã tra cứu các link với Google Safe Browsing.</p>}
+          {(safeBrowsing === "unavailable" || safeBrowsing === "not_configured") && checkedLinks > 0 && (
+            <p>Chưa tra cứu được với Google Safe Browsing.</p>
+          )}
+          {aiModel !== null && <p>Lời lẽ được phân tích bởi AI ({aiModel}). AI có thể nhận định sai.</p>}
           {redactedCount > 0 && (
             <p>Đã che {redactedCount} thông tin nhạy cảm (số thẻ, OTP, số điện thoại…) trước khi gửi cho AI.</p>
           )}
@@ -54,7 +65,6 @@ export function ResultPanel({ analyzedText, response }: Props) {
             </p>
           )}
         </div>
-      )}
 
       {result.evidence.length > 0 && (
         <section>
@@ -65,6 +75,13 @@ export function ResultPanel({ analyzedText, response }: Props) {
             ))}
           </ul>
         </section>
+      )}
+
+      {hasGoogleEvidence && (
+        <p className="text-xs leading-relaxed text-slate-500">
+          Google cố gắng cung cấp thông tin chính xác và mới nhất về trang không an toàn, nhưng không bảo đảm đầy đủ
+          và không có sai sót: có thể có trang rủi ro chưa được nhận diện, hoặc trang bị nhận diện nhầm.
+        </p>
       )}
 
       {result.clarifyingQuestions.length > 0 && (

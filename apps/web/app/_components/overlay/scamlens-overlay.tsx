@@ -116,13 +116,6 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
           key={win.id}
           anchor={win.anchor}
           onClose={close}
-          badge={
-            win.status.kind === "done" && !win.status.response.mock ? null : (
-            <span className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-amber-200">
-              AI giả lập
-            </span>
-            )
-          }
         >
           <WindowBody state={win} />
         </FloatingWindow>

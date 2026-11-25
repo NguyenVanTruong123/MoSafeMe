@@ -2,7 +2,7 @@
 
 Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoMo Tech Contest. Bôi đen một đoạn tin nhắn hoặc bài đăng, bấm vào chấm đỏ nhỏ ở cuối đoạn, ScamLens VN cho biết mức rủi ro kèm **bằng chứng có thể kiểm tra**.
 
-> Trạng thái: đang phát triển. Phần phân tích nội dung hiện dùng **AI giả lập**; phần che dữ liệu và kiểm tra link đã chạy thật.
+> Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI. Chưa có: kho tri thức có nguồn, tiện ích trình duyệt, đọc ảnh và mã QR.
 
 ## Nguyên tắc bằng chứng
 
@@ -10,7 +10,11 @@ Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoM
 - Chỉ kết luận **Nguy hiểm** khi có ít nhất một bằng chứng mạnh (đã kiểm chứng hoặc theo tri thức).
 - Trích dẫn của AI phải khớp nguyên văn văn bản; không khớp thì bị loại.
 - Không bao giờ nói "an toàn", chỉ nói "chưa thấy dấu hiệu".
+- Bằng chứng "Đã kiểm chứng" chỉ do code tự đo; AI không thể tự gắn mức này.
 - Che số thẻ, OTP, CCCD, số điện thoại, số tài khoản trước khi gửi cho AI. Không lưu nội dung người dùng.
+- Dữ liệu gửi ra ngoài: văn bản đã che tới nhà cung cấp AI (DeepSeek có máy chủ tại Trung Quốc); các đường link tới Google Safe Browsing.
+
+Cảnh báo từ danh sách của Google mang tính nghi ngờ: [Advisory provided by Google](https://developers.google.com/safe-browsing/v4/advisory). Google không bảo đảm danh sách đầy đủ hay không có sai sót. API này chỉ dành cho mục đích phi thương mại.
 
 ## Cấu trúc
 
@@ -20,6 +24,16 @@ apps/web        Next.js 15: trang demo (mạng xã hội giả lập) và API /a
 ```
 
 ## Chạy thử
+
+Cần Node 22 trở lên. Tạo file `apps/web/.env.local` (đã được git bỏ qua, không đưa key lên git):
+
+| Biến | Ý nghĩa |
+|---|---|
+| `AI_PROVIDER` | `deepseek` hoặc `bedrock` |
+| `MODEL_ID` | Mã model của nhà cung cấp |
+| `DEEPSEEK_API_KEY` | Khi dùng DeepSeek |
+| `BEDROCK_API_KEY`, `BEDROCK_REGION` | Khi dùng Bedrock |
+| `SAFE_BROWSING_API_KEY` | Tra cứu Google Safe Browsing |
 
 ```bash
 npm install
@@ -37,12 +51,20 @@ npm test        # test đơn vị của packages/core
 | zod | 4 | MIT | Kiểm tra dữ liệu, kết quả AI |
 | tldts | 7 | MIT | Tách tên miền theo danh sách hậu tố công khai |
 | punycode | 2 | MIT | Đổi tên miền quốc tế sang Unicode |
+| AI SDK (`ai`) | 7 | Apache-2.0 | Gọi model, đầu ra có khuôn |
+| @ai-sdk/deepseek | 3 | Apache-2.0 | Kết nối DeepSeek |
+| @ai-sdk/amazon-bedrock | 5 | Apache-2.0 | Kết nối Amazon Bedrock |
 | Vitest | 5 | MIT | Test đơn vị |
 | TypeScript | 5.9 | Apache-2.0 | Ngôn ngữ |
 | ESLint | 9 | MIT | Kiểm tra mã |
 | Be Vietnam Pro (Google Fonts) | | SIL OFL 1.1 | Phông chữ |
 
+## Dịch vụ và model AI trong sản phẩm
+
+- DeepSeek, model `deepseek-flash`: phân tích lời lẽ.
+- Google Safe Browsing API v5: tra cứu đường link.
+
 ## Công cụ AI đã dùng khi phát triển
 
-- **Claude Code** (Anthropic), model Claude Opus 5.5: lập kế hoạch, viết và review mã, chạy test.
+- **Claude Code** (Anthropic), model Claude Opus 5.5 và Claude Sonnet 5.5: lập kế hoạch, viết và review mã, chạy test.
 - **Antigravity CLI (agy)**, model gemini-4-hydrogen-high: viết module phân tích link (`packages/core/src/url`), đã được review và bổ sung test.

@@ -19,8 +19,10 @@ export const AnalyzeResponseSchema = z.object({
   redactedCount: z.number().int().min(0),
   /** Số link tìm thấy và đã kiểm tra. */
   checkedLinks: z.number().int().min(0),
-  /** true khi kết quả đến từ AI giả lập, để giao diện ghi rõ. */
-  mock: z.boolean(),
+  /** Model đã đọc nội dung; null khi AI lỗi và kết quả chỉ dựa trên kiểm tra link. */
+  aiModel: z.string().nullable(),
+  /** Trạng thái tra cứu Google Safe Browsing. */
+  safeBrowsing: z.enum(["checked", "unavailable", "not_configured", "no_links"]),
 });
 export type AnalyzeResponse = z.infer<typeof AnalyzeResponseSchema>;
 

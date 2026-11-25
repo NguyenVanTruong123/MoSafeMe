@@ -92,3 +92,26 @@ describe("finalizeAnalysis", () => {
     expect(finalizeAnalysis(TEXT, "not json", KB).ok).toBe(false);
   });
 });
+
+describe("finalizeAnalysis: lời của AI không được mâu thuẫn kết luận", () => {
+  const raw = {
+    level: "no_signal",
+    score: 0,
+    summary: "Link này an toàn.",
+    evidence: [{ level: "verified", reason: "Đã kiểm chứng" }],
+    clarifyingQuestions: [],
+    actions: ["Cứ bấm vào."],
+  };
+
+  it("bỏ bằng chứng verified do AI tự nhận và thay câu tóm tắt khi chưa thấy dấu hiệu", () => {
+    const out = finalizeAnalysis("abc", raw, new Set());
+    expect(out.ok && out.result.evidence).toEqual([]);
+    expect(out.ok && out.result.summary).not.toContain("Link này an toàn");
+  });
+
+  it("hệ thống nâng mức thì thay tóm tắt và lời khuyên của AI", () => {
+    const out = finalizeAnalysis("abc", raw, new Set(), [{ level: "verified", reason: "Tên miền giả" }]);
+    expect(out.ok && out.result.level).toBe("danger");
+    expect(out.ok && out.result.actions).not.toContain("Cứ bấm vào.");
+  });
+});
