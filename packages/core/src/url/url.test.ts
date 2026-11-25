@@ -4,6 +4,19 @@ import { findOfficialBrand } from "./brands";
 import { hasMixedScripts, toSkeleton } from "./confusables";
 import { extractUrls } from "./extract";
 
+describe("extractUrls: không nhận nhầm chữ thường", () => {
+  it("bỏ chỗ thiếu dấu cách và tên tệp", () => {
+    expect(extractUrls("xong rồi.Me đi chợ")).toEqual([]);
+    expect(extractUrls("gửi file bao-cao.zip cho anh")).toEqual([]);
+  });
+  it("vẫn bắt tên miền giả có dấu và link .zip không phải tên tệp", () => {
+    expect(extractUrls("vào mômo.vn")).toHaveLength(1);
+    expect(extractUrls("Vào Momo-vn.Top ngay")).toHaveLength(1);
+    expect(extractUrls("tải tại cap-nhat.zip")).toHaveLength(1);
+    expect(extractUrls("file ở http://bao-cao.zip")).toHaveLength(1);
+  });
+});
+
 describe("toSkeleton", () => {
   it("chuẩn hoá ký tự Cyrillic và Greek sang Latin", () => {
     expect(toSkeleton("m\u043Emo")).toBe("momo");

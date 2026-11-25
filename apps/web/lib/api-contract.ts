@@ -5,8 +5,19 @@ import { z } from "zod";
 export const MAX_TEXT_LENGTH = 4000;
 export const MIN_TEXT_LENGTH = 5;
 
+export const MAX_LINKS = 20;
+const MAX_HREF_LENGTH = 2000;
+
+export const LinkTargetSchema = z.object({
+  /** Chữ người đọc thấy. */
+  text: z.string().max(500),
+  /** Địa chỉ thật khi bấm. */
+  href: z.string().max(MAX_HREF_LENGTH),
+});
+
 export const AnalyzeRequestSchema = z.object({
   text: z.string().trim().min(MIN_TEXT_LENGTH).max(MAX_TEXT_LENGTH),
+  links: z.array(LinkTargetSchema).max(MAX_LINKS).optional(),
 });
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
 

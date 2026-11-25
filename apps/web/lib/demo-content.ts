@@ -15,6 +15,8 @@ export type Post = {
   time: string;
   text: string;
   sponsored?: boolean;
+  /** Link có chữ hiển thị khác địa chỉ thật (thủ đoạn thường gặp). Trang demo không mở link. */
+  link?: { text: string; href: string };
   image?: { caption: string; tone: string };
   reactions: number;
   comments: number;
@@ -59,6 +61,15 @@ export const POSTS: Post[] = [
       "Ai quan tâm inbox mình nhé 👇",
     reactions: 86,
     comments: 41,
+  },
+  {
+    id: "p-disguised",
+    author: { name: "Săn Mã Giảm Giá", color: "bg-fuchsia-500" },
+    time: "8 giờ",
+    text: "Mã hoàn tiền cuối năm đã mở, ai chưa nhận thì vào đây nha:",
+    link: { text: "momo.vn/hoan-tien", href: "http://momo-hoantien.example.com/nhan-ma" },
+    reactions: 203,
+    comments: 57,
   },
   {
     id: "p-friend",

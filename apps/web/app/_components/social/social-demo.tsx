@@ -152,7 +152,23 @@ function PostCard({ post }: { post: Post }) {
         </span>
       </header>
 
-      <p className="px-4 pt-2 pb-3 text-[15px] leading-relaxed whitespace-pre-line">{post.text}</p>
+      <p className="px-4 pt-2 pb-3 text-[15px] leading-relaxed whitespace-pre-line">
+        {post.text}
+        {post.link && (
+          <>
+            {" "}
+            <a
+              href={post.link.href}
+              onClick={(e) => e.preventDefault()}
+              draggable={false}
+              rel="noopener noreferrer"
+              className="text-indigo-600 underline"
+            >
+              {post.link.text}
+            </a>
+          </>
+        )}
+      </p>
 
       {post.image && (
         <div

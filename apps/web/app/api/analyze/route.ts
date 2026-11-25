@@ -1,7 +1,7 @@
 import {
   checkSafeBrowsing,
-  evidenceFromLinks,
   finalizeAnalysis,
+  inspectInput,
   redactSensitive,
   totalRedactions,
   type SafeBrowsingResult,
@@ -57,7 +57,7 @@ const WITHOUT_AI = {
 
 /**
  * Đường nhanh:
- * 1. Che dữ liệu nhạy cảm; AI chỉ nhận bản đã che.
+ * 1. Làm sạch cách viết né và bóc tách link; che dữ liệu nhạy cảm, AI chỉ nhận bản đã che.
  * 2. Song song: AI đọc nội dung; code phân tích tên miền; Google Safe Browsing chỉ nhận các link.
  * 3. Gộp và áp quy tắc bằng chứng; trích dẫn của AI được đối chiếu với bản đã che.
  */
@@ -73,14 +73,17 @@ export async function POST(request: Request): Promise<Response> {
   if (!input.success) {
     return jsonError(400, "Đoạn văn bản quá ngắn hoặc quá dài.");
   }
-  const { text } = input.data;
+  const { text, links = [] } = input.data;
 
   try {
-    const redaction = redactSensitive(text);
     const checkedAt = new Date().toISOString();
-    const links = evidenceFromLinks(text, checkedAt);
-    const [ai, google] = await Promise.all([tryAnalyzeContent(redaction.text), lookupSafeBrowsing(text, checkedAt)]);
-    const systemEvidence = [...google.evidence, ...links.evidence];
+    const inspected = inspectInput(text, links, checkedAt);
+    const redaction = redactSensitive(inspected.contentText);
+    const [ai, google] = await Promise.all([
+      tryAnalyzeContent(redaction.text),
+      lookupSafeBrowsing(inspected.linkText, checkedAt),
+    ]);
+    const systemEvidence = [...google.evidence, ...inspected.evidence];
     // Không có AI lẫn bằng chứng thì báo lỗi, tránh hiển thị "chưa thấy dấu hiệu" khi chưa đọc nội dung.
     if (!ai && systemEvidence.length === 0) {
       return jsonError(503, "Chưa phân tích được nội dung lúc này, vui lòng thử lại.");
@@ -99,7 +102,7 @@ export async function POST(request: Request): Promise<Response> {
       raisedBySystem: ai !== null && outcome.raisedBySystem,
       droppedEvidence: outcome.droppedEvidence,
       redactedCount: totalRedactions(redaction.counts),
-      checkedLinks: links.checkedLinks,
+      checkedLinks: inspected.checkedLinks,
       aiModel: ai?.model ?? null,
       safeBrowsing: google.status,
     };

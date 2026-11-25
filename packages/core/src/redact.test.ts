@@ -98,3 +98,29 @@ describe("redactSensitive: tổng hợp", () => {
     expect(totalRedactions(out.counts)).toBe(3);
   });
 });
+
+describe("redactSensitive: cách viết từng bị lọt", () => {
+  it("che mã viết cách quãng sau từ khoá", () => {
+    expect(r("mã xác nhận: 12 34 56").text).toBe("mã xác nhận: [MÃ OTP]");
+    expect(r("OTP 1-2-3-4-5-6 nhé").text).toBe("OTP [MÃ OTP] nhé");
+  });
+  it("che số tài khoản đứng cạnh tên ngân hàng", () => {
+    expect(r("chuyển vào 19034567 MB Bank").text).toBe("chuyển vào [SỐ TÀI KHOẢN] MB Bank");
+    expect(r("Vietcombank: 00710001234").counts.bank_account).toBe(1);
+  });
+  it("không che số tiền và tổng đài cạnh tên ngân hàng", () => {
+    expect(r("MB tặng 500000đ").text).toBe("MB tặng 500000đ");
+    expect(r("Vietcombank 1900545413").text).toBe("Vietcombank 1900545413");
+  });
+});
+
+describe("redactSensitive: chữ bắt đầu bằng đ không phải đơn vị tiền", () => {
+  it("vẫn che số đứng trước 'đi', 'để'", () => {
+    expect(r("stk 190345678910 đi em").text).toBe("stk [SỐ TÀI KHOẢN] đi em");
+    expect(r("mã 123456789012345 để nhận").counts.long_number).toBe(1);
+  });
+  it("vẫn giữ số tiền", () => {
+    expect(r("chuyển 500000000 đ nhé").text).toBe("chuyển 500000000 đ nhé");
+    expect(r("tổng 500000000 đồng").text).toBe("tổng 500000000 đồng");
+  });
+});

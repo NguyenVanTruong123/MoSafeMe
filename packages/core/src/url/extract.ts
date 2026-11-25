@@ -63,6 +63,18 @@ function normalizeUrl(raw: string): string {
   return `${scheme}${userinfo}${hostPort}${suffix}`;
 }
 
+const FILE_WORDS_RE = /(?:file|tệp|tập tin|đính kèm|gửi kèm)[^.?!\n]{0,30}$/iu;
+const FILE_LIKE_RE = /\.(?:zip|mov)$/i;
+// "rồi.Me": thiếu dấu cách sau dấu chấm. Tên miền thật không viết hoa kiểu đầu câu ở đuôi.
+const MISSING_SPACE_RE = /^\p{Ll}*(?![a-z])\p{Ll}+\.\p{Lu}\p{Ll}+$/u;
+
+/** Chuỗi viết trần trông như tên miền nhưng thực ra là chữ thường hoặc tên tệp. */
+function looksLikePlainText(raw: string, before: string): boolean {
+  if (EXPLICIT_HTTP_SCHEME_RE.test(raw)) return false;
+  if (MISSING_SPACE_RE.test(raw)) return true;
+  return FILE_LIKE_RE.test(raw) && FILE_WORDS_RE.test(before);
+}
+
 /**
  * Trích xuất danh sách URL và tên miền hợp lệ từ văn bản tiếng Việt.
  * Chỉ nhận tên miền ICANN hoặc địa chỉ IP, bỏ trùng theo url, tối đa 20 kết quả.
@@ -80,6 +92,7 @@ export function extractUrls(text: string): ExtractedUrl[] {
 
     const raw = stripTrailingPunctuation(rawCandidate);
     if (raw.length === 0) continue;
+    if (looksLikePlainText(raw, text.slice(Math.max(0, match.index - 40), match.index))) continue;
 
     const normalizedUrl = normalizeUrl(raw);
     if (seenUrls.has(normalizedUrl)) continue;

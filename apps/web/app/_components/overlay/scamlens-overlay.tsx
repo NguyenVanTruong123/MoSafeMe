@@ -1,5 +1,6 @@
 "use client";
 
+import type { LinkTarget } from "@scamlens/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnalyzeResponseSchema, ApiErrorSchema, type AnalyzeResponse } from "@/lib/api-contract";
 import { ResultPanel } from "../result-panel";
@@ -16,7 +17,7 @@ type WindowState = {
 
 type ScamLensApi = {
   /** Mở cửa sổ kiểm tra cho một đoạn văn bản, đặt cạnh `anchor`. */
-  analyze: (text: string, anchor: Anchor) => void;
+  analyze: (text: string, anchor: Anchor, links?: LinkTarget[]) => void;
 };
 
 const ScamLensContext = createContext<ScamLensApi | null>(null);
@@ -27,11 +28,11 @@ export function useScamLens(): ScamLensApi {
   return api;
 }
 
-async function requestAnalysis(text: string): Promise<AnalyzeResponse> {
+async function requestAnalysis(text: string, links: LinkTarget[]): Promise<AnalyzeResponse> {
   const res = await fetch("/api/analyze", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify({ text, links }),
   });
   const data: unknown = await res.json().catch(() => null);
   if (!res.ok) {
@@ -77,12 +78,12 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const analyze = useCallback((text: string, anchor: Anchor) => {
+  const analyze = useCallback((text: string, anchor: Anchor, links: LinkTarget[] = []) => {
     const id = ++requestId.current;
     setSelection(null);
     setWin({ id, anchor, text, status: { kind: "loading" } });
 
-    requestAnalysis(text)
+    requestAnalysis(text, links)
       .then((response) => {
         setWin((w) => (w && w.id === id ? { ...w, status: { kind: "done", response } } : w));
       })
@@ -107,7 +108,7 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
         <SelectionDot
           x={selection.end.x}
           y={selection.end.y}
-          onActivate={() => analyze(selection.text, selection.anchor)}
+          onActivate={() => analyze(selection.text, selection.anchor, selection.links)}
         />
       )}
 

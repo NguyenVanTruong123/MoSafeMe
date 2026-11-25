@@ -58,17 +58,31 @@ const CCCD_BARE = /(?<!\d)0\d{11}(?!\d)/g;
 const PHONE = /(?<![\d+])(?:\+?84|0)(?:[ .-]?\d){9,10}(?!\d)/g;
 // Từ khoá phải đứng đầu từ (không có chữ cái liền trước), tránh khớp nhầm "barcode", "ntk".
 const OTP_AFTER_KEYWORD =
-  /((?<!\p{L})(?:otp|mã xác (?:thực|nhận|minh)|mã bảo mật|mã kích hoạt|mã giao dịch|verification code|code)[^\d\n]{0,20})(\d{4,8})(?!\d)/giu;
+  /((?<!\p{L})(?:otp|mã xác (?:thực|nhận|minh)|mã bảo mật|mã kích hoạt|mã giao dịch|verification code|code)[^\d\n]{0,20})(\d(?:[ .-]?\d){3,7})(?!\d)/giu;
 const OTP_BEFORE_KEYWORD = /(?<!\d)(\d{4,8})(?!\d)(\s*(?:là\s*)?(?:mã\s*)?otp(?!\p{L}))/giu;
 // Số tiền ("2.000.000", "500000 đồng") không phải số tài khoản: không nhận dấu chấm làm
 // dấu phân cách, và bỏ qua dãy số có đơn vị tiền theo sau.
-const MONEY_UNIT = String.raw`(?!\s*(?:đ|₫|vnđ|vnd|đồng|k(?!\p{L})|nghìn|ngàn|triệu|tr(?!\p{L})))`;
+const MONEY_UNIT = String.raw`(?!\s*(?:₫|(?:đ|vnđ|vnd|đồng|k|nghìn|ngàn|triệu|tr)(?!\p{L})))`;
 const ACCOUNT_KEYWORD = new RegExp(
   String.raw`((?<!\p{L})(?:stk|số tài khoản|số tk|tài khoản số|tài khoản|tk|account(?: number)?)[^\d\n]{0,15})(\d(?:[ -]?\d){5,18})(?!\d)` +
     MONEY_UNIT,
   "giu",
 );
+// Dãy số đứng cạnh tên ngân hàng là số tài khoản, dù không có chữ "stk".
+const BANK_NAME = String.raw`(?<!\p{L})(?:mb ?bank|mb|vcb|vietcombank|techcombank|tcb|bidv|vietinbank|agribank|acb|sacombank|vpbank|tpbank|vib|shb|hdbank|msb|ocb|seabank|eximbank|ncb)(?!\p{L})`;
+const ACCOUNT_DIGITS = String.raw`(?<!\d)(?!1[89]00)(\d(?:[ -]?\d){5,18})(?!\d)`;
+const ACCOUNT_AFTER_BANK = new RegExp(
+  String.raw`(${BANK_NAME}[^\d\n]{0,15})${ACCOUNT_DIGITS}${MONEY_UNIT}`,
+  "giu",
+);
+const ACCOUNT_BEFORE_BANK = new RegExp(
+  String.raw`${ACCOUNT_DIGITS}(?=[ \t]*[-,–(]?[ \t]*(?:(?:tại )?ngân hàng )?${BANK_NAME})`,
+  "giu",
+);
 const LONG_NUMBER = new RegExp(String.raw`(?<!\d)\d{9,}(?!\d)` + MONEY_UNIT, "gu");
+
+/** Tổng đài 1800/1900 là số công khai, giữ lại vì là thông tin hữu ích khi kiểm tra. */
+const HOTLINE = /^1[89]00\d{4,6}$/;
 
 function isPhoneDigits(d: string): boolean {
   const local = d.startsWith("84") ? `0${d.slice(2)}` : d;
@@ -118,7 +132,17 @@ export function redactSensitive(input: string): RedactionResult {
     return `${prefix}${REDACTION_LABELS.bank_account}`;
   });
 
-  text = text.replace(LONG_NUMBER, () => {
+  text = text.replace(ACCOUNT_AFTER_BANK, (_m, prefix: string) => {
+    counts.bank_account++;
+    return `${prefix}${REDACTION_LABELS.bank_account}`;
+  });
+  text = text.replace(ACCOUNT_BEFORE_BANK, () => {
+    counts.bank_account++;
+    return REDACTION_LABELS.bank_account;
+  });
+
+  text = text.replace(LONG_NUMBER, (m) => {
+    if (HOTLINE.test(m)) return m;
     counts.long_number++;
     return REDACTION_LABELS.long_number;
   });
