@@ -34,7 +34,13 @@ export const AnalyzeResponseSchema = z.object({
   aiModel: z.string().nullable(),
   /** Trạng thái tra cứu Google Safe Browsing. */
   safeBrowsing: z.enum(["checked", "unavailable", "not_configured", "no_links"]),
+  /** Số lượt kiểm tra còn lại trong phiên này. */
+  remainingUses: z.number().int().min(0),
 });
 export type AnalyzeResponse = z.infer<typeof AnalyzeResponseSchema>;
 
-export const ApiErrorSchema = z.object({ error: z.string() });
+export const ApiErrorSchema = z.object({
+  error: z.string(),
+  /** Hết lượt của phiên: giao diện cho phép bắt đầu phiên mới. */
+  code: z.literal("session_limit").optional(),
+});

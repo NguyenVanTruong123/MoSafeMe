@@ -12,8 +12,14 @@ type WindowState = {
   id: number;
   anchor: Anchor;
   text: string;
-  status: { kind: "loading" } | { kind: "error"; message: string } | { kind: "done"; response: AnalyzeResponse };
+  links: LinkTarget[];
+  status:
+    | { kind: "loading" }
+    | { kind: "error"; message: string; sessionLimit: boolean }
+    | { kind: "done"; response: AnalyzeResponse };
 };
+
+class SessionLimitError extends Error {}
 
 type ScamLensApi = {
   /** Mở cửa sổ kiểm tra cho một đoạn văn bản, đặt cạnh `anchor`. */
@@ -37,7 +43,9 @@ async function requestAnalysis(text: string, links: LinkTarget[]): Promise<Analy
   const data: unknown = await res.json().catch(() => null);
   if (!res.ok) {
     const err = ApiErrorSchema.safeParse(data);
-    throw new Error(err.success ? err.data.error : "Máy chủ không phản hồi đúng.");
+    if (!err.success) throw new Error("Máy chủ không phản hồi đúng.");
+    if (err.data.code === "session_limit") throw new SessionLimitError(err.data.error);
+    throw new Error(err.data.error);
   }
   const parsed = AnalyzeResponseSchema.safeParse(data);
   if (!parsed.success) throw new Error("Kết quả trả về không đúng định dạng.");
@@ -81,7 +89,7 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
   const analyze = useCallback((text: string, anchor: Anchor, links: LinkTarget[] = []) => {
     const id = ++requestId.current;
     setSelection(null);
-    setWin({ id, anchor, text, status: { kind: "loading" } });
+    setWin({ id, anchor, text, links, status: { kind: "loading" } });
 
     requestAnalysis(text, links)
       .then((response) => {
@@ -89,9 +97,19 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
       })
       .catch((err: unknown) => {
         const message = err instanceof Error ? err.message : "Có lỗi xảy ra.";
-        setWin((w) => (w && w.id === id ? { ...w, status: { kind: "error", message } } : w));
+        const sessionLimit = err instanceof SessionLimitError;
+        setWin((w) => (w && w.id === id ? { ...w, status: { kind: "error", message, sessionLimit } } : w));
       });
   }, []);
+
+  /** Xoá bộ đếm của phiên rồi kiểm tra lại đúng đoạn đang xem. */
+  const restartSession = useCallback(
+    async ({ text, anchor, links }: WindowState) => {
+      const res = await fetch("/api/session", { method: "DELETE" }).catch(() => null);
+      if (res?.ok) analyze(text, anchor, links);
+    },
+    [analyze],
+  );
 
   const close = useCallback(() => {
     requestId.current++;
@@ -118,14 +136,14 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
           anchor={win.anchor}
           onClose={close}
         >
-          <WindowBody state={win} />
+          <WindowBody state={win} onRestartSession={() => void restartSession(win)} />
         </FloatingWindow>
       )}
     </ScamLensContext.Provider>
   );
 }
 
-function WindowBody({ state }: { state: WindowState }) {
+function WindowBody({ state, onRestartSession }: { state: WindowState; onRestartSession: () => void }) {
   switch (state.status.kind) {
     case "loading":
       return (
@@ -138,8 +156,19 @@ function WindowBody({ state }: { state: WindowState }) {
       );
     case "error":
       return (
-        <div className="rounded-lg bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200" role="alert">
-          {state.status.message}
+        <div className="flex flex-col gap-3">
+          <div className="rounded-lg bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200" role="alert">
+            {state.status.message}
+          </div>
+          {state.status.sessionLimit && (
+            <button
+              type="button"
+              onClick={onRestartSession}
+              className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              Bắt đầu phiên mới
+            </button>
+          )}
         </div>
       );
     case "done":

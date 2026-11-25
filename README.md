@@ -49,6 +49,10 @@ npm run dev     # http://localhost:3000
 npm test        # test đơn vị của packages/core
 ```
 
+## Giới hạn lượt gọi
+
+Mỗi phiên trình duyệt được 15 lượt kiểm tra, có nút bắt đầu phiên mới. Thêm lớp chặn 60 lượt một giờ cho mỗi IP, đếm trong bộ nhớ máy chủ nên chỉ là giới hạn tương đối.
+
 ## Thư viện sử dụng
 
 | Thư viện | Phiên bản | Giấy phép | Dùng cho |

@@ -111,6 +111,8 @@ export function ResultPanel({ analyzedText, response }: Props) {
         <p className="mt-2 rounded-lg bg-slate-50 p-3 whitespace-pre-wrap text-slate-700">{analyzedText}</p>
       </details>
 
+      <p className="text-xs text-slate-500">Còn {response.remainingUses} lượt kiểm tra trong phiên này.</p>
+
       <button
         type="button"
         disabled

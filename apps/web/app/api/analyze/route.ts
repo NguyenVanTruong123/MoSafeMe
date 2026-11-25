@@ -9,11 +9,19 @@ import {
 } from "@scamlens/core";
 import { AnalyzeRequestSchema, type AnalyzeResponse } from "@/lib/api-contract";
 import { analyzeContent, type ContentAnalysis } from "@/lib/ai/analyze-content";
+import { clientIp, readSessionUses, SESSION_LIMIT, sessionCookie, takeIpSlot } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
-function jsonError(status: number, error: string): Response {
-  return Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
+function jsonError(status: number, error: string, extra: Record<string, string> = {}): Response {
+  return Response.json({ error }, { status, headers: { "Cache-Control": "no-store", ...extra } });
+}
+
+function sessionLimitError(): Response {
+  return Response.json(
+    { error: `Bạn đã dùng hết ${SESSION_LIMIT} lượt kiểm tra của phiên này.`, code: "session_limit" },
+    { status: 429, headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 /** Chỉ ghi loại lỗi và mã HTTP; thông báo lỗi của SDK có thể chứa nội dung người dùng. */
@@ -55,6 +63,7 @@ const WITHOUT_AI = {
 
 /**
  * Đường nhanh:
+ * 0. Kiểm tra đầu vào và giới hạn lượt theo phiên, theo IP.
  * 1. Làm sạch cách viết né và bóc tách link; che dữ liệu nhạy cảm, AI chỉ nhận bản đã che.
  * 2. Song song: AI đọc nội dung; code phân tích tên miền; Google Safe Browsing chỉ nhận các link.
  * 3. Gộp và áp quy tắc bằng chứng; trích dẫn của AI được đối chiếu với bản đã che.
@@ -73,6 +82,18 @@ export async function POST(request: Request): Promise<Response> {
   }
   const { text, links = [] } = input.data;
 
+  // Chỉ yêu cầu hợp lệ mới tốn lượt; lượt đã gọi tính cả khi AI lỗi vì vẫn tốn chi phí.
+  const uses = readSessionUses(request);
+  if (uses >= SESSION_LIMIT) return sessionLimitError();
+  const waitSeconds = takeIpSlot(clientIp(request));
+  if (waitSeconds !== null) {
+    const minutes = Math.ceil(waitSeconds / 60);
+    return jsonError(429, `Mạng của bạn đã kiểm tra quá nhiều lần. Thử lại sau khoảng ${minutes} phút.`, {
+      "Retry-After": String(waitSeconds),
+    });
+  }
+  const cookie = { "Set-Cookie": sessionCookie(uses + 1) };
+
   try {
     const checkedAt = new Date().toISOString();
     const inspected = inspectInput(text, links, checkedAt);
@@ -84,14 +105,14 @@ export async function POST(request: Request): Promise<Response> {
     const systemEvidence = [...google.evidence, ...inspected.evidence];
     // Không có AI lẫn bằng chứng thì báo lỗi, tránh hiển thị "chưa thấy dấu hiệu" khi chưa đọc nội dung.
     if (!ai && systemEvidence.length === 0) {
-      return jsonError(503, "Chưa phân tích được nội dung lúc này, vui lòng thử lại.");
+      return jsonError(503, "Chưa phân tích được nội dung lúc này, vui lòng thử lại.", cookie);
     }
 
     const outcome = finalizeAnalysis(redaction.text, ai?.raw ?? WITHOUT_AI, KNOWLEDGE_IDS, systemEvidence);
     if (!outcome.ok) {
       // Chỉ ghi lỗi khuôn, không ghi nội dung người dùng.
       console.error("[analyze] finalize failed:", outcome.error);
-      return jsonError(502, "AI trả kết quả không hợp lệ, vui lòng thử lại.");
+      return jsonError(502, "AI trả kết quả không hợp lệ, vui lòng thử lại.", cookie);
     }
 
     const response: AnalyzeResponse = {
@@ -103,10 +124,11 @@ export async function POST(request: Request): Promise<Response> {
       checkedLinks: inspected.checkedLinks,
       aiModel: ai?.model ?? null,
       safeBrowsing: google.status,
+      remainingUses: SESSION_LIMIT - uses - 1,
     };
-    return Response.json(response, { headers: { "Cache-Control": "no-store" } });
+    return Response.json(response, { headers: { "Cache-Control": "no-store", ...cookie } });
   } catch (err) {
     console.error("[analyze] unexpected error:", err instanceof Error ? err.name : "unknown");
-    return jsonError(500, "Có lỗi khi phân tích, vui lòng thử lại.");
+    return jsonError(500, "Có lỗi khi phân tích, vui lòng thử lại.", cookie);
   }
 }
