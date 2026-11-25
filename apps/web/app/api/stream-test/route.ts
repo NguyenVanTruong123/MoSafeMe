@@ -1,7 +1,7 @@
 /**
- * Route kiểm tra hạ tầng: trả 6 dòng, mỗi dòng cách nhau 0,5 giây.
- * Nếu triển khai lên Amplify mà các dòng hiện dần thì streaming hoạt động;
- * nếu cả 6 dòng hiện cùng lúc sau 3 giây thì Amplify đang gom phản hồi.
+ * Route kiểm tra hạ tầng streaming: trả 6 dòng, mỗi dòng cách nhau 0,5 giây.
+ * Nếu triển khai lên mà các dòng hiện dần thì streaming hoạt động;
+ * nếu cả 6 dòng hiện cùng lúc sau 3 giây thì máy chủ đang gom phản hồi.
  */
 export const dynamic = "force-dynamic";
 
