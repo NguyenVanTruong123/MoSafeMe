@@ -1,5 +1,6 @@
 import {
   checkSafeBrowsing,
+  createDomainAgeChecker,
   finalizeAnalysis,
   inspectDestinations,
   inspectInput,
@@ -26,6 +27,9 @@ function sessionLimitError(): Response {
     { status: 429, headers: { "Cache-Control": "no-store" } },
   );
 }
+
+/** Tạo một lần để nhớ danh bạ RDAP giữa các yêu cầu. */
+const checkDomainAge = createDomainAgeChecker();
 
 /** Chỉ ghi loại lỗi và mã HTTP; thông báo lỗi của SDK có thể chứa nội dung người dùng. */
 function describeError(err: unknown): string {
@@ -54,11 +58,14 @@ async function lookupSafeBrowsing(
   return result;
 }
 
-/** Đi theo link tìm đích thật, rồi tra cả link gốc lẫn đích với Google. */
+/** Đi theo link tìm đích thật, rồi tra cả link gốc lẫn đích với Google và RDAP. */
 async function checkLinks(linkText: string, checkedAt: string) {
   const destinations = await inspectDestinations(linkText, requestHop, checkedAt);
-  const google = await lookupSafeBrowsing(destinations.lookupText, checkedAt);
-  return { destinations, google };
+  const [google, domainAge] = await Promise.all([
+    lookupSafeBrowsing(destinations.lookupText, checkedAt),
+    checkDomainAge(destinations.lookupText, checkedAt),
+  ]);
+  return { destinations, google, domainAge };
 }
 
 /** Đầu vào thay thế khi AI lỗi: chỉ còn bằng chứng do hệ thống tự đo. */
@@ -109,11 +116,16 @@ export async function POST(request: Request): Promise<Response> {
     const checkedAt = new Date().toISOString();
     const inspected = inspectInput(text, links, checkedAt);
     const redaction = redactSensitive(inspected.contentText);
-    const [ai, { destinations, google }] = await Promise.all([
+    const [ai, { destinations, google, domainAge }] = await Promise.all([
       tryAnalyzeContent(redaction.text),
       checkLinks(inspected.linkText, checkedAt),
     ]);
-    const systemEvidence = uniqueEvidence([...google.evidence, ...inspected.evidence, ...destinations.evidence]);
+    const systemEvidence = uniqueEvidence([
+      ...google.evidence,
+      ...inspected.evidence,
+      ...destinations.evidence,
+      ...domainAge,
+    ]);
     // Không có AI lẫn bằng chứng thì báo lỗi, tránh hiển thị "chưa thấy dấu hiệu" khi chưa đọc nội dung.
     if (!ai && systemEvidence.length === 0) {
       return jsonError(503, "Chưa phân tích được nội dung lúc này, vui lòng thử lại.", cookie);

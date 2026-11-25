@@ -12,4 +12,5 @@ export * from "./inspect";
 export * from "./ip-guard";
 export * from "./redirects";
 export * from "./link-check";
+export * from "./domain-age";
 export * from "./safe-browsing";

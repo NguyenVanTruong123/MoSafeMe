@@ -16,6 +16,8 @@ Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoM
 
 - Máy chủ truy cập tối đa 3 link (không phải tên miền chính thức) để tìm đích thật: chỉ đọc mã trạng thái và địa chỉ chuyển hướng, không hiển thị trang. Chặn địa chỉ nội bộ ngay tại lần kết nối, chỉ cổng 80/443, tối đa 5 bước, 5 giây. Chủ link có thể thấy lượt truy cập này. Chuyển hướng bằng JavaScript chưa theo được.
 
+- Tên miền đăng ký (không gồm đường dẫn) được gửi tới máy chủ RDAP của nhà đăng ký, tìm theo danh bạ của IANA, để biết ngày đăng ký. Đăng ký trong 30 ngày gần đây là tín hiệu phụ. Đuôi .vn chưa tra được qua RDAP.
+
 Cảnh báo từ danh sách của Google mang tính nghi ngờ: [Advisory provided by Google](https://developers.google.com/safe-browsing/v4/advisory). Google không bảo đảm danh sách đầy đủ hay không có sai sót. API này chỉ dành cho mục đích phi thương mại.
 
 ## Kho tri thức
