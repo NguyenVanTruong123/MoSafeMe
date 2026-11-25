@@ -18,7 +18,7 @@ Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoM
 
 - Tên miền đăng ký (không gồm đường dẫn) được gửi tới máy chủ RDAP của nhà đăng ký, tìm theo danh bạ của IANA, để biết ngày đăng ký. Đăng ký trong 30 ngày gần đây là tín hiệu phụ. Đuôi .vn chưa tra được qua RDAP.
 
-- Kiểm tra ảnh (tải lên, dán, hoặc chụp vùng bằng Alt+A): mã QR được đọc ngay trên trình duyệt. Chỉ khi người dùng đồng ý, ảnh mới được gửi nguyên (không che được thông tin trong ảnh) tới nhà cung cấp AI để chép chữ; máy chủ không lưu ảnh. Chữ đọc được cùng mô tả mã QR (không gồm số tài khoản) đi qua đúng đường phân tích văn bản. Tên ngân hàng theo danh sách công khai tại api.vietqr.io.
+- Kiểm tra ảnh (tải lên, dán, hoặc chụp vùng bằng Alt+A): mã QR được đọc ngay trên trình duyệt. Chỉ khi người dùng đồng ý, ảnh mới được gửi nguyên (không che được thông tin trong ảnh) tới nhà cung cấp AI để chép chữ; máy chủ không lưu ảnh. Để chỉ phải cho phép một lần, việc chia sẻ màn hình được giữ tới khi người dùng tắt hoặc đóng trang; ảnh chỉ được lấy khi bấm chụp. Chữ đọc được cùng mô tả mã QR (không gồm số tài khoản) đi qua đúng đường phân tích văn bản. Tên ngân hàng theo danh sách công khai tại api.vietqr.io.
 
 Cảnh báo từ danh sách của Google mang tính nghi ngờ: [Advisory provided by Google](https://developers.google.com/safe-browsing/v4/advisory). Google không bảo đảm danh sách đầy đủ hay không có sai sót. API này chỉ dành cho mục đích phi thương mại.
 

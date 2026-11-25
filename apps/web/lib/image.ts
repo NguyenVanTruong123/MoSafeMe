@@ -46,16 +46,39 @@ export function canCaptureScreen(): boolean {
   return typeof navigator !== "undefined" && typeof navigator.mediaDevices?.getDisplayMedia === "function";
 }
 
-/** Đợi vài khung hình để hộp thoại xin phép biến mất khỏi ảnh chụp. */
+/** Đợi vài khung hình để hộp thoại xin phép hoặc cửa sổ kết quả biến mất khỏi ảnh chụp. */
 const SETTLE_MS = 350;
+/** Chỉ cần ảnh tĩnh, nên quay ít khung hình cho nhẹ máy. */
+const FRAME_RATE = 5;
 
-/**
- * Xin phép chia sẻ màn hình, lấy đúng một khung hình rồi dừng chia sẻ ngay.
- * Ném lỗi nếu người dùng từ chối. Phải gọi trực tiếp từ thao tác bấm phím hoặc chuột.
- */
-export async function captureScreenFrame(): Promise<string> {
+/** Luồng chia sẻ đang mở, giữ lại để chỉ phải xin phép một lần cho mỗi lần mở trang. */
+let sharing: { stream: MediaStream; video: HTMLVideoElement } | null = null;
+const listeners = new Set<() => void>();
+
+function notify(): void {
+  listeners.forEach((listener) => listener());
+}
+
+export function isSharingScreen(): boolean {
+  return sharing !== null;
+}
+
+/** Báo khi bắt đầu hoặc dừng chia sẻ; trả về hàm huỷ đăng ký. */
+export function subscribeSharing(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function stopSharingScreen(): void {
+  if (!sharing) return;
+  sharing.stream.getTracks().forEach((track) => track.stop());
+  sharing = null;
+  notify();
+}
+
+async function startSharing(): Promise<HTMLVideoElement> {
   const stream = await navigator.mediaDevices.getDisplayMedia({
-    video: { displaySurface: "browser" },
+    video: { displaySurface: "browser", frameRate: { ideal: FRAME_RATE } },
     audio: false,
     // Gợi ý chọn sẵn thẻ đang mở (trình duyệt không hỗ trợ thì bỏ qua).
     preferCurrentTab: true,
@@ -65,10 +88,29 @@ export async function captureScreenFrame(): Promise<string> {
     video.muted = true;
     video.srcObject = stream;
     await video.play();
-    await new Promise((resolve) => window.setTimeout(resolve, SETTLE_MS));
-    const size = { x: 0, y: 0, width: video.videoWidth, height: video.videoHeight };
-    return drawToCanvas(video, size, 1).toDataURL("image/png");
-  } finally {
+    sharing = { stream, video };
+    // Người dùng bấm "Dừng chia sẻ" của trình duyệt thì lần sau xin phép lại.
+    stream.getTracks().forEach((track) =>
+      track.addEventListener("ended", () => {
+        if (sharing?.stream === stream) stopSharingScreen();
+      }),
+    );
+    notify();
+    return video;
+  } catch (err) {
     stream.getTracks().forEach((track) => track.stop());
+    throw err;
   }
+}
+
+/**
+ * Lấy một khung hình từ màn hình được chia sẻ; chưa chia sẻ thì xin phép trước.
+ * Ảnh chỉ được lấy khi hàm này được gọi và không gửi đi đâu ở bước này.
+ * Ném lỗi nếu người dùng từ chối. Lần đầu phải gọi trực tiếp từ thao tác bấm phím hoặc chuột.
+ */
+export async function captureScreenFrame(): Promise<string> {
+  const video = sharing?.video ?? (await startSharing());
+  await new Promise((resolve) => window.setTimeout(resolve, SETTLE_MS));
+  const size = { x: 0, y: 0, width: video.videoWidth, height: video.videoHeight };
+  return drawToCanvas(video, size, 1).toDataURL("image/png");
 }

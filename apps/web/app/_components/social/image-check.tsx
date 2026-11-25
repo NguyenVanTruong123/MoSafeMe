@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { canCaptureScreen } from "@/lib/image";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { canCaptureScreen, isSharingScreen, stopSharingScreen, subscribeSharing } from "@/lib/image";
 import { useScamLens } from "../overlay/scamlens-overlay";
 import { anchorFromElement } from "../overlay/selection";
 
@@ -23,6 +23,7 @@ export function ImageCheckBar({ check, ref }: ReturnType<typeof useImageCheck>) 
   // Chỉ biết trình duyệt có chụp được không sau khi trang chạy ở máy người dùng.
   const [canCapture, setCanCapture] = useState(false);
   useEffect(() => setCanCapture(canCaptureScreen()), []);
+  const sharing = useSyncExternalStore(subscribeSharing, isSharingScreen, () => false);
 
   const checkSample = async () => {
     const res = await fetch(SAMPLE_URL);
@@ -52,7 +53,16 @@ export function ImageCheckBar({ check, ref }: ReturnType<typeof useImageCheck>) 
       <button type="button" onClick={() => void checkSample()} className="text-indigo-600 underline">
         Thử với ảnh mẫu
       </button>
-      <span className="text-slate-500">Có thể dán ảnh vào ô trên.</span>
+      {sharing ? (
+        <span className="text-slate-500" role="status">
+          Đang chia sẻ màn hình, chỉ lấy ảnh khi bạn bấm chụp.{" "}
+          <button type="button" onClick={stopSharingScreen} className="text-indigo-600 underline">
+            Tắt chia sẻ
+          </button>
+        </span>
+      ) : (
+        <span className="text-slate-500">Có thể dán ảnh vào ô trên.</span>
+      )}
     </div>
   );
 }
