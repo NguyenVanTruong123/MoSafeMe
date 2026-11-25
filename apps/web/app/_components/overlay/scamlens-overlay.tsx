@@ -6,7 +6,7 @@ import { MAX_TEXT_LENGTH, MIN_TEXT_LENGTH } from "@/lib/api-contract";
 import { canCaptureScreen, captureScreenFrame, toUploadDataUrl } from "@/lib/image";
 import { decodeQrImage } from "@/lib/qr/decode";
 import { requestAnalysis, requestImageText, SessionLimitError } from "@/lib/requests";
-import { ChatPresenceContext } from "./chat-presence";
+import { ChatPresenceContext, type ChatImageReceiver } from "./chat-presence";
 import { CropOverlay } from "./crop-overlay";
 import { FloatingWindow } from "./floating-window";
 import { readSelection, type Anchor, type SelectionInfo } from "./selection";
@@ -50,8 +50,16 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
   const [frame, setFrame] = useState<string | null>(null);
   const requestId = useRef(0);
   const capturing = useRef(false);
-  /** Đang mở khung chat: đoạn bôi đen gắn vào câu hỏi nên không hiện khiên. */
+  /** Đang mở khung chat: đoạn bôi đen và ảnh chụp gắn vào câu hỏi, không mở cửa sổ mới. */
   const [chatVisible, setChatVisible] = useState(false);
+  const chatReceiver = useRef<ChatImageReceiver | null>(null);
+  /** Tạm giấu cửa sổ trong lúc chụp để nó không lọt vào ảnh; nội dung vẫn giữ nguyên. */
+  const [windowHidden, setWindowHidden] = useState(false);
+
+  const registerChat = useCallback((receiver: ChatImageReceiver | null) => {
+    chatReceiver.current = receiver;
+    setChatVisible(receiver !== null);
+  }, []);
 
   useEffect(() => {
     // Chỉ cập nhật khi thả chuột/phím để chấm không chạy theo lúc đang kéo.
@@ -165,29 +173,26 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
 
   const startCapture = useCallback(async () => {
     if (capturing.current) return;
+    const chat = chatReceiver.current;
+    /** Đang chat thì báo lỗi ngay trong khung chat, không thay cửa sổ. */
+    const report = (message: string) => {
+      if (chat) return chat.onError(message);
+      openWindow(topCenterAnchor(), { kind: "error", message, sessionLimit: false, retry: () => void 0 });
+    };
     if (!canCaptureScreen()) {
-      openWindow(topCenterAnchor(), {
-        kind: "error",
-        message: "Trình duyệt này không chụp màn hình được. Hãy chụp bằng máy rồi tải ảnh lên.",
-        sessionLimit: false,
-        retry: () => void 0,
-      });
-      return;
+      return report("Trình duyệt này không chụp màn hình được. Hãy chụp bằng máy rồi tải ảnh lên.");
     }
     capturing.current = true;
-    close();
+    if (chat) setWindowHidden(true);
+    else close();
     setSelection(null);
     try {
       setFrame(await captureScreenFrame());
     } catch (err) {
+      setWindowHidden(false);
       // Người dùng bấm "Huỷ" ở hộp thoại xin phép thì im lặng.
       if (!(err instanceof DOMException && err.name === "NotAllowedError")) {
-        openWindow(topCenterAnchor(), {
-          kind: "error",
-          message: "Chưa chụp được màn hình. Hãy thử lại hoặc tải ảnh lên.",
-          sessionLimit: false,
-          retry: () => void 0,
-        });
+        report("Chưa chụp được màn hình. Hãy thử lại hoặc tải ảnh lên.");
       }
     } finally {
       capturing.current = false;
@@ -210,7 +215,16 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
     if (res?.ok) retry();
   }, []);
 
-  const cancelCrop = useCallback(() => setFrame(null), []);
+  const cancelCrop = useCallback(() => {
+    setFrame(null);
+    setWindowHidden(false);
+  }, []);
+
+  const finishCrop = (image: Blob) => {
+    cancelCrop();
+    if (chatReceiver.current) chatReceiver.current.onImage(image);
+    else void checkImage(image, topCenterAnchor());
+  };
 
   const api = useMemo<ScamLensApi>(
     () => ({
@@ -234,21 +248,21 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
       )}
 
       {win && (
-        <FloatingWindow key={win.id} anchor={win.anchor} onClose={close}>
-          <ChatPresenceContext.Provider value={setChatVisible}>
-            <WindowBody status={win.status} onRestartSession={(retry) => void restartSession(retry)} />
-          </ChatPresenceContext.Provider>
-        </FloatingWindow>
+        <div key={win.id} className={windowHidden ? "hidden" : "contents"}>
+          <FloatingWindow anchor={win.anchor} onClose={close}>
+            <ChatPresenceContext.Provider value={registerChat}>
+              <WindowBody status={win.status} onRestartSession={(retry) => void restartSession(retry)} />
+            </ChatPresenceContext.Provider>
+          </FloatingWindow>
+        </div>
       )}
 
       {frame && (
         <CropOverlay
           frame={frame}
+          confirmLabel={chatVisible ? "Gắn vào chat" : "Kiểm tra"}
           onCancel={cancelCrop}
-          onCrop={(image) => {
-            setFrame(null);
-            void checkImage(image, topCenterAnchor());
-          }}
+          onCrop={finishCrop}
         />
       )}
     </ScamLensContext.Provider>

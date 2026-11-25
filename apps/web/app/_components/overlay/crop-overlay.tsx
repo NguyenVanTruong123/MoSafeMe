@@ -15,10 +15,12 @@ type Props = {
   frame: string;
   onCrop: (image: Blob) => void;
   onCancel: () => void;
+  /** Chữ trên nút xác nhận vùng đã chọn. */
+  confirmLabel: string;
 };
 
 /** Lớp phủ tối, con trỏ dấu cộng, kéo khung để chọn vùng cần kiểm tra. Esc để huỷ. */
-export function CropOverlay({ frame, onCrop, onCancel }: Props) {
+export function CropOverlay({ frame, onCrop, onCancel, confirmLabel }: Props) {
   const imageRef = useRef<HTMLImageElement>(null);
   const [start, setStart] = useState<Point | null>(null);
   const [box, setBox] = useState<Box | null>(null);
@@ -103,7 +105,7 @@ export function CropOverlay({ frame, onCrop, onCancel }: Props) {
         <span className="text-slate-600">{ready ? "Đã chọn vùng" : "Kéo chuột để khoanh vùng"}</span>
         {ready && (
           <button type="button" onClick={() => void confirm()} className="rounded-lg bg-indigo-600 px-3 py-1.5 font-semibold text-white">
-            Kiểm tra
+            {confirmLabel}
           </button>
         )}
         {ready && (

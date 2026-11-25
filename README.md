@@ -61,7 +61,7 @@ npm test        # test đơn vị của packages/core
 
 ## Trao đổi thêm
 
-Sau khi có kết quả, người dùng hỏi tiếp tối đa 8 câu về đoạn đó (`/api/chat`, AI SDK `streamText`). Đoạn văn và câu hỏi được che dữ liệu trước khi gửi; số điện thoại, link do AI tự đưa ra bị ẩn. Đang hỏi mà bôi đen chữ trên trang thì đoạn đó gắn vào câu hỏi. Link trong câu hỏi và đoạn gắn được kiểm tra đầy đủ trước khi AI trả lời. Hội thoại không được lưu.
+Sau khi có kết quả, người dùng hỏi tiếp tối đa 8 câu về đoạn đó (`/api/chat`, AI SDK `streamText`). Đoạn văn và câu hỏi được che dữ liệu trước khi gửi; số điện thoại, link do AI tự đưa ra bị ẩn. Đang hỏi mà bôi đen chữ trên trang thì đoạn đó gắn vào câu hỏi; ảnh gắn được bằng Alt+A, dán hoặc nút 📎, và chỉ được gửi đi khi bấm Gửi. Link trong câu hỏi và đoạn gắn được kiểm tra đầy đủ trước khi AI trả lời. Hội thoại không được lưu.
 
 ## Giới hạn lượt gọi
 

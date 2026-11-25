@@ -1,36 +1,55 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { readSelection, SCAMLENS_UI_ATTR, type SelectionInfo } from "./selection";
 
-/** Khung chat báo cho lớp phủ biết nó đang hiện. */
-export const ChatPresenceContext = createContext<(visible: boolean) => void>(() => {});
+/** Nơi nhận ảnh chụp vùng khi khung chat đang hiện. */
+export type ChatImageReceiver = {
+  onImage: (image: Blob) => void;
+  onError: (message: string) => void;
+};
+
+/** Khung chat đăng ký với lớp phủ khi đang hiện, huỷ (null) khi ẩn hoặc đóng. */
+export const ChatPresenceContext = createContext<(receiver: ChatImageReceiver | null) => void>(() => {});
 
 /**
- * Đoạn đang bôi đen trên trang để gắn vào câu hỏi, khi khung chat đang hiện.
- * Bỏ bôi đen bằng cách bấm ra chỗ khác trên trang thì mất; thao tác trong cửa sổ ScamLens
- * (kể cả bấm vào ô nhập) không làm mất đoạn đang gắn.
+ * Báo cho lớp phủ biết khung chat đang hiện, nhận ảnh chụp, và theo dõi đoạn bôi đen trên trang.
+ * `onSelection(null)` nghĩa là người dùng bấm ra chỗ khác trên trang nên đoạn bôi đen đã bỏ;
+ * thao tác trong cửa sổ ScamLens (kể cả bấm vào ô nhập) không tính.
  */
-export function usePageAttachment(visible: boolean) {
-  const setChatVisible = useContext(ChatPresenceContext);
-  const [attachment, setAttachment] = useState<SelectionInfo | null>(null);
+export function useChatPresence(
+  visible: boolean,
+  handlers: ChatImageReceiver & { onSelection: (selection: SelectionInfo | null) => void },
+) {
+  const register = useContext(ChatPresenceContext);
+  // Giữ hàm mới nhất mà không phải đăng ký lại sau mỗi lần vẽ.
+  const latest = useRef(handlers);
+  useEffect(() => {
+    latest.current = handlers;
+  });
+  const [receiver] = useState<ChatImageReceiver>(() => ({
+    onImage: (image) => latest.current.onImage(image),
+    onError: (message) => latest.current.onError(message),
+  }));
 
   useEffect(() => {
     if (!visible) return;
-    setChatVisible(true);
+    register(receiver);
     const onRelease = (e: Event) => {
       const target = e.target;
       if (target instanceof Element && target.closest(`[${SCAMLENS_UI_ATTR}]`)) return;
       // Đợi trình duyệt cập nhật xong vùng chọn.
-      window.setTimeout(() => setAttachment(readSelection()), 0);
+      window.setTimeout(() => {
+        const selection = readSelection();
+        // Thả phím (Alt+A, Esc…) không phải là bấm ra chỗ khác nên không gỡ đoạn đang gắn.
+        if (selection || e.type !== "keyup") latest.current.onSelection(selection);
+      }, 0);
     };
     const events = ["mouseup", "keyup", "touchend"] as const;
     events.forEach((name) => document.addEventListener(name, onRelease));
     return () => {
       events.forEach((name) => document.removeEventListener(name, onRelease));
-      setChatVisible(false);
+      register(null);
     };
-  }, [visible, setChatVisible]);
-
-  return { attachment, clearAttachment: () => setAttachment(null) };
+  }, [visible, register, receiver]);
 }
