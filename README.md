@@ -14,6 +14,8 @@ Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoM
 - Che số thẻ, OTP, CCCD, số điện thoại, số tài khoản trước khi gửi cho AI. Không lưu nội dung người dùng.
 - Dữ liệu gửi ra ngoài: văn bản đã che tới nhà cung cấp AI (DeepSeek có máy chủ tại Trung Quốc); các đường link tới Google Safe Browsing.
 
+- Máy chủ truy cập tối đa 3 link (không phải tên miền chính thức) để tìm đích thật: chỉ đọc mã trạng thái và địa chỉ chuyển hướng, không hiển thị trang. Chặn địa chỉ nội bộ ngay tại lần kết nối, chỉ cổng 80/443, tối đa 5 bước, 5 giây. Chủ link có thể thấy lượt truy cập này. Chuyển hướng bằng JavaScript chưa theo được.
+
 Cảnh báo từ danh sách của Google mang tính nghi ngờ: [Advisory provided by Google](https://developers.google.com/safe-browsing/v4/advisory). Google không bảo đảm danh sách đầy đủ hay không có sai sót. API này chỉ dành cho mục đích phi thương mại.
 
 ## Kho tri thức

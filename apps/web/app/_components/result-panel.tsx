@@ -49,6 +49,12 @@ export function ResultPanel({ analyzedText, response }: Props) {
 
       <div className="flex flex-col gap-1 rounded-lg bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-600 ring-1 ring-slate-200">
           {checkedLinks > 0 && <p>Đã kiểm tra {checkedLinks} đường link trong đoạn này.</p>}
+          {response.visitedLinks > 0 && (
+            <p>
+              Máy chủ đã truy cập {response.visitedLinks} link để tìm đích thật (thiết bị của bạn không mở link). Chủ
+              link có thể biết link vừa được truy cập.
+            </p>
+          )}
           {safeBrowsing === "checked" && <p>Đã tra cứu các link với Google Safe Browsing.</p>}
           {(safeBrowsing === "unavailable" || safeBrowsing === "not_configured") && checkedLinks > 0 && (
             <p>Chưa tra cứu được với Google Safe Browsing.</p>

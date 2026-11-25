@@ -1,14 +1,17 @@
 import {
   checkSafeBrowsing,
   finalizeAnalysis,
+  inspectDestinations,
   inspectInput,
   KNOWLEDGE_IDS,
   redactSensitive,
   totalRedactions,
+  uniqueEvidence,
   type SafeBrowsingResult,
 } from "@scamlens/core";
 import { AnalyzeRequestSchema, type AnalyzeResponse } from "@/lib/api-contract";
 import { analyzeContent, type ContentAnalysis } from "@/lib/ai/analyze-content";
+import { requestHop } from "@/lib/net/safe-hop";
 import { clientIp, readSessionUses, SESSION_LIMIT, sessionCookie, takeIpSlot } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -51,6 +54,13 @@ async function lookupSafeBrowsing(
   return result;
 }
 
+/** Đi theo link tìm đích thật, rồi tra cả link gốc lẫn đích với Google. */
+async function checkLinks(linkText: string, checkedAt: string) {
+  const destinations = await inspectDestinations(linkText, requestHop, checkedAt);
+  const google = await lookupSafeBrowsing(destinations.lookupText, checkedAt);
+  return { destinations, google };
+}
+
 /** Đầu vào thay thế khi AI lỗi: chỉ còn bằng chứng do hệ thống tự đo. */
 const WITHOUT_AI = {
   level: "no_signal",
@@ -65,7 +75,8 @@ const WITHOUT_AI = {
  * Đường nhanh:
  * 0. Kiểm tra đầu vào và giới hạn lượt theo phiên, theo IP.
  * 1. Làm sạch cách viết né và bóc tách link; che dữ liệu nhạy cảm, AI chỉ nhận bản đã che.
- * 2. Song song: AI đọc nội dung; code phân tích tên miền; Google Safe Browsing chỉ nhận các link.
+ * 2. Song song: AI đọc nội dung; code phân tích tên miền, đi theo link tìm đích rồi tra
+ *    Google Safe Browsing (chỉ nhận các link).
  * 3. Gộp và áp quy tắc bằng chứng; trích dẫn của AI được đối chiếu với bản đã che.
  */
 export async function POST(request: Request): Promise<Response> {
@@ -98,11 +109,11 @@ export async function POST(request: Request): Promise<Response> {
     const checkedAt = new Date().toISOString();
     const inspected = inspectInput(text, links, checkedAt);
     const redaction = redactSensitive(inspected.contentText);
-    const [ai, google] = await Promise.all([
+    const [ai, { destinations, google }] = await Promise.all([
       tryAnalyzeContent(redaction.text),
-      lookupSafeBrowsing(inspected.linkText, checkedAt),
+      checkLinks(inspected.linkText, checkedAt),
     ]);
-    const systemEvidence = [...google.evidence, ...inspected.evidence];
+    const systemEvidence = uniqueEvidence([...google.evidence, ...inspected.evidence, ...destinations.evidence]);
     // Không có AI lẫn bằng chứng thì báo lỗi, tránh hiển thị "chưa thấy dấu hiệu" khi chưa đọc nội dung.
     if (!ai && systemEvidence.length === 0) {
       return jsonError(503, "Chưa phân tích được nội dung lúc này, vui lòng thử lại.", cookie);
@@ -122,6 +133,7 @@ export async function POST(request: Request): Promise<Response> {
       droppedEvidence: outcome.droppedEvidence,
       redactedCount: totalRedactions(redaction.counts),
       checkedLinks: inspected.checkedLinks,
+      visitedLinks: destinations.visitedLinks,
       aiModel: ai?.model ?? null,
       safeBrowsing: google.status,
       remainingUses: SESSION_LIMIT - uses - 1,

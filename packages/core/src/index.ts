@@ -9,4 +9,7 @@ export * from "./knowledge";
 export * from "./normalize";
 export * from "./link-target";
 export * from "./inspect";
+export * from "./ip-guard";
+export * from "./redirects";
+export * from "./link-check";
 export * from "./safe-browsing";

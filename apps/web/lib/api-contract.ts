@@ -30,6 +30,8 @@ export const AnalyzeResponseSchema = z.object({
   redactedCount: z.number().int().min(0),
   /** Số link tìm thấy và đã kiểm tra. */
   checkedLinks: z.number().int().min(0),
+  /** Số link máy chủ đã truy cập để tìm đích thật. */
+  visitedLinks: z.number().int().min(0),
   /** Model đã đọc nội dung; null khi AI lỗi và kết quả chỉ dựa trên kiểm tra link. */
   aiModel: z.string().nullable(),
   /** Trạng thái tra cứu Google Safe Browsing. */
