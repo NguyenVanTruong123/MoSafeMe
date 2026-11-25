@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #f4f5f7;
+  color: #1c1f24;
+}
+
+/* Chấm đỏ nhấp nháy nhẹ để người dùng chú ý, tắt nếu người dùng giảm chuyển động. */
+@keyframes scamlens-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(220 38 38 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(220 38 38 / 0);
+  }
+}
+
+.scamlens-dot {
+  animation: scamlens-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scamlens-dot {
+    animation: none;
+  }
+}

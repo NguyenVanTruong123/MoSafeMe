@@ -1,0 +1,18 @@
+{
+  "name": "scamlens",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @scamlens/web",
+    "build": "npm run build -w @scamlens/web",
+    "test": "npm run test -w @scamlens/core",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint -w @scamlens/web"
+  }
+}

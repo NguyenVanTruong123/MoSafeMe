@@ -1,0 +1,131 @@
+import type { Evidence, EvidenceLevel, RiskLevel } from "@scamlens/core";
+import type { AnalyzeResponse } from "@/lib/api-contract";
+
+const RISK_STYLE: Record<RiskLevel, { label: string; badge: string; bar: string }> = {
+  danger: { label: "Nguy hiểm", badge: "bg-red-600 text-white", bar: "bg-red-600" },
+  caution: { label: "Cần cảnh giác", badge: "bg-amber-500 text-white", bar: "bg-amber-500" },
+  // Cố ý không dùng màu xanh lá: "chưa thấy dấu hiệu" không có nghĩa là an toàn.
+  no_signal: { label: "Chưa thấy dấu hiệu", badge: "bg-slate-600 text-white", bar: "bg-slate-400" },
+};
+
+const EVIDENCE_STYLE: Record<EvidenceLevel, { label: string; chip: string }> = {
+  verified: { label: "Đã kiểm chứng", chip: "bg-emerald-50 text-emerald-800 ring-emerald-200" },
+  knowledge: { label: "Theo tri thức", chip: "bg-blue-50 text-blue-800 ring-blue-200" },
+  ai: { label: "AI nhận định", chip: "bg-slate-100 text-slate-700 ring-slate-200" },
+};
+
+type Props = {
+  analyzedText: string;
+  response: AnalyzeResponse;
+};
+
+export function ResultPanel({ analyzedText, response }: Props) {
+  const { result, downgraded, droppedEvidence } = response;
+  const risk = RISK_STYLE[result.level];
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div>
+        <span className={`rounded-full px-3 py-1 text-sm font-semibold ${risk.badge}`}>{risk.label}</span>
+      </div>
+
+      <div>
+        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden>
+          <div className={`h-full ${risk.bar}`} style={{ width: `${result.score}%` }} />
+        </div>
+        <p className="mt-1 text-xs text-slate-500">Mức nghi ngờ {result.score}/100</p>
+      </div>
+
+      {result.scamType && <p className="text-sm font-semibold">{result.scamType}</p>}
+      <p className="text-[15px] leading-relaxed">{result.summary}</p>
+
+      {(downgraded || droppedEvidence > 0) && (
+        <div className="rounded-lg bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-600 ring-1 ring-slate-200">
+          {downgraded && <p>AI đề xuất mức cao hơn, nhưng chưa có bằng chứng kiểm chứng nên hệ thống hạ mức.</p>}
+          {droppedEvidence > 0 && (
+            <p>
+              Đã loại {droppedEvidence} nhận định của AI vì trích dẫn không có trong đoạn tin nhắn.
+            </p>
+          )}
+        </div>
+      )}
+
+      {result.evidence.length > 0 && (
+        <section>
+          <h3 className="mb-2 text-sm font-semibold">Bằng chứng</h3>
+          <ul className="flex flex-col gap-3">
+            {result.evidence.map((e, i) => (
+              <EvidenceItem key={i} evidence={e} />
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {result.clarifyingQuestions.length > 0 && (
+        <section>
+          <h3 className="mb-2 text-sm font-semibold">Câu nên hỏi lại người gửi</h3>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            {result.clarifyingQuestions.map((q) => (
+              <li key={q}>{q}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {result.actions.length > 0 && (
+        <section>
+          <h3 className="mb-2 text-sm font-semibold">Nên làm</h3>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            {result.actions.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <details className="text-xs text-slate-500">
+        <summary className="cursor-pointer select-none">Đoạn đã kiểm tra</summary>
+        <p className="mt-2 rounded-lg bg-slate-50 p-3 whitespace-pre-wrap text-slate-700">{analyzedText}</p>
+      </details>
+
+      <button
+        type="button"
+        disabled
+        className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+        title="Sắp có"
+      >
+        Trao đổi thêm với AI (sắp có)
+      </button>
+    </div>
+  );
+}
+
+function EvidenceItem({ evidence }: { evidence: Evidence }) {
+  const style = EVIDENCE_STYLE[evidence.level];
+  return (
+    <li className="rounded-xl border border-slate-200 p-3">
+      <span className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ${style.chip}`}>
+        {style.label}
+      </span>
+      <p className="mt-2 text-sm">{evidence.reason}</p>
+      {evidence.quote && (
+        <blockquote className="mt-2 border-l-2 border-red-300 pl-3 text-sm text-slate-600 italic">
+          “{evidence.quote}”
+        </blockquote>
+      )}
+      {evidence.source && (
+        <p className="mt-2 text-xs text-slate-500">
+          Nguồn:{" "}
+          {evidence.source.url ? (
+            <a href={evidence.source.url} target="_blank" rel="noopener noreferrer" className="underline">
+              {evidence.source.name}
+            </a>
+          ) : (
+            evidence.source.name
+          )}
+          {evidence.source.checkedAt && ` · ${evidence.source.checkedAt}`}
+        </p>
+      )}
+    </li>
+  );
+}

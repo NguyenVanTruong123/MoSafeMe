@@ -1,0 +1,34 @@
+# phụ thuộc
+node_modules/
+
+# build
+.next/
+out/
+dist/
+build/
+.output/
+.wxt/
+*.tsbuildinfo
+next-env.d.ts
+
+# biến môi trường và bí mật: KHÔNG BAO GIỜ commit
+.env
+.env.*
+!.env.example
+*.pem
+*.csv
+
+# test
+coverage/
+playwright-report/
+test-results/
+
+# hệ điều hành, editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# log
+*.log
+npm-debug.log*
