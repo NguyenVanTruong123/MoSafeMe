@@ -3,9 +3,10 @@
 import {
   CHAT_SUGGESTIONS,
   chatOpening,
-  MAX_ATTACHMENT_LENGTH,
+  imageRoom,
   MAX_CHAT_QUESTIONS,
   MAX_QUESTION_LENGTH,
+  mergeAttachmentText,
   type AnalysisResult,
   type ChatTurn,
   type RiskLevel,
@@ -18,6 +19,7 @@ import {
   useChatAttachment,
   type ImageAttachment,
 } from "./chat-attachment";
+import type { SelectionInfo } from "./overlay/selection";
 import { EvidenceList } from "./result-panel";
 
 const BANNER: Record<RiskLevel, { label: string; style: string }> = {
@@ -26,13 +28,21 @@ const BANNER: Record<RiskLevel, { label: string; style: string }> = {
   no_signal: { label: "Chưa thấy dấu hiệu", style: "bg-slate-600" },
 };
 
-/** Câu hỏi mặc định khi người dùng chỉ gắn đoạn rồi bấm gửi. */
+/** Câu hỏi mặc định khi người dùng chỉ gắn nội dung rồi bấm gửi. */
 const ATTACHMENT_QUESTION = "Đoạn này có đáng ngờ không?";
 
 const IMAGE_QUESTION = "Ảnh này có đáng ngờ không?";
 
-/** Lượt hội thoại kèm ảnh đã gửi và kết quả kiểm link để hiển thị. */
-type Turn = ChatTurn & { check?: ChatCheck; image?: ImageAttachment };
+const BOTH_QUESTION = "Đoạn và ảnh này có đáng ngờ không?";
+
+/** Lượt hội thoại kèm những gì đã gắn (để hiển thị) và kết quả kiểm link. */
+type Turn = ChatTurn & {
+  check?: ChatCheck;
+  selection?: { text: string; links: SelectionInfo["links"] };
+  image?: ImageAttachment;
+  /** Chữ đọc được từ ảnh; chưa có nghĩa là chưa đọc. */
+  imageText?: string;
+};
 
 type Props = {
   content: string;
@@ -50,7 +60,8 @@ export function ChatPanel({ content, result, hidden, onBack }: Props) {
   const [error, setError] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
-  const { attachment, problem, attachImage, clear } = useChatAttachment(!hidden);
+  const { pending, problem, attachImage, removeSelection, removeImage, clear } = useChatAttachment(!hidden);
+  const attached = pending.selection !== null || pending.image !== null;
   const [reading, setReading] = useState(false);
 
   useEffect(() => () => abort.current?.abort(), []);
@@ -79,11 +90,13 @@ export function ChatPanel({ content, result, hidden, onBack }: Props) {
     try {
       // Câu có ảnh: đọc chữ trước (chỉ một lần, thử lại không đọc lại nếu đã xong).
       const last = current.at(-1);
-      if (last?.image && !last.attachment) {
+      if (last?.image && last.imageText === undefined) {
         setReading(true);
-        const imageText = await readImageAttachment(last.image);
+        const selected = last.selection?.text ?? null;
+        const imageText = await readImageAttachment(last.image, imageRoom(selected));
         if (controller.signal.aborted) return;
-        updateLast({ attachment: { text: imageText } });
+        const text = mergeAttachmentText(selected, imageText);
+        updateLast({ imageText, attachment: { text, links: last.selection?.links ?? [] } });
         setReading(false);
       }
       const request = { content, result, turns: current.map(toRequestTurn) };
@@ -104,16 +117,18 @@ export function ChatPanel({ content, result, hidden, onBack }: Props) {
   };
 
   const ask = (question: string) => {
-    const fallback = attachment ? (attachment.kind === "image" ? IMAGE_QUESTION : ATTACHMENT_QUESTION) : "";
+    const { selection, image } = pending;
+    const fallback =
+      selection && image ? BOTH_QUESTION : image ? IMAGE_QUESTION : selection ? ATTACHMENT_QUESTION : "";
     const text = question.trim() || fallback;
     if (!text || busy || left <= 0) return;
     const turn: Turn = { role: "user", content: text.slice(0, MAX_QUESTION_LENGTH) };
-    if (attachment?.kind === "text") {
-      const { selection } = attachment;
-      turn.attachment = { text: selection.text.slice(0, MAX_ATTACHMENT_LENGTH), links: selection.links };
-    } else if (attachment?.kind === "image") {
-      turn.image = { preview: attachment.preview, qr: attachment.qr };
+    if (selection) {
+      turn.selection = { text: selection.text, links: selection.links };
+      turn.attachment = { text: mergeAttachmentText(selection.text, null), links: selection.links };
     }
+    // Có ảnh thì đoạn gắn được ghép lại sau khi đọc xong chữ trong ảnh.
+    if (image) turn.image = image;
     setDraft("");
     clear();
     window.getSelection()?.removeAllRanges();
@@ -161,7 +176,7 @@ export function ChatPanel({ content, result, hidden, onBack }: Props) {
         </div>
       )}
 
-      {asked === 0 && !attachment && (
+      {asked === 0 && !attached && (
         <div className="flex flex-wrap gap-2">
           {CHAT_SUGGESTIONS[result.level].map((s) => (
             <button
@@ -193,7 +208,9 @@ export function ChatPanel({ content, result, hidden, onBack }: Props) {
         }}
         className="sticky -bottom-4 -mx-1 flex flex-col gap-1.5 bg-white px-1 pt-1 pb-2"
       >
-        {attachment && left > 0 && <AttachmentPreview attachment={attachment} onRemove={clear} />}
+        {left > 0 && (
+          <AttachmentPreview pending={pending} onRemoveSelection={removeSelection} onRemoveImage={removeImage} />
+        )}
         <div className="flex gap-2">
           <label
             title="Gắn ảnh từ máy"
@@ -220,19 +237,13 @@ export function ChatPanel({ content, result, hidden, onBack }: Props) {
             disabled={left <= 0}
             aria-label="Câu hỏi của bạn"
             placeholder={
-              left <= 0
-                ? "Đã hết lượt hỏi cho đoạn này"
-                : attachment
-                  ? attachment.kind === "image"
-                    ? "Hỏi về ảnh này…"
-                    : "Hỏi về đoạn đã chọn…"
-                  : "Nhập câu hỏi…"
+              left <= 0 ? "Đã hết lượt hỏi cho đoạn này" : attached ? "Hỏi về phần đã gắn…" : "Nhập câu hỏi…"
             }
             className="min-w-0 flex-1 rounded-xl bg-slate-100 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-200"
           />
           <button
             type="submit"
-            disabled={busy || left <= 0 || (!draft.trim() && !attachment)}
+            disabled={busy || left <= 0 || (!draft.trim() && !attached)}
             className="rounded-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-40"
           >
             Gửi
@@ -281,16 +292,16 @@ function Bubble({ turn }: { turn: Turn }) {
           // eslint-disable-next-line @next/next/no-img-element -- ảnh tạm trong bộ nhớ
           <img src={turn.image.preview} alt="Ảnh đã gửi" className="mb-1 max-h-32 rounded-lg bg-white object-contain" />
         )}
-        {turn.image && turn.attachment && (
+        {turn.selection && (
+          <p className="mb-1 line-clamp-4 border-l-2 border-indigo-200 pl-2 text-xs text-indigo-100 italic">
+            “{turn.selection.text}”
+          </p>
+        )}
+        {turn.imageText && (
           <details className="mb-1 text-xs text-indigo-100">
             <summary className="cursor-pointer">Chữ đọc từ ảnh (AI có thể đọc sai)</summary>
-            <p className="mt-1">{turn.attachment.text}</p>
+            <p className="mt-1">{turn.imageText}</p>
           </details>
-        )}
-        {!turn.image && turn.attachment && (
-          <p className="mb-1 line-clamp-4 border-l-2 border-indigo-200 pl-2 text-xs text-indigo-100 italic">
-            “{turn.attachment.text}”
-          </p>
         )}
         <p>{turn.content.trim()}</p>
       </div>

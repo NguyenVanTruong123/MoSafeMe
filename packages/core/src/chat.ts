@@ -84,6 +84,22 @@ Quy tắc bắt buộc:
 
 Cách viết: tiếng Việt đơn giản, ngắn (tối đa khoảng 6 dòng), mỗi ý một dòng, không dùng ký hiệu markdown.`;
 
+const SELECTION_HEADER = "Đoạn đã chọn:\n";
+const IMAGE_HEADER = "\n\nChữ trong ảnh:\n";
+const MERGE_ROOM = MAX_ATTACHMENT_LENGTH - SELECTION_HEADER.length - IMAGE_HEADER.length;
+
+/** Số ký tự chữ trong ảnh được dùng khi gửi kèm đoạn đã chọn: đoạn chọn được giữ ít nhất một nửa. */
+export function imageRoom(selected: string | null): number {
+  return selected ? MERGE_ROOM - Math.min(selected.length, Math.floor(MERGE_ROOM / 2)) : MAX_ATTACHMENT_LENGTH;
+}
+
+/** Ghép đoạn bôi đen và chữ đọc từ ảnh thành một đoạn gắn, không quá độ dài cho phép. */
+export function mergeAttachmentText(selected: string | null, fromImage: string | null): string {
+  if (!selected || !fromImage) return (selected || fromImage || "").slice(0, MAX_ATTACHMENT_LENGTH);
+  const image = fromImage.slice(0, imageRoom(selected));
+  return `${SELECTION_HEADER}${selected.slice(0, MERGE_ROOM - image.length)}${IMAGE_HEADER}${image}`;
+}
+
 /** Lượt hỏi gửi cho AI: đoạn gắn thêm và kết quả kiểm tra nằm trong thẻ dữ liệu. */
 function toMessage(turn: ChatTurn, findings: readonly string[]): ChatMessage {
   if (turn.role === "assistant") return { role: turn.role, content: protect(turn.content) };

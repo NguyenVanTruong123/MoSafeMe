@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buildChat, ChatRequestSchema, hideInventedContacts, MAX_CHAT_QUESTIONS, type ChatRequest } from "./chat";
+import {
+  buildChat,
+  ChatRequestSchema,
+  hideInventedContacts,
+  imageRoom,
+  MAX_ATTACHMENT_LENGTH,
+  MAX_CHAT_QUESTIONS,
+  mergeAttachmentText,
+  type ChatRequest,
+} from "./chat";
 
 const result: ChatRequest["result"] = {
   level: "danger",
@@ -106,5 +115,28 @@ describe("đoạn gắn thêm", () => {
 describe("hideInventedContacts theo tên miền đăng ký", () => {
   it("bỏ hay thêm www vẫn là link đã biết", () => {
     expect(hideInventedContacts("chuyển sang youtube.com", "tới www.youtube.com.")).toBe("chuyển sang youtube.com");
+  });
+});
+
+describe("mergeAttachmentText", () => {
+  it("một phần thì giữ nguyên, hai phần thì ghi nhãn", () => {
+    expect(mergeAttachmentText("chữ", null)).toBe("chữ");
+    expect(mergeAttachmentText(null, "ảnh")).toBe("ảnh");
+    expect(mergeAttachmentText("chữ", "ảnh")).toBe("Đoạn đã chọn:\nchữ\n\nChữ trong ảnh:\nảnh");
+    expect(mergeAttachmentText(null, null)).toBe("");
+  });
+
+  it("cả hai quá dài thì mỗi phần vẫn còn khoảng một nửa", () => {
+    const out = mergeAttachmentText("a".repeat(3000), "b".repeat(3000));
+    expect(out.length).toBe(MAX_ATTACHMENT_LENGTH);
+    expect(out.split("a").length - 1).toBeGreaterThan(900);
+    expect(out.split("b").length - 1).toBeGreaterThan(900);
+  });
+
+  it("phần ngắn nhường chỗ cho phần dài; chữ ảnh vừa đúng chỗ thì không bị cắt", () => {
+    const image = "b".repeat(imageRoom("ngắn"));
+    const out = mergeAttachmentText("ngắn", image);
+    expect(out.endsWith(image)).toBe(true);
+    expect(out.length).toBeLessThanOrEqual(MAX_ATTACHMENT_LENGTH);
   });
 });
