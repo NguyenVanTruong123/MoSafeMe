@@ -15,4 +15,5 @@ export * from "./link-check";
 export * from "./domain-age";
 export * from "./conversation";
 export * from "./vietqr";
+export * from "./image-content";
 export * from "./safe-browsing";

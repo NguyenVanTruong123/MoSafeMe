@@ -2,7 +2,7 @@
 
 Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoMo Tech Contest. Bôi đen một đoạn tin nhắn hoặc bài đăng, bấm vào chấm đỏ nhỏ ở cuối đoạn, ScamLens VN cho biết mức rủi ro kèm **bằng chứng có thể kiểm tra**.
 
-> Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI, đối chiếu với kho tri thức có nguồn (15 kịch bản). Đã đọc được mã QR. Chưa có: tiện ích trình duyệt, đọc chữ trong ảnh chụp màn hình.
+> Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI, đối chiếu với kho tri thức có nguồn (15 kịch bản). Đã kiểm tra được ảnh và mã QR. Chưa có: tiện ích trình duyệt.
 
 ## Nguyên tắc bằng chứng
 
@@ -18,7 +18,7 @@ Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoM
 
 - Tên miền đăng ký (không gồm đường dẫn) được gửi tới máy chủ RDAP của nhà đăng ký, tìm theo danh bạ của IANA, để biết ngày đăng ký. Đăng ký trong 30 ngày gần đây là tín hiệu phụ. Đuôi .vn chưa tra được qua RDAP.
 
-- Mã QR được đọc ngay trên trình duyệt, ảnh không gửi đi. Mã chuyển tiền VietQR được phân tích trên máy; mã chứa link hoặc chữ thì phần chữ đó được kiểm tra như tin nhắn. Tên ngân hàng theo danh sách công khai tại api.vietqr.io.
+- Kiểm tra ảnh (tải lên, dán, hoặc chụp vùng bằng Alt+A): mã QR được đọc ngay trên trình duyệt. Chỉ khi người dùng đồng ý, ảnh mới được gửi nguyên (không che được thông tin trong ảnh) tới nhà cung cấp AI để chép chữ; máy chủ không lưu ảnh. Chữ đọc được cùng mô tả mã QR (không gồm số tài khoản) đi qua đúng đường phân tích văn bản. Tên ngân hàng theo danh sách công khai tại api.vietqr.io.
 
 Cảnh báo từ danh sách của Google mang tính nghi ngờ: [Advisory provided by Google](https://developers.google.com/safe-browsing/v4/advisory). Google không bảo đảm danh sách đầy đủ hay không có sai sót. API này chỉ dành cho mục đích phi thương mại.
 

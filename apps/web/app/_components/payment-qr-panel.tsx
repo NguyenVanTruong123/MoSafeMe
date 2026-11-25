@@ -8,7 +8,7 @@ function formatAmount(amount: string): string {
   return Number.isFinite(value) ? `${value.toLocaleString("vi-VN")} đồng` : amount;
 }
 
-/** Thông tin đọc được từ mã chuyển tiền. Phân tích ngay trên máy, không gửi đi đâu. */
+/** Thông tin đọc được từ mã chuyển tiền. Mã được giải trên máy người dùng. */
 export function PaymentQrPanel({ payment }: { payment: PaymentQr }) {
   const rows: Array<[string, string]> = [
     ["Ngân hàng", payment.bankName ?? `Không rõ (mã ${payment.bankBin})`],
@@ -57,7 +57,7 @@ export function PaymentQrPanel({ payment }: { payment: PaymentQr }) {
         </section>
       )}
       <p className="text-xs text-slate-500">
-        Mã được đọc ngay trên máy bạn, thông tin này không gửi đi đâu. ScamLens VN không biết chủ tài khoản là ai.
+        Mã QR được đọc ngay trên máy bạn. ScamLens VN không biết chủ tài khoản là ai.
       </p>
     </div>
   );

@@ -6,7 +6,7 @@ import { CHAT, CONTACTS, ME, POSTS, type Person, type Post } from "@/lib/demo-co
 import { ShieldIcon } from "../overlay/floating-window";
 import { useScamLens } from "../overlay/scamlens-overlay";
 import { anchorFromElement } from "../overlay/selection";
-import { QrCheckBar, useQrCheck } from "./qr-check";
+import { ImageCheckBar, useImageCheck } from "./image-check";
 
 /**
  * Trang mạng xã hội giả lập để thử ScamLens VN như khi dùng tiện ích trên trang thật.
@@ -96,7 +96,7 @@ function Composer() {
   const { analyze } = useScamLens();
   const [text, setText] = useState("");
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const qr = useQrCheck();
+  const imageCheck = useImageCheck();
   const trimmed = text.trim();
   const valid = trimmed.length >= MIN_TEXT_LENGTH && trimmed.length <= MAX_TEXT_LENGTH;
 
@@ -115,7 +115,7 @@ function Composer() {
             const image = Array.from(e.clipboardData.files).find((f) => f.type.startsWith("image/"));
             if (!image) return;
             e.preventDefault();
-            void qr.check(image);
+            imageCheck.check(image);
           }}
           maxLength={MAX_TEXT_LENGTH}
           rows={2}
@@ -136,7 +136,7 @@ function Composer() {
           Kiểm tra
         </button>
       </div>
-      <QrCheckBar {...qr} />
+      <ImageCheckBar {...imageCheck} />
     </section>
   );
 }

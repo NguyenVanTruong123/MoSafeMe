@@ -127,6 +127,7 @@ Quy tắc bắt buộc:
 - Không tự đưa ra số điện thoại, số tài khoản, đường link làm nơi liên hệ.
 - Các nhãn như [SỐ ĐIỆN THOẠI], [MÃ OTP] là thông tin đã được che trước khi đến bạn.
 - Nếu các dòng bắt đầu bằng "Người kia:" hoặc "Tôi:" thì đây là hội thoại, "Tôi" là người đang nhờ kiểm tra. Chỉ lời của "Người kia" mới là dấu hiệu; lời của "Tôi" chỉ để hiểu ngữ cảnh, không trích làm bằng chứng. "quote" không gồm nhãn người nói.
+- Dòng bắt đầu bằng "Mã QR trong ảnh" do hệ thống đọc từ mã QR. Nếu nội dung hứa cho nhận tiền, quà hoặc hoàn tiền mà mã lại là mã chuyển tiền đi thì đó là dấu hiệu rõ ràng. Mã chuyển tiền đi kèm việc mua bán, trả tiền bình thường thì không phải dấu hiệu.
 
 Trả về đúng một đối tượng JSON với các trường:
 - "level": "no_signal" (chưa thấy dấu hiệu) | "caution" (đáng ngờ) | "danger" (nhiều dấu hiệu rõ ràng).

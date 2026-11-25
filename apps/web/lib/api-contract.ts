@@ -50,6 +50,24 @@ export const StreamEventSchema = z.discriminatedUnion("type", [
 ]);
 export type StreamEvent = z.infer<typeof StreamEventSchema>;
 
+/** Ảnh gửi lên dạng data URL; trình duyệt đã thu nhỏ trước khi gửi. */
+const MAX_IMAGE_URL_LENGTH = 2_800_000;
+export const MAX_IMAGE_BODY_BYTES = MAX_IMAGE_URL_LENGTH + 1000;
+
+export const ReadImageRequestSchema = z.object({
+  image: z
+    .string()
+    .max(MAX_IMAGE_URL_LENGTH)
+    .regex(/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/),
+});
+
+export const ReadImageResponseSchema = z.object({
+  /** Chữ đọc được trong ảnh, có thể rỗng. */
+  text: z.string(),
+  model: z.string(),
+});
+export type ReadImageResponse = z.infer<typeof ReadImageResponseSchema>;
+
 export const ApiErrorSchema = z.object({
   error: z.string(),
   /** Hết lượt của phiên: giao diện cho phép bắt đầu phiên mới. */
