@@ -68,7 +68,7 @@ function DemoNotice() {
     <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-[13px] text-amber-900">
       <ShieldIcon className="mr-1 inline size-4 align-[-3px]" />
       Đây là <b>mạng xã hội giả lập</b> để thử ScamLens VN. Bôi đen chữ bất kỳ trên trang, rồi bấm vào{" "}
-      <span className="inline-block size-2.5 rounded-full bg-rose-500 align-middle ring-2 ring-white" /> chấm đỏ nhỏ ở cuối
+      <b>biểu tượng khiên</b> ở cuối
       đoạn.
     </div>
   );
