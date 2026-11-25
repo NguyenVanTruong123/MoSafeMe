@@ -1,8 +1,8 @@
 import type { Evidence, PaymentQr, QrContent } from "@scamlens/core";
 import type { AnalyzeResponse } from "@/lib/api-contract";
 import { ImageConsentPanel } from "../image-consent-panel";
-import { PaymentQrPanel } from "../payment-qr-panel";
-import { EvidenceList, ResultPanel } from "../result-panel";
+import { EvidenceList } from "../result-panel";
+import { ResultView } from "../result-view";
 
 export type WindowStatus =
   | { kind: "loading"; label: string; evidence: Evidence[] }
@@ -46,17 +46,6 @@ export function WindowBody({ status, onRestartSession }: Props) {
         </div>
       );
     case "done":
-      return (
-        <div className="flex flex-col gap-4">
-          {status.image && (
-            <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 ring-1 ring-amber-200">
-              Kết quả dựa trên <b>chữ AI đọc từ ảnh</b>, có thể đọc sai. Đối chiếu ở mục “Đoạn đã kiểm tra” phía dưới.
-              Ảnh chụp không cho biết địa chỉ thật nằm sau chữ bấm được.
-            </p>
-          )}
-          <ResultPanel analyzedText={status.text} response={status.response} />
-          {status.image?.payment && <PaymentQrPanel payment={status.image.payment} />}
-        </div>
-      );
+      return <ResultView response={status.response} text={status.text} image={status.image} />;
   }
 }

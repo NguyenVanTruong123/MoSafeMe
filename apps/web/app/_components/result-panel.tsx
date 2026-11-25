@@ -17,9 +17,10 @@ const EVIDENCE_STYLE: Record<EvidenceLevel, { label: string; chip: string }> = {
 type Props = {
   analyzedText: string;
   response: AnalyzeResponse;
+  onChat: () => void;
 };
 
-export function ResultPanel({ analyzedText, response }: Props) {
+export function ResultPanel({ analyzedText, response, onChat }: Props) {
   const { result, downgraded, raisedBySystem, droppedEvidence, redactedCount, checkedLinks } = response;
   const { aiModel, safeBrowsing } = response;
   const hasGoogleEvidence = result.evidence.some((e) => e.source?.name === GOOGLE_ADVISORY_NAME);
@@ -117,11 +118,10 @@ export function ResultPanel({ analyzedText, response }: Props) {
 
       <button
         type="button"
-        disabled
-        className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
-        title="Sắp có"
+        onClick={onChat}
+        className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700"
       >
-        Trao đổi thêm với AI (sắp có)
+        Trao đổi thêm với AI
       </button>
     </div>
   );

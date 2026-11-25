@@ -59,6 +59,10 @@ npm test        # test đơn vị của packages/core
 
 `/api/analyze` trả mỗi dòng một sự kiện JSON: bằng chứng do code đo được gửi ngay khi có (`partial`), sau đó là kết quả cuối (`result`) hoặc lỗi (`error`). Lỗi đầu vào và hết lượt vẫn trả JSON kèm mã HTTP.
 
+## Trao đổi thêm
+
+Sau khi có kết quả, người dùng hỏi tiếp tối đa 8 câu về đoạn đó (`/api/chat`, AI SDK `streamText`). Đoạn văn và câu hỏi được che dữ liệu trước khi gửi; số điện thoại, link do AI tự đưa ra bị ẩn. Hội thoại không được lưu.
+
 ## Giới hạn lượt gọi
 
 Mỗi phiên trình duyệt được 15 lượt kiểm tra, có nút bắt đầu phiên mới. Thêm lớp chặn 60 lượt một giờ cho mỗi IP, đếm trong bộ nhớ máy chủ nên chỉ là giới hạn tương đối.

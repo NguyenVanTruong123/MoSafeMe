@@ -18,3 +18,4 @@ export * from "./vietqr";
 export * from "./image-content";
 export * from "./link-context";
 export * from "./safe-browsing";
+export * from "./chat";

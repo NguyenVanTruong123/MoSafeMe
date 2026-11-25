@@ -68,6 +68,14 @@ export const ReadImageResponseSchema = z.object({
 });
 export type ReadImageResponse = z.infer<typeof ReadImageResponseSchema>;
 
+/** Một dòng trong luồng trả về của /api/chat. */
+export const ChatEventSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("delta"), text: z.string() }),
+  z.object({ type: z.literal("done") }),
+  z.object({ type: z.literal("error"), error: z.string() }),
+]);
+export type ChatEvent = z.infer<typeof ChatEventSchema>;
+
 export const ApiErrorSchema = z.object({
   error: z.string(),
   /** Hết lượt của phiên: giao diện cho phép bắt đầu phiên mới. */

@@ -1,21 +1,50 @@
 /** Gọi API của ScamLens VN từ trình duyệt. */
-import type { Evidence, LinkTarget } from "@scamlens/core";
-import { ApiErrorSchema, ReadImageResponseSchema, StreamEventSchema, type AnalyzeResponse } from "./api-contract";
+import type { ChatRequest, Evidence, LinkTarget } from "@scamlens/core";
+import {
+  ApiErrorSchema,
+  ChatEventSchema,
+  ReadImageResponseSchema,
+  StreamEventSchema,
+  type AnalyzeResponse,
+} from "./api-contract";
 import { readLines } from "./read-lines";
 
 export class SessionLimitError extends Error {}
 
-async function post(path: string, body: unknown): Promise<Response> {
+async function post(path: string, body: unknown, signal?: AbortSignal): Promise<Response> {
   const res = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    ...(signal ? { signal } : {}),
   });
   if (res.ok) return res;
   const err = ApiErrorSchema.safeParse(await res.json().catch(() => null));
   if (!err.success) throw new Error("Máy chủ không phản hồi đúng.");
   if (err.data.code === "session_limit") throw new SessionLimitError(err.data.error);
   throw new Error(err.data.error);
+}
+
+/** Hỏi tiếp về đoạn đã kiểm tra; `onDelta` nhận từng đoạn chữ của câu trả lời. */
+export async function requestChat(
+  request: ChatRequest,
+  signal: AbortSignal,
+  onDelta: (text: string) => void,
+): Promise<void> {
+  const res = await post("/api/chat", request, signal);
+  if (!res.body) throw new Error("Máy chủ không phản hồi đúng.");
+
+  let finished = false;
+  let failure: string | null = null;
+  await readLines(res.body, (line) => {
+    const event = ChatEventSchema.parse(JSON.parse(line));
+    if (event.type === "delta") onDelta(event.text);
+    else if (event.type === "done") finished = true;
+    else failure = event.error;
+  }).catch(() => {
+    failure ??= "Câu trả lời bị gián đoạn.";
+  });
+  if (!finished || failure) throw new Error(failure ?? "Câu trả lời bị gián đoạn.");
 }
 
 /** AI chép chữ trong ảnh (data URL). */
