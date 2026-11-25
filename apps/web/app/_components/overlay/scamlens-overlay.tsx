@@ -6,6 +6,7 @@ import { MAX_TEXT_LENGTH, MIN_TEXT_LENGTH } from "@/lib/api-contract";
 import { canCaptureScreen, captureScreenFrame, toUploadDataUrl } from "@/lib/image";
 import { decodeQrImage } from "@/lib/qr/decode";
 import { requestAnalysis, requestImageText, SessionLimitError } from "@/lib/requests";
+import { ChatPresenceContext } from "./chat-presence";
 import { CropOverlay } from "./crop-overlay";
 import { FloatingWindow } from "./floating-window";
 import { readSelection, type Anchor, type SelectionInfo } from "./selection";
@@ -49,6 +50,8 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
   const [frame, setFrame] = useState<string | null>(null);
   const requestId = useRef(0);
   const capturing = useRef(false);
+  /** Đang mở khung chat: đoạn bôi đen gắn vào câu hỏi nên không hiện khiên. */
+  const [chatVisible, setChatVisible] = useState(false);
 
   useEffect(() => {
     // Chỉ cập nhật khi thả chuột/phím để chấm không chạy theo lúc đang kéo.
@@ -222,7 +225,7 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
     <ScamLensContext.Provider value={api}>
       {children}
 
-      {selection && !frame && (
+      {selection && !frame && !chatVisible && (
         <SelectionDot
           x={selection.end.x}
           y={selection.end.y}
@@ -232,7 +235,9 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
 
       {win && (
         <FloatingWindow key={win.id} anchor={win.anchor} onClose={close}>
-          <WindowBody status={win.status} onRestartSession={(retry) => void restartSession(retry)} />
+          <ChatPresenceContext.Provider value={setChatVisible}>
+            <WindowBody status={win.status} onRestartSession={(retry) => void restartSession(retry)} />
+          </ChatPresenceContext.Provider>
         </FloatingWindow>
       )}
 

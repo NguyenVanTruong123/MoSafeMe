@@ -1,4 +1,4 @@
-import type { ChatTurn } from "@scamlens/core";
+import type { ChatMessage } from "@scamlens/core";
 import { streamText } from "ai";
 import { loadModelConfig } from "./model";
 
@@ -6,7 +6,7 @@ const TIMEOUT_MS = 30_000;
 const MAX_OUTPUT_TOKENS = 600;
 
 /** Trả lời của AI, phát ra từng đoạn chữ. Ném lỗi nếu model lỗi giữa chừng hoặc không trả gì. */
-export async function* streamChatAnswer(instructions: string, turns: ChatTurn[]): AsyncGenerator<string> {
+export async function* streamChatAnswer(instructions: string, turns: ChatMessage[]): AsyncGenerator<string> {
   const config = loadModelConfig();
   let failure: unknown = null;
   const result = streamText({

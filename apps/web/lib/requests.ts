@@ -6,6 +6,7 @@ import {
   ReadImageResponseSchema,
   StreamEventSchema,
   type AnalyzeResponse,
+  type ChatEvent,
 } from "./api-contract";
 import { readLines } from "./read-lines";
 
@@ -25,11 +26,13 @@ async function post(path: string, body: unknown, signal?: AbortSignal): Promise<
   throw new Error(err.data.error);
 }
 
-/** Hỏi tiếp về đoạn đã kiểm tra; `onDelta` nhận từng đoạn chữ của câu trả lời. */
+export type ChatCheck = Omit<Extract<ChatEvent, { type: "evidence" }>, "type">;
+
+/** Hỏi tiếp về đoạn đã kiểm tra; `onDelta` nhận từng đoạn chữ, `onCheck` nhận kết quả kiểm link. */
 export async function requestChat(
   request: ChatRequest,
   signal: AbortSignal,
-  onDelta: (text: string) => void,
+  { onDelta, onCheck }: { onDelta: (text: string) => void; onCheck: (check: ChatCheck) => void },
 ): Promise<void> {
   const res = await post("/api/chat", request, signal);
   if (!res.body) throw new Error("Máy chủ không phản hồi đúng.");
@@ -39,6 +42,7 @@ export async function requestChat(
   await readLines(res.body, (line) => {
     const event = ChatEventSchema.parse(JSON.parse(line));
     if (event.type === "delta") onDelta(event.text);
+    else if (event.type === "evidence") onCheck(event);
     else if (event.type === "done") finished = true;
     else failure = event.error;
   }).catch(() => {

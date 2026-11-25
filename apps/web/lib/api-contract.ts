@@ -70,6 +70,13 @@ export type ReadImageResponse = z.infer<typeof ReadImageResponseSchema>;
 
 /** Một dòng trong luồng trả về của /api/chat. */
 export const ChatEventSchema = z.discriminatedUnion("type", [
+  /** Kết quả kiểm tra link của câu vừa hỏi, gửi trước câu trả lời. */
+  z.object({
+    type: z.literal("evidence"),
+    evidence: z.array(EvidenceSchema),
+    checkedLinks: z.number().int().min(0),
+    findings: z.array(z.string()),
+  }),
   z.object({ type: z.literal("delta"), text: z.string() }),
   z.object({ type: z.literal("done") }),
   z.object({ type: z.literal("error"), error: z.string() }),

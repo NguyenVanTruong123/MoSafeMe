@@ -47,7 +47,7 @@ async function lookupSafeBrowsing(
 }
 
 /** Đi theo link tìm đích thật, rồi tra cả link gốc lẫn đích với Google và RDAP. */
-async function checkLinks(linkText: string, checkedAt: string) {
+export async function checkLinks(linkText: string, checkedAt: string) {
   const destinations = await inspectDestinations(linkText, requestHop, checkedAt);
   const [google, domainAge] = await Promise.all([
     lookupSafeBrowsing(destinations.lookupText, checkedAt),

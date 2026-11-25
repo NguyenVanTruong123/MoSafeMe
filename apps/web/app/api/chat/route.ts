@@ -2,17 +2,19 @@ import { buildChat, ChatRequestSchema, hideInventedContacts } from "@scamlens/co
 import { streamChatAnswer } from "@/lib/ai/chat";
 import type { ChatEvent } from "@/lib/api-contract";
 import { jsonError } from "@/lib/api-guard";
+import { checkQuestion } from "@/lib/check-attachment";
 import { clientIp, takeIpSlot } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-const MAX_BODY_BYTES = 120_000;
+const MAX_BODY_BYTES = 500_000;
 
 /**
  * Hỏi đáp tiếp về một đoạn đã kiểm tra. Số câu mỗi hội thoại do khuôn yêu cầu giới hạn, lạm dụng
  * bị chặn theo IP; không trừ lượt kiểm tra của phiên. Không lưu và không ghi nội dung vào log.
  *
+ * Link trong câu hỏi và đoạn gắn thêm được kiểm tra trước, kết quả gửi ngay rồi mới đến lời AI.
  * Chữ được gửi theo từng dòng trọn vẹn để kịp ẩn số điện thoại, link do AI tự đưa ra.
  */
 export async function POST(request: Request): Promise<Response> {
@@ -35,7 +37,6 @@ export async function POST(request: Request): Promise<Response> {
     });
   }
 
-  const { instructions, turns, allowedContext } = buildChat(input.data);
   const encoder = new TextEncoder();
   let closed = false;
   const stream = new ReadableStream<Uint8Array>({
@@ -43,8 +44,13 @@ export async function POST(request: Request): Promise<Response> {
       const emit = (event: ChatEvent) => {
         if (!closed) controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
       };
-      const emitLine = (line: string) => emit({ type: "delta", text: hideInventedContacts(line, allowedContext) });
       try {
+        // Khuôn yêu cầu bảo đảm lượt cuối là câu hỏi của người dùng.
+        const latest = input.data.turns.at(-1);
+        const check = latest ? await checkQuestion(latest) : null;
+        if (check) emit({ type: "evidence", ...check });
+        const { instructions, turns, allowedContext } = buildChat(input.data, check?.findings ?? []);
+        const emitLine = (line: string) => emit({ type: "delta", text: hideInventedContacts(line, allowedContext) });
         let pending = "";
         for await (const chunk of streamChatAnswer(instructions, turns)) {
           pending += chunk;
