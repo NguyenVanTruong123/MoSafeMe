@@ -3,8 +3,8 @@
 import { buildImageText, classifyQr, describeQr, type LinkTarget, type PaymentQr, type QrContent } from "@scamlens/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { MAX_TEXT_LENGTH, MIN_TEXT_LENGTH } from "@/lib/api-contract";
-import { canCaptureScreen, captureScreenFrame, toUploadDataUrl } from "@/lib/image";
-import { decodeQrImage } from "@/lib/qr/decode";
+import { toUploadDataUrl } from "@/lib/image";
+import { apiFetch, canCaptureScreen, captureScreenFrame, decodeQrImage } from "@/lib/platform";
 import { requestAnalysis, requestImageText, SessionLimitError } from "@/lib/requests";
 import { ChatPresenceContext, type ChatImageReceiver } from "./chat-presence";
 import { CropOverlay } from "./crop-overlay";
@@ -211,7 +211,7 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
 
   /** Xoá bộ đếm của phiên rồi làm lại đúng việc đang dở. */
   const restartSession = useCallback(async (retry: () => void) => {
-    const res = await fetch("/api/session", { method: "DELETE" }).catch(() => null);
+    const res = await apiFetch("/api/session", { method: "DELETE" }).catch(() => null);
     if (res?.ok) retry();
   }, []);
 

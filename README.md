@@ -2,7 +2,7 @@
 
 Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoMo Tech Contest. Bôi đen một đoạn tin nhắn hoặc bài đăng, bấm vào biểu tượng khiên nhỏ ở cuối đoạn, ScamLens VN cho biết mức rủi ro kèm **bằng chứng có thể kiểm tra**.
 
-> Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI, đối chiếu với kho tri thức có nguồn (25 kịch bản). Đã kiểm tra được ảnh và mã QR. Chưa có: tiện ích trình duyệt.
+> Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI, đối chiếu với kho tri thức có nguồn (25 kịch bản). Đã kiểm tra được ảnh và mã QR. Tiện ích Chrome/Edge chạy được trên trang bất kỳ, mới thử trên trang thử nghiệm, chưa thử trên Facebook, Zalo.
 
 ## Nguyên tắc bằng chứng
 
@@ -35,6 +35,7 @@ Cảnh báo từ danh sách của Google mang tính nghi ngờ: [Advisory provid
 ```
 packages/core   logic phát hiện: schema kết quả, quy tắc bằng chứng, che dữ liệu, phân tích link
 apps/web        Next.js 15: trang demo (mạng xã hội giả lập) và API /api/analyze
+apps/extension  Tiện ích Chrome/Edge (WXT, Manifest V3), dùng chung giao diện với apps/web
 ```
 
 ## Chạy thử
@@ -67,6 +68,21 @@ Sau khi có kết quả, người dùng hỏi tiếp tối đa 8 câu về đo�
 
 Mỗi phiên trình duyệt được 15 lượt kiểm tra, có nút bắt đầu phiên mới. Thêm lớp chặn 60 lượt một giờ cho mỗi IP, đếm trong bộ nhớ máy chủ nên chỉ là giới hạn tương đối.
 
+## Cài tiện ích trình duyệt
+
+```bash
+npm install
+npm run build -w @scamlens/extension
+```
+
+1. Mở `chrome://extensions` (Edge: `edge://extensions`), bật **Chế độ dành cho nhà phát triển**.
+2. Bấm **Tải tiện ích đã giải nén** (Load unpacked), chọn thư mục `apps/extension/.output/chrome-mv3`.
+3. Tải lại các trang đang mở. Bôi đen chữ rồi bấm biểu tượng khiên; `Alt + A` để chụp vùng.
+
+Tiện ích gọi máy chủ `https://scamlens-seven-gamma.vercel.app`; đổi bằng biến `WXT_API_BASE` lúc build.
+
+**Quyền:** tiện ích xin quyền trên mọi trang để hiện khiên khi bôi đen và chụp phần đang xem. Nội dung chỉ được gửi đi khi người dùng bấm kiểm tra hoặc gửi. Trên trang thật tiện ích không đoán người nói trong hội thoại.
+
 ## Thư viện sử dụng
 
 | Thư viện | Phiên bản | Giấy phép | Dùng cho |
@@ -82,6 +98,9 @@ Mỗi phiên trình duyệt được 15 lượt kiểm tra, có nút bắt đầ
 | @ai-sdk/amazon-bedrock | 5 | Apache-2.0 | Kết nối Amazon Bedrock |
 | zxing-wasm (dùng ZXing-C++, Apache-2.0) | 3 | MIT | Đọc mã QR trên trình duyệt |
 | jsQR | 1.4 | Apache-2.0 | Đọc mã QR, dự phòng |
+| WXT | 0.21 | MIT | Đóng gói tiện ích trình duyệt |
+| @wxt-dev/module-react | 1 | MIT | React cho WXT |
+| @tailwindcss/vite | 4 | MIT | CSS cho tiện ích |
 | Vitest | 5 | MIT | Test đơn vị |
 | TypeScript | 5.9 | Apache-2.0 | Ngôn ngữ |
 | ESLint | 9 | MIT | Kiểm tra mã |
@@ -96,4 +115,4 @@ Mỗi phiên trình duyệt được 15 lượt kiểm tra, có nút bắt đầ
 
 - **Claude Code** (Anthropic), model Claude Opus 5.5 và Claude Sonnet 5.5: lập kế hoạch, viết và review mã, chạy test.
 - **Claude Code subagent** (Claude Sonnet): tìm nguồn cảnh báo cho kho tri thức; câu trích được đối chiếu với trang gốc bằng script.
-- **Antigravity CLI (agy)**, model gemini-4-hydrogen-high: viết module phân tích link (`packages/core/src/url`), đã được review và bổ sung test.
+- **Antigravity CLI (agy)**, model gemini-4-hydrogen-high: viết module phân tích link (`packages/core/src/url`) và cầu nối gọi máy chủ của tiện ích (`apps/extension/lib/relay.ts`, `transport.ts`), đã được review và chạy test.

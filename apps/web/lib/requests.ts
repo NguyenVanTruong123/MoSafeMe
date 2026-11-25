@@ -8,12 +8,13 @@ import {
   type AnalyzeResponse,
   type ChatEvent,
 } from "./api-contract";
+import { apiFetch } from "@/lib/platform";
 import { readLines } from "./read-lines";
 
 export class SessionLimitError extends Error {}
 
 async function post(path: string, body: unknown, signal?: AbortSignal): Promise<Response> {
-  const res = await fetch(path, {
+  const res = await apiFetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),

@@ -3,7 +3,7 @@
 import { buildImageText, classifyQr, type QrContent } from "@scamlens/core";
 import { useState, type ReactNode } from "react";
 import { toUploadDataUrl } from "@/lib/image";
-import { decodeQrImage } from "@/lib/qr/decode";
+import { decodeQrImage } from "@/lib/platform";
 import { requestImageText } from "@/lib/requests";
 import { useChatPresence } from "./overlay/chat-presence";
 import type { SelectionInfo } from "./overlay/selection";

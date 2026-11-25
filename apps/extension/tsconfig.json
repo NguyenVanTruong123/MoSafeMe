@@ -1,0 +1,15 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "paths": {
+      "@/lib/platform": ["./lib/platform.ts"],
+      "@/*": ["../web/*"]
+    }
+  },
+  "include": [".wxt/wxt.d.ts", "entrypoints/**/*", "lib/**/*", "wxt.config.ts", "postcss-shadow.ts"]
+}
