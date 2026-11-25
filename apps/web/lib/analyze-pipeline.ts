@@ -1,4 +1,5 @@
 import {
+  buildLinkContext,
   checkSafeBrowsing,
   createDomainAgeChecker,
   finalizeAnalysis,
@@ -8,6 +9,7 @@ import {
   redactSensitive,
   totalRedactions,
   uniqueEvidence,
+  type LinkContext,
   type SafeBrowsingResult,
 } from "@scamlens/core";
 import { analyzeContent, type ContentAnalysis } from "./ai/analyze-content";
@@ -24,9 +26,9 @@ function describeError(err: unknown): string {
   return `${err.name}${status}`;
 }
 
-async function tryAnalyzeContent(redactedText: string): Promise<ContentAnalysis | null> {
+async function tryAnalyzeContent(redactedText: string, links: LinkContext): Promise<ContentAnalysis | null> {
   try {
-    return await analyzeContent(redactedText);
+    return await analyzeContent(redactedText, links);
   } catch (err) {
     console.error("[analyze] AI failed:", describeError(err));
     return null;
@@ -88,7 +90,7 @@ export async function runAnalysis(
 
   let aiFinished = false;
   const [ai, system] = await Promise.all([
-    tryAnalyzeContent(redaction.text).finally(() => {
+    tryAnalyzeContent(redaction.text, buildLinkContext(inspected.linkText, links)).finally(() => {
       aiFinished = true;
     }),
     checkLinks(inspected.linkText, checkedAt).then(({ destinations, google, domainAge }) => {

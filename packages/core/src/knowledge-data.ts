@@ -46,6 +46,7 @@ export const KNOWLEDGE_ENTRIES: KnowledgeEntry[] = [
   },
   {
     "id": "KB-02",
+    "needsUnofficialLink": true,
     "title": "Link giả nhận quà, đổi thưởng, trang đăng nhập giả",
     "signs": [
       "Tin nhắn hoặc email kèm link lạ mời nhận quà, nhận tiền hoặc đổi điểm thưởng sắp hết hạn",

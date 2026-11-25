@@ -24,6 +24,8 @@ export const KnowledgeEntrySchema = z.object({
   signs: z.array(z.string().min(1)).min(1),
   actions: z.array(z.string().min(1)).min(1),
   sources: z.array(KnowledgeSourceSchema).min(1),
+  /** Kịch bản dựa trên link giả: vô lý khi mọi link trong tin đều thuộc tên miền chính thức. */
+  needsUnofficialLink: z.boolean().optional(),
 });
 export type KnowledgeEntry = z.infer<typeof KnowledgeEntrySchema>;
 

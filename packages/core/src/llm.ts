@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { KNOWLEDGE_BASE, type KnowledgeEntry } from "./knowledge";
+import { NO_LINKS, type LinkContext } from "./link-context";
 import { extractUrls } from "./url/extract";
 
 /**
@@ -72,27 +73,47 @@ function toKnowledgeEvidence({ entry, quote }: KnowledgeMatch) {
 }
 
 /**
+ * Lời chê một đường link là giả, lạ hoặc không chính thức.
+ * Khớp nguyên từ: "lại", "giảm" không được tính là "lạ", "giả".
+ */
+const FAKE_LINK_CLAIM = /(?<!\p{L})(?:giả|mạo|lạ|đáng ngờ|không (?:phải|thuộc|chính thức))(?!\p{L})/iu;
+
+/** Nhận định chê chính một link chính thức là giả: trái với kết quả code đo được. */
+function contradictsOfficialLink(item: { reason: string; quote: string }): boolean {
+  return extractUrls(item.quote).length > 0 && FAKE_LINK_CLAIM.test(item.reason);
+}
+
+const OFFICIAL_LINKS_SUMMARY =
+  "Đường link nhìn thấy thuộc tên miền chính thức. Xem các dấu hiệu khác (nếu có) bên dưới.";
+
+/**
  * Đổi đầu ra LLM thành đầu vào của `finalizeAnalysis`. Nhận định của AI gắn mức "ai";
  * kịch bản khớp thành bằng chứng "knowledge" với lý do, nguồn và lời khuyên lấy từ kho.
  * Trích dẫn của cả hai loại được `finalizeAnalysis` đối chiếu với văn bản gốc.
+ * Khi mọi link đều chính thức, bỏ kịch bản và nhận định cho rằng link là giả.
  */
 export function toRawAnalysis(
   output: LlmAnalysis,
   knowledge: readonly KnowledgeEntry[] = KNOWLEDGE_BASE,
+  links: LinkContext = NO_LINKS,
 ): unknown {
-  const matches = pickMatches(output, knowledge);
+  const picked = pickMatches(output, knowledge);
+  const matches = links.allOfficial ? picked.filter((m) => !m.entry.needsUnofficialLink) : picked;
+  const claims = output.evidence.filter((e) => e.reason.trim().length > 0);
+  const kept = links.allOfficial ? claims.filter((e) => !contradictsOfficialLink(e)) : claims;
+  // Có thứ bị bỏ thì tên chiêu và lời tóm tắt của AI cũng dựa trên điều sai.
+  const corrected = matches.length < picked.length || kept.length < claims.length;
   const knownActions = matches.flatMap((m) => m.entry.actions);
   const actions = [...new Set([...knownActions, ...cleanList(output.actions, MAX_ACTIONS)])];
-  const scamType = output.scamType?.trim();
+  const scamType = corrected ? undefined : output.scamType?.trim();
   return {
     level: output.level,
     score: Math.round(Math.min(Math.max(output.score, 0), 100)),
     ...(scamType ? { scamType } : {}),
-    summary: output.summary.trim(),
+    summary: corrected ? OFFICIAL_LINKS_SUMMARY : output.summary.trim(),
     evidence: [
       ...matches.map(toKnowledgeEvidence),
-      ...output.evidence
-        .filter((e) => e.reason.trim().length > 0)
+      ...kept
         .slice(0, MAX_EVIDENCE)
         .map((e) => ({ level: "ai", reason: e.reason.trim(), quote: e.quote.trim() })),
     ],
@@ -129,6 +150,8 @@ Quy tắc bắt buộc:
 - Nếu các dòng bắt đầu bằng "Người kia:" hoặc "Tôi:" thì đây là hội thoại, "Tôi" là người đang nhờ kiểm tra. Chỉ lời của "Người kia" mới là dấu hiệu; lời của "Tôi" chỉ để hiểu ngữ cảnh, không trích làm bằng chứng. "quote" không gồm nhãn người nói.
 - Dòng bắt đầu bằng "Mã QR trong ảnh" do hệ thống đọc từ mã QR. Nếu nội dung hứa cho nhận tiền, quà hoặc hoàn tiền mà mã lại là mã chuyển tiền đi thì đó là dấu hiệu rõ ràng. Mã chuyển tiền đi kèm việc mua bán, trả tiền bình thường thì không phải dấu hiệu.
 
+- Phần giữa thẻ <kiem_tra_link> (nếu có) là kết quả do hệ thống đo, đáng tin hơn suy đoán. Tuyệt đối không nói một tên miền được ghi là chính thức là giả mạo hay lạ. Tên miền "không có trong danh sách" chưa chắc là giả.
+
 Trả về đúng một đối tượng JSON với các trường:
 - "level": "no_signal" (chưa thấy dấu hiệu) | "caution" (đáng ngờ) | "danger" (nhiều dấu hiệu rõ ràng).
 - "score": số từ 0 đến 100.
@@ -141,7 +164,9 @@ Trả về đúng một đối tượng JSON với các trường:
 Mọi chữ viết bằng tiếng Việt.`;
 
 /** Bọc nội dung người dùng; vô hiệu thẻ đóng giả để nội dung không "thoát" ra ngoài. */
-export function buildAnalysisPrompt(text: string): string {
-  const escaped = text.replace(/<(\s*\/?\s*)noi_dung/giu, "‹$1noi_dung");
-  return `<noi_dung>\n${escaped}\n</noi_dung>`;
+export function buildAnalysisPrompt(text: string, links: LinkContext = NO_LINKS): string {
+  const escaped = text.replace(/<(\s*\/?\s*)(noi_dung|kiem_tra_link)/giu, "‹$1$2");
+  const content = `<noi_dung>\n${escaped}\n</noi_dung>`;
+  if (links.facts.length === 0) return content;
+  return `${content}\n<kiem_tra_link>\n${links.facts.join("\n")}\n</kiem_tra_link>`;
 }
