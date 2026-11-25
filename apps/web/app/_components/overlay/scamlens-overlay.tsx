@@ -1,10 +1,11 @@
 "use client";
 
-import type { LinkTarget, PaymentQr } from "@scamlens/core";
+import type { Evidence, LinkTarget, PaymentQr } from "@scamlens/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AnalyzeResponseSchema, ApiErrorSchema, type AnalyzeResponse } from "@/lib/api-contract";
+import { ApiErrorSchema, StreamEventSchema, type AnalyzeResponse } from "@/lib/api-contract";
+import { readLines } from "@/lib/read-lines";
 import { PaymentQrPanel } from "../payment-qr-panel";
-import { ResultPanel } from "../result-panel";
+import { EvidenceList, ResultPanel } from "../result-panel";
 import { FloatingWindow } from "./floating-window";
 import { readSelection, type Anchor, type SelectionInfo } from "./selection";
 import { SelectionDot } from "./selection-dot";
@@ -15,7 +16,7 @@ type WindowState = {
   text: string;
   links: LinkTarget[];
   status:
-    | { kind: "loading" }
+    | { kind: "loading"; evidence: Evidence[] }
     | { kind: "payment"; payment: PaymentQr }
     | { kind: "error"; message: string; sessionLimit: boolean }
     | { kind: "done"; response: AnalyzeResponse };
@@ -38,22 +39,35 @@ export function useScamLens(): ScamLensApi {
   return api;
 }
 
-async function requestAnalysis(text: string, links: LinkTarget[]): Promise<AnalyzeResponse> {
+async function requestAnalysis(
+  text: string,
+  links: LinkTarget[],
+  onPartial: (evidence: Evidence[]) => void,
+): Promise<AnalyzeResponse> {
   const res = await fetch("/api/analyze", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text, links }),
   });
-  const data: unknown = await res.json().catch(() => null);
-  if (!res.ok) {
-    const err = ApiErrorSchema.safeParse(data);
+  if (!res.ok || !res.body) {
+    const err = ApiErrorSchema.safeParse(await res.json().catch(() => null));
     if (!err.success) throw new Error("Máy chủ không phản hồi đúng.");
     if (err.data.code === "session_limit") throw new SessionLimitError(err.data.error);
     throw new Error(err.data.error);
   }
-  const parsed = AnalyzeResponseSchema.safeParse(data);
-  if (!parsed.success) throw new Error("Kết quả trả về không đúng định dạng.");
-  return parsed.data;
+
+  let response: AnalyzeResponse | null = null;
+  let failure: string | null = null;
+  await readLines(res.body, (line) => {
+    const event = StreamEventSchema.parse(JSON.parse(line));
+    if (event.type === "partial") onPartial(event.evidence);
+    else if (event.type === "result") response = event.response;
+    else failure = event.error;
+  }).catch(() => {
+    failure ??= "Kết quả trả về bị gián đoạn hoặc không đúng định dạng.";
+  });
+  if (!response || failure) throw new Error(failure ?? "Chưa nhận được kết quả, vui lòng thử lại.");
+  return response;
 }
 
 /**
@@ -93,9 +107,12 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
   const analyze = useCallback((text: string, anchor: Anchor, links: LinkTarget[] = []) => {
     const id = ++requestId.current;
     setSelection(null);
-    setWin({ id, anchor, text, links, status: { kind: "loading" } });
+    setWin({ id, anchor, text, links, status: { kind: "loading", evidence: [] } });
 
-    requestAnalysis(text, links)
+    const onPartial = (evidence: Evidence[]) =>
+      setWin((w) => (w && w.id === id ? { ...w, status: { kind: "loading", evidence } } : w));
+
+    requestAnalysis(text, links, onPartial)
       .then((response) => {
         setWin((w) => (w && w.id === id ? { ...w, status: { kind: "done", response } } : w));
       })
@@ -161,7 +178,10 @@ function WindowBody({ state, onRestartSession }: { state: WindowState; onRestart
           <div className="h-6 w-32 animate-pulse rounded-full bg-slate-200" />
           <div className="h-2 w-full animate-pulse rounded-full bg-slate-100" />
           <div className="h-16 w-full animate-pulse rounded-lg bg-slate-100" />
-          <p className="text-sm text-slate-500">Đang kiểm tra…</p>
+          <p className="text-sm text-slate-500">
+            {state.status.evidence.length > 0 ? "Đã có kết quả kiểm tra bước đầu, đang phân tích tiếp…" : "Đang kiểm tra…"}
+          </p>
+          {state.status.evidence.length > 0 && <EvidenceList evidence={state.status.evidence} />}
         </div>
       );
     case "payment":

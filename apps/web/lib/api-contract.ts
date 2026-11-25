@@ -1,4 +1,4 @@
-import { AnalysisResultSchema } from "@scamlens/core";
+import { AnalysisResultSchema, EvidenceSchema } from "@scamlens/core";
 import { z } from "zod";
 
 /** Giới hạn độ dài đoạn được bôi đen, tránh gửi cả trang lên server. */
@@ -40,6 +40,15 @@ export const AnalyzeResponseSchema = z.object({
   remainingUses: z.number().int().min(0),
 });
 export type AnalyzeResponse = z.infer<typeof AnalyzeResponseSchema>;
+
+/** Một dòng trong luồng trả về của /api/analyze. */
+export const StreamEventSchema = z.discriminatedUnion("type", [
+  /** Bằng chứng do code đo được, gửi trước khi có kết luận. */
+  z.object({ type: z.literal("partial"), evidence: z.array(EvidenceSchema) }),
+  z.object({ type: z.literal("result"), response: AnalyzeResponseSchema }),
+  z.object({ type: z.literal("error"), error: z.string() }),
+]);
+export type StreamEvent = z.infer<typeof StreamEventSchema>;
 
 export const ApiErrorSchema = z.object({
   error: z.string(),

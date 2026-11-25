@@ -55,6 +55,10 @@ npm run dev     # http://localhost:3000
 npm test        # test đơn vị của packages/core
 ```
 
+## Trả kết quả dần
+
+`/api/analyze` trả mỗi dòng một sự kiện JSON: bằng chứng do code đo được gửi ngay khi có (`partial`), sau đó là kết quả cuối (`result`) hoặc lỗi (`error`). Lỗi đầu vào và hết lượt vẫn trả JSON kèm mã HTTP.
+
 ## Giới hạn lượt gọi
 
 Mỗi phiên trình duyệt được 15 lượt kiểm tra, có nút bắt đầu phiên mới. Thêm lớp chặn 60 lượt một giờ cho mỗi IP, đếm trong bộ nhớ máy chủ nên chỉ là giới hạn tương đối.

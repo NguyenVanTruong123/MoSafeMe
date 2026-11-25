@@ -75,11 +75,7 @@ export function ResultPanel({ analyzedText, response }: Props) {
       {result.evidence.length > 0 && (
         <section>
           <h3 className="mb-2 text-sm font-semibold">Bằng chứng</h3>
-          <ul className="flex flex-col gap-3">
-            {result.evidence.map((e, i) => (
-              <EvidenceItem key={i} evidence={e} />
-            ))}
-          </ul>
+          <EvidenceList evidence={result.evidence} />
         </section>
       )}
 
@@ -134,6 +130,16 @@ export function ResultPanel({ analyzedText, response }: Props) {
 /** Ngày đăng nguồn dạng "2025-08-01" thành "đăng ngày 01/08/2025". */
 function formatPublishedAt(date: string): string {
   return `đăng ngày ${date.split("-").reverse().join("/")}`;
+}
+
+export function EvidenceList({ evidence }: { evidence: Evidence[] }) {
+  return (
+    <ul className="flex flex-col gap-3">
+      {evidence.map((e, i) => (
+        <EvidenceItem key={i} evidence={e} />
+      ))}
+    </ul>
+  );
 }
 
 /** Hiển thị thời điểm kiểm tra theo giờ Việt Nam; chuỗi không phải ngày giờ thì giữ nguyên. */
