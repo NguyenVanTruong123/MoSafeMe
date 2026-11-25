@@ -2,7 +2,7 @@
 
 Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoMo Tech Contest. Bôi đen một đoạn tin nhắn hoặc bài đăng, bấm vào biểu tượng khiên nhỏ ở cuối đoạn, ScamLens VN cho biết mức rủi ro kèm **bằng chứng có thể kiểm tra**.
 
-> Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI, đối chiếu với kho tri thức có nguồn (15 kịch bản). Đã kiểm tra được ảnh và mã QR. Chưa có: tiện ích trình duyệt.
+> Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI, đối chiếu với kho tri thức có nguồn (25 kịch bản). Đã kiểm tra được ảnh và mã QR. Chưa có: tiện ích trình duyệt.
 
 ## Nguyên tắc bằng chứng
 
@@ -24,9 +24,9 @@ Cảnh báo từ danh sách của Google mang tính nghi ngờ: [Advisory provid
 
 ## Kho tri thức
 
-`packages/core/src/knowledge-data.ts` gồm 15 kịch bản lừa đảo, mỗi kịch bản có dấu hiệu, việc nên làm (tóm tắt bằng lời của dự án) và nguồn công khai kèm câu trích ngắn, ngày đăng, ngày đọc.
+`packages/core/src/knowledge-data.ts` gồm 25 kịch bản lừa đảo, mỗi kịch bản có dấu hiệu, việc nên làm (tóm tắt bằng lời của dự án) và nguồn công khai kèm câu trích ngắn, ngày đăng, ngày đọc.
 
-- Nguồn: Bộ Công an và công an địa phương, cổng thông tin cơ quan nhà nước, MoMo, BIDV, EVN, Bưu điện Việt Nam. Đọc và đối chiếu câu trích ngày 25/11/2026.
+- Nguồn: Bộ Công an và công an địa phương, cổng thông tin cơ quan nhà nước, MoMo, BIDV, EVN, Bưu điện Việt Nam. Đọc và đối chiếu câu trích trong hai ngày 25 và 26/11/2026. Các mục thêm sau còn dùng cổng thông tin Bộ Công an, Báo Điện tử Chính phủ, MobiFone và Hội Chữ thập đỏ Việt Nam.
 - AI chỉ được chọn mã kịch bản và đoạn trích trong tin nhắn. Lý do, tên nguồn, link và lời khuyên của kịch bản do code lấy từ kho.
 - Giới hạn: việc đoạn trích có đúng là khớp kịch bản hay không vẫn do AI phán đoán.
 

@@ -1,7 +1,7 @@
 import type { KnowledgeEntry } from "./knowledge";
 
 /**
- * Dữ liệu kho tri thức. Câu trích đã được đối chiếu nguyên văn với trang gốc ngày 25/11/2026;
+ * Dữ liệu kho tri thức. Câu trích đã được đối chiếu nguyên văn với trang gốc vào ngày đọc ghi ở từng nguồn;
  * dấu hiệu và lời khuyên là tóm tắt, cần người rà lại. Thêm mục mới phải kèm nguồn chính thức.
  */
 export const KNOWLEDGE_ENTRIES: KnowledgeEntry[] = [
@@ -484,6 +484,16 @@ export const KNOWLEDGE_ENTRIES: KnowledgeEntry[] = [
           "EVNSPC cũng khẳng định, Tổng công ty và các đơn vị thành viên không thu tiền điện qua Zalo và tin nhắn SMS.",
           "App CSKH EVNSPC không yêu cầu khách hàng xác thực khuôn mặt, vân tay."
         ]
+      },
+      {
+        "publisher": "Công an tỉnh Nghệ An",
+        "title": "Cảnh giác tội phạm lừa đảo chiếm đoạt tài sản dưới hình thức giả danh nhân viên điện lực",
+        "url": "https://congan.nghean.gov.vn/thong-tin-chuyen-de/canh-bao-toi-pham/202506/canh-giac-toi-pham-lua-dao-chiem-doat-tai-san-duoi-hinh-thuc-gia-danh-nhan-vien-dien-luc-1044703/",
+        "publishedAt": "2025-06-07",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Các đối tượng yêu cầu người dân kết bạn Zalo truy cập vào các đường link lạ để cài đặt các ứng dụng điện lực giả mạo"
+        ]
       }
     ]
   },
@@ -508,6 +518,16 @@ export const KNOWLEDGE_ENTRIES: KnowledgeEntry[] = [
         "readAt": "2026-11-25",
         "quotes": [
           "Thời gian gần đây trên địa bàn tỉnh Tuyên Quang một đối tượng mạo danh là cán bộ cơ quan Bảo hiểm xã hội (BHXH) khu vực XIX gọi điện cho người tham gia BHXH, bảo hiểm y tế (BHYT)"
+        ]
+      },
+      {
+        "publisher": "Bộ Khoa học và Công nghệ",
+        "title": "Cảnh báo thủ đoạn lừa đảo về bảo hiểm xã hội, bảo hiểm y tế",
+        "url": "https://mst.gov.vn/canh-bao-thu-doan-lua-dao-ve-bao-hiem-xa-hoi-bao-hiem-y-te-197240807081421685.htm",
+        "publishedAt": "2024-05-26",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "mạo danh cán bộ cơ quan BHXH yêu cầu người dân đồng bộ dữ liệu căn cước công dân, cập nhật thông tin trên ứng dụng VssID - BHXH số."
         ]
       }
     ]
@@ -546,6 +566,415 @@ export const KNOWLEDGE_ENTRIES: KnowledgeEntry[] = [
         "quotes": [
           "các đối tượng sẽ yêu cầu thanh toán các khoản phí như phí hồ sơ xử lý, phí pháp lý hoặc các lý do \"hợp lý\" khác.",
           "đồng thời không yêu cầu người dân chuyển tiền dưới bất kỳ hình thức nào."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KB-16",
+    "title": "Giả nhà mạng dọa khoá thuê bao, nâng cấp SIM",
+    "signs": [
+      "Người tự xưng nhân viên Viettel, VNPT, MobiFone gọi báo SIM sắp bị khoá vì chưa nâng cấp 5G hoặc thuê bao chưa chuẩn hoá thông tin, thúc ép làm ngay",
+      "Hướng dẫn soạn tin nhắn theo cú pháp lạ trên điện thoại (thực chất là chuyển hướng cuộc gọi hoặc đổi SIM) thay vì mời đến điểm giao dịch",
+      "Yêu cầu gửi mã ICCID, số CMND/CCCD qua điện thoại hoặc tin nhắn để \"nâng cấp SIM 4G/eSIM miễn phí\"",
+      "Xuất hiện tin xác nhận đổi SIM hoặc mã OTP dù mình không thực hiện giao dịch"
+    ],
+    "actions": [
+      "Không soạn tin theo cú pháp lạ, không gửi mã ICCID hay giấy tờ cho người gọi lạ.",
+      "Đến cửa hàng hoặc dùng kênh chính thức của nhà mạng khi cần nâng cấp SIM, cập nhật thông tin.",
+      "Không chuyển tiền hay đăng nhập ngân hàng với lý do chuẩn hoá thông tin thuê bao."
+    ],
+    "sources": [
+      {
+        "publisher": "MobiFone",
+        "title": "5 kiểu lừa đảo giả mạo nhà mạng và cách phòng tránh từ MobiFone",
+        "url": "https://5g.mobifone.vn/tin-tuc/chi-tiet/5-kieu-lua-dao-gia-mao-nha-mang-va-cach-phong-tranh-tu-mobifone-21381",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Kẻ gian giả danh nhân viên kỹ thuật, gọi điện hoặc nhắn tin yêu cầu khách hàng cung cấp mã ICCID, số CMND/CCCD để “nâng cấp SIM lên 4G hoặc eSIM miễn phí”.",
+          "Nhà mạng chỉ hỗ trợ nâng cấp SIM tại cửa hàng hoặc kênh chính thức, không bao giờ yêu cầu khách hàng gửi mã ICCID hay giấy tờ cá nhân qua điện thoại hoặc tin nhắn."
+        ]
+      },
+      {
+        "publisher": "Công an tỉnh Tây Ninh",
+        "title": "Cảnh báo: Thủ đoạn mạo danh nhân viên nhà mạng “Nâng cấp sim 5G” để chiếm đoạt tài sản",
+        "url": "https://congan.tayninh.gov.vn/vi/chi-tiet-tin-tuc?Id=268422",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Nội dung cuộc gọi thông báo SIM của người dùng sắp bị khóa do chưa thực hiện “nâng cấp lên 5G” hoặc chưa chuyển đổi theo yêu cầu của nhà mạng",
+          "Tuyệt đối không làm theo bất kỳ hướng dẫn nào từ các cuộc gọi lạ tự xưng là nhân viên nhà mạng, đặc biệt là việc soạn tin nhắn theo cú pháp không rõ nguồn gốc."
+        ]
+      },
+      {
+        "publisher": "MobiFone",
+        "title": "MobiFone cảnh báo khách hàng về việc lừa đảo chuẩn hóa thông tin thuê bao",
+        "url": "https://www.mobifone.vn/tin-tuc/chi-tiet/mobifone-canh-bao-khach-hang-ve-viec-lua-dao-chuan-hoa-thong-tin-thue-bao-5941",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "quá trình chuẩn hóa không có nội dung nào cần thông tin liên quan đến tài khoản ngân hàng, Quý khách hàng tuyệt đối không thực hiện thao tác liên quan đến chuyển tiền, đăng nhập tài khoản ngân hàng."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KB-17",
+    "title": "Thông báo phạt nguội giả",
+    "signs": [
+      "Tin nhắn hoặc cuộc gọi tự xưng CSGT, công an báo xe vi phạm chưa nộp phạt; Cục CSGT khẳng định không thông báo vi phạm qua điện thoại hay tin nhắn",
+      "Tin kèm đường link tới trang giả giống Cổng Dịch vụ công hoặc trang cơ quan nhà nước, đòi nhập thông tin thẻ, mật khẩu ngân hàng, OTP",
+      "Thúc ép bằng hạn gấp: giảm 50% nếu nộp sớm, tăng mức phạt nếu không xử lý trong 48 giờ",
+      "Yêu cầu chuyển tiền vào tài khoản do người gọi, người nhắn đưa ra để nộp phạt"
+    ],
+    "actions": [
+      "Không bấm link, không cung cấp thông tin ngân hàng, OTP và không chuyển tiền.",
+      "Tự tra cứu trên VNeTraffic, VNeID, trang chính thức của Cục CSGT hoặc Cổng Dịch vụ công.",
+      "Nếu đã cung cấp thông tin, liên hệ ngân hàng để khoá tài khoản và báo công an."
+    ],
+    "sources": [
+      {
+        "publisher": "Báo Điện tử Chính phủ (dẫn Bộ Công an)",
+        "title": "Cảnh báo thủ đoạn giả danh cơ quan công an gửi tin nhắn 'phạt nguội' để lừa đảo, chiếm đoạt tài sản",
+        "url": "https://baochinhphu.vn/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-de-lua-dao-102260910151049819.htm",
+        "publishedAt": "2026-09-10",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "cơ quan công an không yêu cầu người dân nộp phạt hoặc cung cấp thông tin tài khoản ngân hàng, mật khẩu, mã OTP qua đường link được gửi từ các tin nhắn không xác định.",
+          "Tin nhắn kèm đường link dẫn đến website giả mạo, được thiết kế có giao diện giống Cổng Dịch vụ công Quốc gia hoặc trang thông tin của cơ quan Nhà nước"
+        ]
+      },
+      {
+        "publisher": "Báo Điện tử Chính phủ (dẫn Cục Cảnh sát giao thông)",
+        "title": "CSGT không thông báo vi phạm trật tự ATGT qua điện thoại, công bố thêm đường dây nóng",
+        "url": "https://baochinhphu.vn/csgt-khong-thong-bao-vi-pham-trat-tu-atgt-qua-dien-thoai-cong-bo-them-duong-day-nong-102250806184505248.htm",
+        "publishedAt": "2025-08-06",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Cục CSGT cho biết mọi trường hợp nhắn tin hoặc gọi điện thông báo lỗi vi phạm trật tự an toàn giao thông tới người dân đều là giả mạo và có dấu hiệu lừa đảo."
+        ]
+      },
+      {
+        "publisher": "Công an tỉnh Nghệ An",
+        "title": "Cảnh sát giao thông cảnh báo chiêu lừa nộp 'phạt nguội', gửi giấy phạt qua shipper",
+        "url": "https://congan.nghean.gov.vn/thong-tin-chuyen-de/canh-bao-toi-pham/202505/canh-sat-giao-thong-canh-bao-chieu-lua-nop-phat-nguoi-gui-giay-phat-qua-shipper-1041722/",
+        "publishedAt": "2025-05-06",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Lực lượng công an không gọi điện, không gửi giấy phạt qua shipper, không yêu cầu người dân chuyển tiền qua điện thoại."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KB-18",
+    "title": "Vay tiền online đòi đóng phí trước",
+    "signs": [
+      "Quảng cáo vay trên mạng hứa giải ngân rất nhanh, không thế chấp, hỗ trợ nợ xấu, thủ tục đơn giản",
+      "Báo hồ sơ đã duyệt nhưng bắt chuyển trước phí hồ sơ, phí bảo hiểm khoản vay, phí xác minh, ký quỹ hoặc thuế mới giải ngân",
+      "Báo lỗi (sai thông tin tài khoản, đóng băng tài khoản) và đòi nộp thêm tiền để sửa lỗi, kích hoạt khoản vay",
+      "Yêu cầu tải ứng dụng vay không rõ nguồn gốc"
+    ],
+    "actions": [
+      "Không chuyển bất kỳ khoản phí nào để được xét duyệt hoặc giải ngân.",
+      "Chỉ vay tại ngân hàng, tổ chức tín dụng, công ty tài chính được cấp phép.",
+      "Nếu đã chuyển tiền, dừng giao dịch, lưu bằng chứng và trình báo công an."
+    ],
+    "sources": [
+      {
+        "publisher": "Công an thành phố Cần Thơ",
+        "title": "Cảnh giác “bẫy kép” lừa đảo vay tiền online và mạo danh chuyên gia hỗ trợ tài chính trên không gian mạng",
+        "url": "https://congan.cantho.gov.vn/phong-chong-toi-pham/canh-giac-bay-kep-lua-dao-vay-tien-online-va-mao-danh-chuyen-gia-ho-tro-tai-chinh-tren-khong-gian-mang-12066.html",
+        "publishedAt": "2026-11-16",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Các cơ quan, tổ chức tài chính uy tín tuyệt đối không bao giờ yêu cầu người vay phải đóng tiền đặt cọc, phí bảo hiểm khoản vay hay phí “sửa lỗi tài khoản” trước khi giải ngân."
+        ]
+      },
+      {
+        "publisher": "Công an thành phố Cần Thơ",
+        "title": "Tân Thạnh: Cảnh báo thủ đoạn lừa đảo vay tiền trực tuyến",
+        "url": "https://congan.cantho.gov.vn/thong-tin-chuyen-de/tan-thanh-canh-bao-thu-doan-lua-dao-vay-tien-truc-tuyen-8737.html",
+        "publishedAt": "2026-07-04",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "các đối tượng viện ra nhiều lý do như: đóng phí hồ sơ, phí bảo hiểm khoản vay, phí xác minh tài khoản, phí mở hạn mức, tiền ký quỹ hoặc tiền thuế… để yêu cầu người vay chuyển tiền trước.",
+          "Không chuyển tiền dưới bất kỳ hình thức nào đối với các yêu cầu phải chuyển tiền đóng phí trước khi được xem xét hoặc giải ngân hồ sơ vay."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KB-19",
+    "title": "Bán hàng giả mạo, lấy tiền cọc rồi biến mất",
+    "signs": [
+      "Trang hoặc tài khoản mạng xã hội rao giá rẻ bất thường (có trường hợp thấp hơn thị trường 20-40%)",
+      "Fanpage đặt tên gần giống, sao chép hình ảnh, bài viết của người bán uy tín",
+      "Thúc khách chuyển khoản đặt cọc trước, sau đó viện lý do phát sinh để đòi chuyển thêm",
+      "Nhận tiền xong không giao hàng hoặc giao sai, chặn liên lạc, đóng hoặc đổi tên trang"
+    ],
+    "actions": [
+      "Kiểm tra thời gian hoạt động và độ xác thực của trang trước khi mua.",
+      "Ưu tiên sàn thương mại điện tử uy tín, thoả thuận chỉ thanh toán sau khi nhận và kiểm tra hàng.",
+      "Báo công an gần nhất nếu nghi bị lừa."
+    ],
+    "sources": [
+      {
+        "publisher": "Bộ Công an",
+        "title": "Cảnh giác chiêu trò lập trang fanpage mạo danh để chiếm tiền đặt cọc mua điện thoại, máy tính, đồng hồ",
+        "url": "https://www.mps.gov.vn/bai-viet/catp-hai-phong-lat-tay-chieu-tro-lap-trang-fanpage-mao-danh-de-chiem-tien-dat-coc-mua-dien-thoai-may-tinh-dong-ho-1778130949",
+        "publishedAt": "2026-05-07",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "các đối tượng lừa đảo đã sử dụng chiêu trò lập fanpage giả mạo với tên gọi tương tự trang chính chủ",
+          "Sau khi nhận tiền đặt cọc, các đối tượng cắt đứt liên lạc, chặn tài khoản, xóa tin nhắn, đóng fanpage hoặc đổi tên để tránh bị truy vết."
+        ]
+      },
+      {
+        "publisher": "Công an tỉnh Nghệ An",
+        "title": "Cảnh báo thủ đoạn lừa đảo bán hàng giá rẻ trên mạng",
+        "url": "https://congan.nghean.gov.vn/thong-tin-chuyen-de/canh-bao-toi-pham/202408/canh-bao-thu-doan-lua-dao-ban-hang-gia-re-tren-mang-1017457/",
+        "publishedAt": "2024-08-05",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "chỉ thanh toán sau khi đã được nhận và kiểm tra hàng để tránh rủi ro bị lừa đảo mất tiền đặt cọc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KB-20",
+    "title": "Vé máy bay, phòng khách sạn, tour giá rẻ giả",
+    "signs": [
+      "Fanpage, website mạo danh hãng bay, khách sạn, công ty lữ hành (kể cả có tích xanh), nhiều trang mới lập hoặc mới đổi tên",
+      "Rao giá rẻ bất thường, vé giờ chót, vé huỷ, suất nội bộ và thúc chuyển tiền nhanh vì số lượng có hạn",
+      "Đòi đặt cọc hoặc trả toàn bộ khi chỉ thoả thuận qua tin nhắn, không có hợp đồng, hoá đơn hay xác nhận đặt chỗ hợp lệ",
+      "Gửi vé, mã đặt phòng giả rồi đòi thanh toán nốt hoặc cắt liên lạc"
+    ],
+    "actions": [
+      "Mua qua website, ứng dụng chính thức hoặc đại lý được uỷ quyền.",
+      "Liên hệ hãng bay, nơi lưu trú qua số chính thức để xác nhận mã đặt chỗ trước khi trả hết tiền.",
+      "Không chuyển cọc khi chưa xác thực đầy đủ thông tin người bán."
+    ],
+    "sources": [
+      {
+        "publisher": "Bộ Công an",
+        "title": "Cảnh báo bẫy lừa đảo khi đặt phòng, vé máy bay dịp Tết",
+        "url": "https://bocongan.gov.vn/bai-viet/hai-phong-canh-bao-bay-lua-dao-khi-dat-phong-ve-may-bay-dip-tet-1770360228",
+        "publishedAt": "2026-02-06",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Đối tượng thường viện lý do “vé giờ chót”, “vé hủy”, “suất nội bộ”, “phòng vừa trả”, thúc giục người mua chuyển tiền nhanh vì số lượng có hạn.",
+          "các đối tượng yêu cầu nạn nhân chuyển tiền đặt cọc hoặc thanh toán toàn bộ chi phí, sau đó cắt đứt liên lạc hoặc gửi vé, xác nhận đặt phòng giả mạo."
+        ]
+      },
+      {
+        "publisher": "Bộ Công an",
+        "title": "Cảnh báo: Thủ đoạn lừa đảo mùa du lịch",
+        "url": "https://bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-mua-du-lich-d22-t45881",
+        "publishedAt": "2025-07-05",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Yêu cầu người dân chuyển tiền trước 50% để đặt cọc, sau đó cung cấp code đặt phòng giả mạo và yêu cầu nạn nhân thanh toán toàn bộ số tiền trước.",
+          "Liên hệ qua số điện thoại chính thống của các hãng hàng không, cơ sở lưu trú, khu nghỉ dưỡng… để kiểm tra mã của mình"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KB-21",
+    "title": "Giả nhà trường, giáo viên đòi nộp học phí",
+    "signs": [
+      "Tài khoản, nhóm chat giả dùng tên, ảnh giáo viên hoặc logo trường thông báo thu học phí, đồng phục, bảo hiểm, quỹ lớp",
+      "Yêu cầu chuyển vào tài khoản cá nhân lạ hoặc quét mã QR nhưng giới thiệu là tài khoản của trường",
+      "Viện lý do không dùng tài khoản chính thức: hệ thống thanh toán bảo trì, giáo viên tạm thu, đơn vị liên kết",
+      "Thúc ép nộp ngay trong ngày, doạ ảnh hưởng quyền lợi học sinh hoặc hứa giảm giá nếu nộp sớm",
+      "Từ chối nghe gọi để xác nhận với lý do đang họp, đang dạy hoặc sóng yếu"
+    ],
+    "actions": [
+      "Gọi cho giáo viên chủ nhiệm hoặc văn phòng trường qua số và kênh chính thức đã biết từ trước.",
+      "Đối chiếu tên chủ tài khoản, số tài khoản, nội dung thu với thông báo chính thức trước khi chuyển tiền."
+    ],
+    "sources": [
+      {
+        "publisher": "Bộ Công an",
+        "title": "Công an thành phố Quảng Ninh cảnh báo thủ đoạn giả danh nhà trường, giáo viên lừa đảo đầu năm học mới",
+        "url": "https://bocongan.gov.vn/bai-viet/cong-an-thanh-pho-quang-ninh-canh-bao-thu-doan-gia-danh-nha-truong-giao-vien-lua-dao-dau-nam-hoc-moi-1788766248",
+        "publishedAt": "2026-09-07",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Đặc biệt cảnh giác với trường hợp tài khoản nhận tiền là tài khoản cá nhân nhưng được giới thiệu là tài khoản của nhà trường.",
+          "Trước khi chuyển khoản, cần đối chiếu tên chủ tài khoản, số tài khoản và nội dung thanh toán với thông báo chính thức của nhà trường."
+        ]
+      },
+      {
+        "publisher": "Công an thành phố Cần Thơ",
+        "title": "Cảnh giác thủ đoạn mạo danh nhà trường, giáo viên lừa đảo trong mùa tựu trường",
+        "url": "https://congan.cantho.gov.vn/dau-tranh-phan-bac/canh-giac-thu-doan-mao-danh-nha-truong-giao-vien-lua-dao-trong-mua-tuu-truong-10405.html",
+        "publishedAt": "2026-09-09",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Đối tượng yêu cầu phụ huynh chuyển tiền vào tài khoản cá nhân, kèm theo nhiều lý do để giải thích vì sao không phải tài khoản chính thức của nhà trường"
+        ]
+      },
+      {
+        "publisher": "Công an tỉnh Hưng Yên",
+        "title": "Cảnh báo thủ đoạn mạo danh nhà trường thông báo thu các khoản đầu năm học để lừa đảo chiếm đoạt tài sản",
+        "url": "https://congan.hungyen.gov.vn/canh-bao-thu-doan-mao-danh-nha-truong-thong-bao-thu-cac-khoan-dau-nam-hoc-de-lua-dao-chiem-doat-tai-san-c238207.html",
+        "publishedAt": "2026-07-22",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Khi phụ huynh thắc mắc hoặc đề nghị gọi điện thoại, gọi video để xác nhận, các đối tượng thường viện lý do đang bận"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KB-22",
+    "title": "Kêu gọi từ thiện, quyên góp giả",
+    "signs": [
+      "Fanpage, tài khoản mạo danh Mặt trận Tổ quốc, Hội Chữ thập đỏ hoặc người nổi tiếng đăng lời kêu gọi ủng hộ",
+      "Yêu cầu chuyển tiền ủng hộ vào tài khoản cá nhân hoặc tài khoản công ty không chính thống",
+      "Dùng ảnh, video cắt ghép hoặc AI để bi kịch hoá hoàn cảnh",
+      "Tài khoản mạng xã hội của người làm từ thiện bị chiếm rồi đăng bài kêu gọi giả",
+      "Tin nhắn, email chủ đề từ thiện kèm đường dẫn độc hại lấy thông tin ngân hàng"
+    ],
+    "actions": [
+      "Ủng hộ qua tổ chức được Nhà nước cho phép tiếp nhận như Mặt trận Tổ quốc, Hội Chữ thập đỏ; tự liên hệ để xác nhận số tài khoản.",
+      "Kiểm chứng trên kênh chính thống hoặc với cơ quan địa phương trước khi ủng hộ qua cá nhân."
+    ],
+    "sources": [
+      {
+        "publisher": "Công an tỉnh Lâm Đồng",
+        "title": "Lừa đảo từ thiện - cái bẫy đằng sau những nỗi đau",
+        "url": "https://congan.lamdong.gov.vn/lua-dao-tu-thien--cai-bay-dang-sau-nhung-noi-dau-N2456.aspx",
+        "publishedAt": "2025-12-04",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Các đối tượng lập tài khoản giả mạo Mặt trận Tổ quốc, Hội Chữ thập đỏ hoặc người nổi tiếng, đăng tải thông tin, hình ảnh, video cắt ghép, sử dụng AI để bi kịch hóa hoàn cảnh",
+          "Thủ đoạn khác là chiếm đoạt tài khoản mạng xã hội của những người làm từ thiện hoặc người có lượng theo dõi lớn để đăng bài kêu gọi giả mạo."
+        ]
+      },
+      {
+        "publisher": "Hội Chữ thập đỏ Việt Nam",
+        "title": "Cảnh báo giả mạo Hội Chữ thập đỏ nhận tiền ủng hộ đồng bào bị thiệt hại bởi bão số 3",
+        "url": "https://www.redcross.org.vn/canh-bao-gia-mao-hoi-chu-thap-do-nhan-tien-ung-ho-dong-bao-bi-thiet-hai-boi-bao-so-3.html/",
+        "publishedAt": "2024-09-14",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Đặc biệt, người dân không nên chuyển tiền vào các tài khoản cá nhân hoặc tài khoản công ty không chính thống."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KB-23",
+    "title": "Dụ nâng hạn mức hoặc rút tiền thẻ tín dụng",
+    "signs": [
+      "Người lạ xưng nhân viên ngân hàng gọi mời nâng hạn mức thẻ hoặc rút tiền mặt từ thẻ lãi suất 0%",
+      "Chuyển sang Zalo, Telegram để làm thủ tục và gửi đường link giả giao diện ngân hàng",
+      "Đòi số thẻ, ngày hết hạn, mã CVV, mã OTP để xác nhận nâng hạn mức",
+      "Đòi ảnh căn cước, ảnh cá nhân và OTP, sau đó bảo chờ hệ thống phê duyệt"
+    ],
+    "actions": [
+      "Không cung cấp mã CVV, OTP, thông tin thẻ cho bất kỳ ai, kể cả người xưng là nhân viên ngân hàng.",
+      "Chỉ nâng hạn mức trên ứng dụng chính thức của ngân hàng hoặc tại quầy giao dịch."
+    ],
+    "sources": [
+      {
+        "publisher": "Công an tỉnh Tây Ninh",
+        "title": "Cảnh báo chiêu trò mạo danh nhân viên ngân hàng nâng hạn mức thẻ tín dụng để lừa đảo",
+        "url": "https://congan.tayninh.gov.vn/vi/chi-tiet-tin-tuc?Id=267994",
+        "publishedAt": "2026-03-23",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "chúng gửi các đường link website giả mạo giao diện ngân hàng và yêu cầu nạn nhân nhập các thông tin thẻ tín dụng để “xác nhận nâng hạn mức”.",
+          "Việc nâng hạn mức thẻ tín dụng chỉ nên thực hiện trực tiếp trên ứng dụng chính thức của ngân hàng hoặc tại quầy giao dịch."
+        ]
+      },
+      {
+        "publisher": "Công an tỉnh Vĩnh Long",
+        "title": "Cảnh giác thủ đoạn mạo danh nhân viên ngân hàng hỗ trợ “nâng hạn mức thẻ tín dụng” để chiếm đoạt tài sản",
+        "url": "https://congan.vinhlong.gov.vn/canh-bao-phuong-thuc-thu-doan-cua-toi-pham/canh-giac-thu-doan-mao-danh-nhan-vien-ngan-hang-ho-tro-nang-han-muc-the-tin-dung-de-chiem-doat-tai-san-6626.html",
+        "publishedAt": "2026-09-09",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "mạo danh nhân viên ngân hàng, gọi điện thông báo khách hàng được hỗ trợ nâng hạn mức thẻ tín dụng, hưởng ưu đãi hoặc tham gia các chương trình khuyến mại"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KB-24",
+    "title": "Bắt cóc online: ép tự cách ly rồi đòi tiền gia đình",
+    "signs": [
+      "Bị yêu cầu rời nơi ở, một mình thuê khách sạn và giữ bí mật",
+      "Bị buộc cắt liên lạc với gia đình, chỉ duy trì liên lạc với người lạ qua ứng dụng gọi video như Zoom",
+      "Bị bắt dựng chuyện du học, chương trình trao đổi sinh viên để xin gia đình số tiền lớn",
+      "Bị ép gửi hình ảnh nhạy cảm dưới danh nghĩa kiểm tra rồi dùng để đe doạ, tống tiền",
+      "Gia đình nhận cuộc gọi báo con bị bắt cóc, đòi tiền chuộc kèm hình ảnh đe doạ trong lúc không liên lạc được với con"
+    ],
+    "actions": [
+      "Không tự cách ly, thuê khách sạn hay cắt liên lạc với gia đình theo yêu cầu của người tự xưng cơ quan chức năng.",
+      "Gia đình trình báo công an ngay khi phát hiện dấu hiệu bất thường."
+    ],
+    "sources": [
+      {
+        "publisher": "Bộ Công an",
+        "title": "Cảnh giác trước thủ đoạn “bắt cóc online\"",
+        "url": "https://bocongan.gov.vn/bai-viet/canh-giac-thu-doan-bat-coc-online-gia-danh-cong-an-co-lap-sinh-vien-de-chiem-doat-tien-1791168262",
+        "publishedAt": "2026-10-05",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Người thân nhận được cuộc gọi thông báo em N. bị “bắt cóc”, yêu cầu chuyển 150 triệu đồng tiền chuộc, kèm theo những lời đe dọa và hình ảnh, video nhạy cảm của nạn nhân.",
+          "Các đối tượng tiếp tục buộc nạn nhân thuê phòng khách sạn, không liên lạc với người khác, dựng chuyện được nhận suất du học tại Mỹ"
+        ]
+      },
+      {
+        "publisher": "Bộ Công an",
+        "title": "Cảnh báo thủ đoạn lừa đảo, “bắt cóc online” nhằm vào người trẻ",
+        "url": "https://www.mps.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412",
+        "publishedAt": "2026-11-01",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "không yêu cầu người dân tự cách ly, thuê khách sạn, cắt đứt liên lạc với gia đình để phục vụ điều tra."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KB-25",
+    "title": "Giả học bổng, du học, xuất khẩu lao động",
+    "signs": [
+      "Thông báo, văn bản học bổng hay du học giả chữ ký, con dấu, mạo danh cơ quan quản lý hoặc trường uy tín",
+      "Yêu cầu nộp phí hồ sơ, chứng minh tài chính hoặc thực hiện giao dịch tiền để tham gia chương trình",
+      "Báo trúng học bổng kèm đường link lạ, mã QR, đòi giấy tờ tuỳ thân hoặc tài khoản ngân hàng",
+      "Cá nhân hứa đưa đi lao động nước ngoài thủ tục nhanh, chi phí thấp, lương cao",
+      "Mời chào qua website, Facebook, Zalo không chính thống, đơn vị không có chức năng xuất khẩu lao động"
+    ],
+    "actions": [
+      "Tra cứu học bổng tại cổng thông tin Bộ Giáo dục và Đào tạo, kênh chính thức của trường hoặc cơ quan ngoại giao.",
+      "Chỉ liên hệ doanh nghiệp được cấp phép đưa lao động đi nước ngoài và kiểm chứng thông tin qua nhiều nguồn."
+    ],
+    "sources": [
+      {
+        "publisher": "Công an tỉnh Hưng Yên",
+        "title": "Phòng An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao Công an tỉnh Hưng Yên cảnh báo thủ đoạn giả mạo học bổng, tài trợ du học.",
+        "url": "https://congan.hungyen.gov.vn/phong-an-ninh-mang-va-phong-chong-toi-pham-su-dung-cong-nghe-cao-cong-an-tinh-hung-yen-canh-bao-thu-doan-gia-mao-hoc-bong-tai-tro-du-hoc-c230946.html",
+        "publishedAt": "2025-09-18",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "Cảnh giác với mọi thông báo yêu cầu nộp phí hồ sơ, chứng minh tài chính hoặc truy cập đường link lạ.",
+          "một số văn bản, thông báo đã bị giả mạo chữ ký, con dấu, kèm nội dung mời chào tham gia học bổng hoặc chương trình du học."
+        ]
+      },
+      {
+        "publisher": "Công an tỉnh Nghệ An",
+        "title": "Cảnh báo thủ đoạn lừa đảo xuất khẩu lao động nhằm chiếm đoạt tài sản",
+        "url": "https://congan.nghean.gov.vn/thong-tin-chuyen-de/canh-bao-toi-pham/202503/canh-bao-thu-doan-lua-dao-xuat-khau-lao-dong-nham-chiem-doat-tai-san-1037065/",
+        "publishedAt": "2025-03-17",
+        "readAt": "2026-11-26",
+        "quotes": [
+          "đưa người dân đi lao động tại nước ngoài với thủ tục nhanh, chi phí thấp và công việc hấp dẫn, lương cao nhằm thu hút người dân, sau đó chiếm đoạt tài sản.",
+          "không liên hệ, giao dịch với các tổ chức, cá nhân không có chức năng hoạt động xuất khẩu lao động."
         ]
       }
     ]
