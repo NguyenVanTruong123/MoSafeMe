@@ -1,8 +1,9 @@
 "use client";
 
-import type { LinkTarget } from "@scamlens/core";
+import type { LinkTarget, PaymentQr } from "@scamlens/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnalyzeResponseSchema, ApiErrorSchema, type AnalyzeResponse } from "@/lib/api-contract";
+import { PaymentQrPanel } from "../payment-qr-panel";
 import { ResultPanel } from "../result-panel";
 import { FloatingWindow } from "./floating-window";
 import { readSelection, type Anchor, type SelectionInfo } from "./selection";
@@ -15,6 +16,7 @@ type WindowState = {
   links: LinkTarget[];
   status:
     | { kind: "loading" }
+    | { kind: "payment"; payment: PaymentQr }
     | { kind: "error"; message: string; sessionLimit: boolean }
     | { kind: "done"; response: AnalyzeResponse };
 };
@@ -24,6 +26,8 @@ class SessionLimitError extends Error {}
 type ScamLensApi = {
   /** Mở cửa sổ kiểm tra cho một đoạn văn bản, đặt cạnh `anchor`. */
   analyze: (text: string, anchor: Anchor, links?: LinkTarget[]) => void;
+  /** Mở cửa sổ hiển thị thông tin mã chuyển tiền, không gọi máy chủ. */
+  showPayment: (payment: PaymentQr, anchor: Anchor) => void;
 };
 
 const ScamLensContext = createContext<ScamLensApi | null>(null);
@@ -116,7 +120,13 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
     setWin(null);
   }, []);
 
-  const api = useMemo<ScamLensApi>(() => ({ analyze }), [analyze]);
+  const showPayment = useCallback((payment: PaymentQr, anchor: Anchor) => {
+    const id = ++requestId.current;
+    setSelection(null);
+    setWin({ id, anchor, text: "", links: [], status: { kind: "payment", payment } });
+  }, []);
+
+  const api = useMemo<ScamLensApi>(() => ({ analyze, showPayment }), [analyze, showPayment]);
 
   return (
     <ScamLensContext.Provider value={api}>
@@ -154,6 +164,8 @@ function WindowBody({ state, onRestartSession }: { state: WindowState; onRestart
           <p className="text-sm text-slate-500">Đang kiểm tra…</p>
         </div>
       );
+    case "payment":
+      return <PaymentQrPanel payment={state.status.payment} />;
     case "error":
       return (
         <div className="flex flex-col gap-3">

@@ -14,4 +14,5 @@ export * from "./redirects";
 export * from "./link-check";
 export * from "./domain-age";
 export * from "./conversation";
+export * from "./vietqr";
 export * from "./safe-browsing";
