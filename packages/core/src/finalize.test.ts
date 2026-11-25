@@ -60,6 +60,26 @@ describe("finalizeAnalysis", () => {
     expect(out.droppedEvidence).toBe(1);
   });
 
+  it("nâng lên nguy hiểm khi hệ thống có bằng chứng mạnh, dù AI chỉ đề xuất cảnh giác", () => {
+    const system = [{ level: "verified" as const, reason: "Tên miền giả MoMo: m0mo.vn" }];
+    const out = finalizeAnalysis(TEXT, { ...base, level: "caution", score: 50, evidence: [] }, KB, system);
+    expect(out.ok).toBe(true);
+    if (!out.ok) return;
+    expect(out.result.level).toBe("danger");
+    expect(out.result.score).toBe(75);
+    expect(out.raisedBySystem).toBe(true);
+    expect(out.result.evidence[0]?.reason).toContain("m0mo.vn");
+  });
+
+  it("bằng chứng hệ thống loại hỗ trợ chỉ nâng tới cảnh giác", () => {
+    const system = [{ level: "verified" as const, reason: "Đuôi .top", weight: "supporting" as const }];
+    const out = finalizeAnalysis(TEXT, { ...base, level: "no_signal", score: 5, evidence: [] }, KB, system);
+    expect(out.ok).toBe(true);
+    if (!out.ok) return;
+    expect(out.result.level).toBe("caution");
+    expect(out.result.score).toBe(40);
+  });
+
   it("báo lỗi khi sai khuôn, không lộ nội dung người dùng", () => {
     const out = finalizeAnalysis(TEXT, { ...base, level: "safe", evidence: [] }, KB);
     expect(out.ok).toBe(false);

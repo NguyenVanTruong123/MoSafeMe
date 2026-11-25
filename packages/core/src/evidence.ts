@@ -37,13 +37,17 @@ export function filterValidEvidence(
   });
 }
 
+/** Bằng chứng đủ mạnh để kết luận "danger": verified/knowledge và không phải loại hỗ trợ. */
+export function isStrongEvidence(e: Evidence): boolean {
+  return (e.level === "verified" || e.level === "knowledge") && e.weight !== "supporting";
+}
+
 /**
- * Quy tắc cứng: chỉ được kết luận "danger" khi có ít nhất một bằng chứng
- * verified hoặc knowledge. Bằng chứng chỉ từ AI thì tối đa là "caution".
+ * Quy tắc cứng: chỉ được kết luận "danger" khi có ít nhất một bằng chứng mạnh
+ * (verified hoặc knowledge, không phải loại hỗ trợ). Còn lại tối đa là "caution".
  */
 export function capRiskLevel(proposed: RiskLevel, evidence: readonly Evidence[]): RiskLevel {
   if (evidence.length === 0) return "no_signal";
   if (proposed !== "danger") return proposed;
-  const hasStrong = evidence.some((e) => e.level === "verified" || e.level === "knowledge");
-  return hasStrong ? "danger" : "caution";
+  return evidence.some(isStrongEvidence) ? "danger" : "caution";
 }

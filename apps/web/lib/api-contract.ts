@@ -13,7 +13,12 @@ export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
 export const AnalyzeResponseSchema = z.object({
   result: AnalysisResultSchema,
   downgraded: z.boolean(),
+  raisedBySystem: z.boolean(),
   droppedEvidence: z.number().int().min(0),
+  /** Số thông tin nhạy cảm đã che trước khi gửi cho AI. */
+  redactedCount: z.number().int().min(0),
+  /** Số link tìm thấy và đã kiểm tra. */
+  checkedLinks: z.number().int().min(0),
   /** true khi kết quả đến từ AI giả lập, để giao diện ghi rõ. */
   mock: z.boolean(),
 });

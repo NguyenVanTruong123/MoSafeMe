@@ -23,7 +23,6 @@ type Rule = {
 
 const RULES: readonly Rule[] = [
   { pattern: /(tri ân|nhận quà|trúng thưởng)/iu, reason: "Hứa tặng quà, tiền thưởng để dụ bấm link hoặc đăng nhập.", knowledgeId: "KB-MOCK-GIFT" },
-  { pattern: /\b[a-z0-9-]+\.(top|xyz|click|icu|vip)\b/iu, reason: "Đường link dùng tên miền giá rẻ, hay gặp trong lừa đảo. Lớp kiểm tra link thật sẽ xác minh thêm." },
   { pattern: /chỉ còn hôm nay/iu, reason: "Tạo cảm giác gấp gáp để người đọc không kịp suy nghĩ." },
   { pattern: /(đọc|gửi|cung cấp|nhập)[^.?!]{0,20}mã OTP/iu, reason: "Yêu cầu cung cấp mã OTP. Tổ chức tài chính không bao giờ xin OTP.", knowledgeId: "KB-MOCK-OTP" },
   { pattern: /(bị khóa|khóa trong \d+ phút|phong tỏa)/iu, reason: "Tạo áp lực thời gian, doạ khoá tài khoản." },

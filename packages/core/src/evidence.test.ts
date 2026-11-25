@@ -115,6 +115,12 @@ describe("capRiskLevel", () => {
     expect(capRiskLevel("danger", [verified])).toBe("danger");
   });
 
+  it("bằng chứng verified loại hỗ trợ không đủ để nguy hiểm", () => {
+    const tld: Evidence = { level: "verified", reason: "Đuôi .top hay bị lạm dụng", weight: "supporting" };
+    expect(capRiskLevel("danger", [ai, tld])).toBe("caution");
+    expect(capRiskLevel("danger", [tld, verified])).toBe("danger");
+  });
+
   it("không bao giờ nâng mức cao hơn đề xuất", () => {
     expect(capRiskLevel("caution", [verified])).toBe("caution");
     expect(capRiskLevel("no_signal", [kb])).toBe("no_signal");

@@ -44,7 +44,7 @@ export const POSTS: Post[] = [
     text:
       "🎁 CHƯƠNG TRÌNH TRI ÂN CUỐI NĂM 🎁\n" +
       "Tặng ngay 500.000đ vào ví cho 1.000 khách hàng đầu tiên!\n" +
-      "Đăng nhập tại vi-tri-an-2026.top, nhập số điện thoại và nhập mã OTP để nhận quà. Chương trình chỉ còn hôm nay.",
+      "Đăng nhập tại momo-tri-an.top, nhập số điện thoại và nhập mã OTP để nhận quà. Chương trình chỉ còn hôm nay.",
     image: { caption: "500.000đ quà tri ân", tone: "from-rose-400 to-orange-300" },
     reactions: 1200,
     comments: 348,

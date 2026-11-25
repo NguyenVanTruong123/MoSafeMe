@@ -1,4 +1,4 @@
-import { finalizeAnalysis } from "@scamlens/core";
+import { evidenceFromLinks, finalizeAnalysis, redactSensitive, totalRedactions } from "@scamlens/core";
 import { AnalyzeRequestSchema, type AnalyzeResponse } from "@/lib/api-contract";
 import { MOCK_KNOWLEDGE_IDS, mockAnalyze } from "@/lib/mock-model";
 
@@ -8,6 +8,12 @@ function jsonError(status: number, error: string): Response {
   return Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+/**
+ * Đường nhanh:
+ * 1. Che dữ liệu nhạy cảm; AI chỉ nhận bản đã che.
+ * 2. Song song: AI đọc nội dung, code kiểm tra các link (trên bản gốc, không rời máy chủ).
+ * 3. Gộp và áp quy tắc bằng chứng; trích dẫn của AI được đối chiếu với bản đã che.
+ */
 export async function POST(request: Request): Promise<Response> {
   let body: unknown;
   try {
@@ -23,8 +29,14 @@ export async function POST(request: Request): Promise<Response> {
   const { text } = input.data;
 
   try {
-    const raw = await mockAnalyze(text);
-    const outcome = finalizeAnalysis(text, raw, MOCK_KNOWLEDGE_IDS);
+    const redaction = redactSensitive(text);
+    const checkedAt = new Date().toISOString();
+    const [raw, links] = await Promise.all([
+      mockAnalyze(redaction.text),
+      Promise.resolve(evidenceFromLinks(text, checkedAt)),
+    ]);
+
+    const outcome = finalizeAnalysis(redaction.text, raw, MOCK_KNOWLEDGE_IDS, links.evidence);
     if (!outcome.ok) {
       // Chỉ ghi lỗi khuôn, không ghi nội dung người dùng.
       console.error("[analyze] finalize failed:", outcome.error);
@@ -34,7 +46,10 @@ export async function POST(request: Request): Promise<Response> {
     const response: AnalyzeResponse = {
       result: outcome.result,
       downgraded: outcome.downgraded,
+      raisedBySystem: outcome.raisedBySystem,
       droppedEvidence: outcome.droppedEvidence,
+      redactedCount: totalRedactions(redaction.counts),
+      checkedLinks: links.checkedLinks,
       mock: true,
     };
     return Response.json(response, { headers: { "Cache-Control": "no-store" } });

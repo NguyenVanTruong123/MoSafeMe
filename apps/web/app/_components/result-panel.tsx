@@ -20,8 +20,9 @@ type Props = {
 };
 
 export function ResultPanel({ analyzedText, response }: Props) {
-  const { result, downgraded, droppedEvidence } = response;
+  const { result, downgraded, raisedBySystem, droppedEvidence, redactedCount, checkedLinks } = response;
   const risk = RISK_STYLE[result.level];
+  const hasNotes = downgraded || raisedBySystem || droppedEvidence > 0 || redactedCount > 0 || checkedLinks > 0;
 
   return (
     <div className="flex flex-col gap-4">
@@ -39,8 +40,13 @@ export function ResultPanel({ analyzedText, response }: Props) {
       {result.scamType && <p className="text-sm font-semibold">{result.scamType}</p>}
       <p className="text-[15px] leading-relaxed">{result.summary}</p>
 
-      {(downgraded || droppedEvidence > 0) && (
-        <div className="rounded-lg bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-600 ring-1 ring-slate-200">
+      {hasNotes && (
+        <div className="flex flex-col gap-1 rounded-lg bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-600 ring-1 ring-slate-200">
+          {checkedLinks > 0 && <p>Đã kiểm tra {checkedLinks} đường link trong đoạn này.</p>}
+          {redactedCount > 0 && (
+            <p>Đã che {redactedCount} thông tin nhạy cảm (số thẻ, OTP, số điện thoại…) trước khi gửi cho AI.</p>
+          )}
+          {raisedBySystem && <p>Kiểm tra link phát hiện dấu hiệu rõ ràng nên hệ thống nâng mức cảnh báo.</p>}
           {downgraded && <p>AI đề xuất mức cao hơn, nhưng chưa có bằng chứng kiểm chứng nên hệ thống hạ mức.</p>}
           {droppedEvidence > 0 && (
             <p>
@@ -100,6 +106,13 @@ export function ResultPanel({ analyzedText, response }: Props) {
   );
 }
 
+/** Hiển thị thời điểm kiểm tra theo giờ Việt Nam; chuỗi không phải ngày giờ thì giữ nguyên. */
+function formatCheckedAt(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return `kiểm tra lúc ${d.toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" })}`;
+}
+
 function EvidenceItem({ evidence }: { evidence: Evidence }) {
   const style = EVIDENCE_STYLE[evidence.level];
   return (
@@ -107,6 +120,11 @@ function EvidenceItem({ evidence }: { evidence: Evidence }) {
       <span className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ${style.chip}`}>
         {style.label}
       </span>
+      {evidence.weight === "supporting" && (
+        <span className="ml-1.5 inline-block rounded-md bg-slate-50 px-2 py-0.5 text-[11px] text-slate-500 ring-1 ring-slate-200">
+          Tín hiệu phụ
+        </span>
+      )}
       <p className="mt-2 text-sm">{evidence.reason}</p>
       {evidence.quote && (
         <blockquote className="mt-2 border-l-2 border-red-300 pl-3 text-sm text-slate-600 italic">
@@ -123,7 +141,7 @@ function EvidenceItem({ evidence }: { evidence: Evidence }) {
           ) : (
             evidence.source.name
           )}
-          {evidence.source.checkedAt && ` · ${evidence.source.checkedAt}`}
+          {evidence.source.checkedAt && ` · ${formatCheckedAt(evidence.source.checkedAt)}`}
         </p>
       )}
     </li>

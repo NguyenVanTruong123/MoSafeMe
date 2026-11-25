@@ -30,6 +30,12 @@ export const EvidenceSchema = z.object({
   /** Mã kịch bản trong kho tri thức (vd. "KB-03"), với level "knowledge". */
   knowledgeId: z.string().optional(),
   source: SourceSchema.optional(),
+  /**
+   * "supporting": sự thật đo được nhưng tự nó chưa đủ kết luận lừa đảo
+   * (vd. đuôi tên miền hay bị lạm dụng, link rút gọn). Không tính là bằng chứng mạnh.
+   * Mặc định (không ghi) là bằng chứng đầy đủ.
+   */
+  weight: z.enum(["strong", "supporting"]).optional(),
 });
 export type Evidence = z.infer<typeof EvidenceSchema>;
 
