@@ -1,5 +1,5 @@
 import { evidenceFromLinks } from "./link-evidence";
-import { evidenceFromLinkTargets, type LinkTarget } from "./link-target";
+import { evidenceFromLinkTargets, unwrapRedirect, type LinkTarget } from "./link-target";
 import { normalizeContent } from "./normalize";
 import type { Evidence } from "./schema";
 import { extractUrls } from "./url/extract";
@@ -26,7 +26,8 @@ function obfuscationEvidence(reason: string, checkedAt: string): Evidence {
  */
 export function inspectInput(text: string, targets: readonly LinkTarget[], checkedAt: string): InspectedInput {
   const normalized = normalizeContent(text);
-  const hrefs = targets.map((t) => t.href).filter((h) => /^https?:\/\//i.test(h));
+  // Link bọc của nền tảng (l.facebook.com…) được gỡ để kiểm tra đúng đích.
+  const hrefs = targets.map((t) => unwrapRedirect(t.href)).filter((h) => /^https?:\/\//i.test(h));
   const linkText = [normalized.text, ...hrefs].join("\n");
 
   const links = evidenceFromLinks(linkText, checkedAt);

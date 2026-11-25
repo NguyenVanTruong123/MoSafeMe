@@ -53,6 +53,14 @@ describe("inspectInput", () => {
     expect(levelFromSystemEvidence(out.evidence)).toBe("danger");
   });
 
+  it("link bọc của Facebook được kiểm tra ở đích thật", () => {
+    const href = "https://l.facebook.com/l.php?u=http%3A%2F%2Fmomo-vn.top%2F&h=1";
+    const out = inspectInput("bấm vào", [{ text: "bấm vào", href }], AT);
+    expect(out.linkText).toContain("http://momo-vn.top/");
+    expect(out.linkText).not.toContain("l.facebook.com");
+    expect(levelFromSystemEvidence(out.evidence)).toBe("danger");
+  });
+
   it("câu thường không sinh bằng chứng", () => {
     expect(inspectInput("Trưa nay đi ăn không?", [], AT).evidence).toEqual([]);
   });

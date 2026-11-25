@@ -1,10 +1,10 @@
 "use client";
 
-import { buildImageText, classifyQr, type QrContent } from "@scamlens/core";
+import { buildImageText, classifyQr, imageForChat, type QrContent } from "@scamlens/core";
 import { useState, type ReactNode } from "react";
 import { toUploadDataUrl } from "@/lib/image";
 import { decodeQrImage } from "@/lib/platform";
-import { requestImageText } from "@/lib/requests";
+import { requestImageReading } from "@/lib/requests";
 import { useChatPresence } from "./overlay/chat-presence";
 import type { SelectionInfo } from "./overlay/selection";
 
@@ -51,11 +51,12 @@ export function useChatAttachment(visible: boolean) {
   };
 }
 
-/** AI chép chữ trong ảnh, ghép với mã QR đọc trên máy; không dài quá `maxLength`. */
+/** AI chép chữ và tả ảnh, ghép với mã QR đọc trên máy; không dài quá `maxLength`. */
 export async function readImageAttachment({ preview, qr }: ImageAttachment, maxLength: number): Promise<string> {
-  const text = buildImageText(await requestImageText(preview), qr, maxLength);
-  if (!text) throw new Error("Không thấy chữ hay mã QR nào trong ảnh.");
-  return text;
+  const { text, description } = await requestImageReading(preview);
+  // Chừa chỗ cho nhãn và mô tả; phần mã QR luôn được giữ trong đoạn chữ.
+  const room = Math.max(0, maxLength - imageForChat(description, "x", maxLength).length);
+  return imageForChat(description, buildImageText(text, qr, room), maxLength);
 }
 
 type PreviewProps = { pending: PendingAttachment; onRemoveSelection: () => void; onRemoveImage: () => void };
@@ -67,6 +68,9 @@ export function AttachmentPreview({ pending, onRemoveSelection, onRemoveImage }:
       {selection && (
         <Slot title="Đoạn đã chọn (chưa gửi)" removeLabel="Bỏ đoạn đã chọn" onRemove={onRemoveSelection}>
           <p className="line-clamp-2 text-xs text-slate-700 italic">“{selection.text}”</p>
+          {selection.skippedLinks > 0 && (
+            <p className="text-[11px] text-slate-500">Bỏ qua {selection.skippedLinks} link nội bộ của trang.</p>
+          )}
         </Slot>
       )}
       {image && (

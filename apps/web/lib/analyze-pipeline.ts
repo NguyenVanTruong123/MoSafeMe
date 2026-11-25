@@ -5,6 +5,7 @@ import {
   finalizeAnalysis,
   inspectDestinations,
   inspectInput,
+  inspectPage,
   KNOWLEDGE_IDS,
   redactSensitive,
   totalRedactions,
@@ -56,6 +57,14 @@ export async function checkLinks(linkText: string, checkedAt: string) {
   return { destinations, google, domainAge };
 }
 
+/** Trang đang xem chỉ được phân tích tên miền, tra Google và ngày đăng ký; không truy cập. */
+function checkPage(pageHost: string, checkedAt: string) {
+  return inspectPage(pageHost, checkedAt, [
+    async (url, at) => (await lookupSafeBrowsing(url, at)).evidence,
+    checkDomainAge,
+  ]);
+}
+
 /** Đầu vào thay thế khi AI lỗi: chỉ còn bằng chứng do hệ thống tự đo. */
 const WITHOUT_AI = {
   level: "no_signal",
@@ -76,7 +85,7 @@ const WITHOUT_AI = {
  * `emit` nhận bằng chứng do code đo được ngay khi có, rồi tới kết quả cuối hoặc lỗi.
  */
 export async function runAnalysis(
-  { text, links = [] }: AnalyzeRequest,
+  { text, links = [], pageHost = "" }: AnalyzeRequest,
   remainingUses: number,
   emit: (event: StreamEvent) => void,
 ): Promise<void> {
@@ -89,12 +98,14 @@ export async function runAnalysis(
   emitPartial(inspected.evidence);
 
   let aiFinished = false;
+  const page = checkPage(pageHost, checkedAt);
   const [ai, system] = await Promise.all([
     tryAnalyzeContent(redaction.text, buildLinkContext(inspected.linkText, links)).finally(() => {
       aiFinished = true;
     }),
-    checkLinks(inspected.linkText, checkedAt).then(({ destinations, google, domainAge }) => {
+    Promise.all([checkLinks(inspected.linkText, checkedAt), page]).then(([{ destinations, google, domainAge }, onPage]) => {
       const evidence = uniqueEvidence([
+        ...onPage,
         ...google.evidence,
         ...inspected.evidence,
         ...destinations.evidence,

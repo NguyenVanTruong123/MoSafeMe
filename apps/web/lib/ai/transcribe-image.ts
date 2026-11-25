@@ -1,5 +1,6 @@
 import { TRANSCRIBE_INSTRUCTIONS, TranscriptSchema, transcriptToText } from "@scamlens/core";
 import { generateText, Output } from "ai";
+import type { ReadImageResponse } from "../api-contract";
 import { loadModelConfig } from "./model";
 
 const TIMEOUT_MS = 40_000;
@@ -8,7 +9,7 @@ const MAX_OUTPUT_TOKENS = 3000;
 export type ImagePayload = { mediaType: string; base64: string };
 
 /** AI chép chữ trong ảnh. Ảnh được gửi nguyên cho nhà cung cấp model và không lưu ở máy chủ. */
-export async function transcribeImage({ mediaType, base64 }: ImagePayload): Promise<{ text: string; model: string }> {
+export async function transcribeImage({ mediaType, base64 }: ImagePayload): Promise<ReadImageResponse> {
   const config = loadModelConfig();
   const { output } = await generateText({
     model: config.model,
@@ -21,5 +22,5 @@ export async function transcribeImage({ mediaType, base64 }: ImagePayload): Prom
     abortSignal: AbortSignal.timeout(TIMEOUT_MS),
     ...(config.providerOptions ? { providerOptions: config.providerOptions } : {}),
   });
-  return { text: transcriptToText(output), model: config.label };
+  return { text: transcriptToText(output), description: output.description?.trim() ?? "", model: config.label };
 }

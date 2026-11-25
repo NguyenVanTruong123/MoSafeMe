@@ -18,6 +18,8 @@ export const LinkTargetSchema = z.object({
 export const AnalyzeRequestSchema = z.object({
   text: z.string().trim().min(MIN_TEXT_LENGTH).max(MAX_TEXT_LENGTH),
   links: z.array(LinkTargetSchema).max(MAX_LINKS).optional(),
+  /** Chỉ tên miền của trang đang xem, không gồm đường dẫn. */
+  pageHost: z.string().max(255).optional(),
 });
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
 
@@ -64,6 +66,8 @@ export const ReadImageRequestSchema = z.object({
 export const ReadImageResponseSchema = z.object({
   /** Chữ đọc được trong ảnh, có thể rỗng. */
   text: z.string(),
+  /** Một câu tả bức ảnh, có thể rỗng. */
+  description: z.string(),
   model: z.string(),
 });
 export type ReadImageResponse = z.infer<typeof ReadImageResponseSchema>;

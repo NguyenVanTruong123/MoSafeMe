@@ -56,6 +56,10 @@ npm run dev     # http://localhost:3000
 npm test        # test đơn vị của packages/core
 ```
 
+## Link nội bộ và trang đang xem
+
+Khi bôi đen, link trỏ về chính trang đang xem (tên người, giờ đăng trên mạng xã hội) bị bỏ ngay trên máy; link ra ngoài, địa chỉ viết thành chữ và link có chữ khác đích vẫn được kiểm tra. Chỉ **tên miền** của trang đang xem được gửi kèm để phân tích, tra Google Safe Browsing và ngày đăng ký; không gửi đường dẫn. Công cụ không xác minh được trang hay tài khoản giả nằm ngay trên một mạng xã hội thật.
+
 ## Trả kết quả dần
 
 `/api/analyze` trả mỗi dòng một sự kiện JSON: bằng chứng do code đo được gửi ngay khi có (`partial`), sau đó là kết quả cuối (`result`) hoặc lỗi (`error`). Lỗi đầu vào và hết lượt vẫn trả JSON kèm mã HTTP.

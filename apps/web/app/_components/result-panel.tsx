@@ -64,7 +64,7 @@ export function ResultPanel({ analyzedText, response, onChat }: Props) {
           {redactedCount > 0 && (
             <p>Đã che {redactedCount} thông tin nhạy cảm (số thẻ, OTP, số điện thoại…) trước khi gửi cho AI.</p>
           )}
-          {raisedBySystem && <p>Kiểm tra link phát hiện dấu hiệu rõ ràng nên hệ thống nâng mức cảnh báo.</p>}
+          {raisedBySystem && <p>Kiểm tra địa chỉ web phát hiện dấu hiệu rõ ràng nên hệ thống nâng mức cảnh báo.</p>}
           {downgraded && <p>AI đề xuất mức cao hơn, nhưng chưa có bằng chứng kiểm chứng nên hệ thống hạ mức.</p>}
           {droppedEvidence > 0 && (
             <p>

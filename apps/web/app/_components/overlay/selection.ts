@@ -1,4 +1,4 @@
-import { formatConversation, type ConversationMessage, type LinkTarget } from "@scamlens/core";
+import { filterPageLinks, formatConversation, type ConversationMessage, type LinkTarget } from "@scamlens/core";
 import { MAX_LINKS, MAX_TEXT_LENGTH, MIN_TEXT_LENGTH } from "@/lib/api-contract";
 
 /** Hình chữ nhật trên màn hình (toạ độ viewport) của vùng bôi đen hoặc nút bấm. */
@@ -6,8 +6,10 @@ export type Anchor = { top: number; bottom: number; left: number; right: number 
 
 export type SelectionInfo = {
   text: string;
-  /** Các link nằm trong (hoặc bao quanh) vùng bôi đen. */
+  /** Các link nằm trong (hoặc bao quanh) vùng bôi đen, trừ link nội bộ của trang. */
   links: LinkTarget[];
+  /** Số link nội bộ của trang đang xem đã bỏ qua, không gửi đi. */
+  skippedLinks: number;
   anchor: Anchor;
   /** Điểm cuối đoạn bôi đen, nơi đặt chấm. */
   end: { x: number; y: number };
@@ -22,17 +24,21 @@ function isIgnoredNode(node: Node | null): boolean {
   return el.closest(`[${SCAMLENS_UI_ATTR}], input, textarea, [contenteditable="true"]`) !== null;
 }
 
-/** Lấy địa chỉ thật của các link chạm vào vùng chọn: chữ hiển thị có thể khác nơi bấm tới. */
-function readLinks(range: Range): LinkTarget[] {
+/**
+ * Lấy địa chỉ thật của các link chạm vào vùng chọn: chữ hiển thị có thể khác nơi bấm tới.
+ * Link trỏ về chính trang đang xem (tên người, giờ đăng…) bị bỏ ngay tại máy người dùng.
+ */
+function readLinks(range: Range): { links: LinkTarget[]; skipped: number } {
   const node = range.commonAncestorContainer;
   const root = node instanceof Element ? node : node.parentElement;
-  if (!root) return [];
+  if (!root) return { links: [], skipped: 0 };
   const outer = root.closest<HTMLAnchorElement>("a[href]");
   const inner = Array.from(root.querySelectorAll<HTMLAnchorElement>("a[href]")).filter((a) => range.intersectsNode(a));
-  return (outer ? [outer, ...inner] : inner)
+  const targets = (outer ? [outer, ...inner] : inner)
     .filter((a) => a.protocol === "http:" || a.protocol === "https:")
-    .slice(0, MAX_LINKS)
     .map((a) => ({ text: (a.textContent ?? "").trim().slice(0, 500), href: a.href.slice(0, 2000) }));
+  const { links, skipped } = filterPageLinks(targets, location.href);
+  return { links: links.slice(0, MAX_LINKS), skipped };
 }
 
 /**
@@ -71,13 +77,15 @@ export function readSelection(): SelectionInfo | null {
 
   const range = selection.getRangeAt(0);
   const conversationText = readConversation(range);
+  const { links, skipped } = readLinks(range);
   const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0 && r.height > 0);
   const box = range.getBoundingClientRect();
   const last = rects[rects.length - 1] ?? box;
 
   return {
     text: (conversationText ?? text).slice(0, MAX_TEXT_LENGTH),
-    links: readLinks(range),
+    links,
+    skippedLinks: skipped,
     anchor: { top: box.top, bottom: box.bottom, left: box.left, right: box.right },
     end: { x: last.right, y: last.bottom },
   };

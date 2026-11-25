@@ -7,6 +7,7 @@ import {
   StreamEventSchema,
   type AnalyzeResponse,
   type ChatEvent,
+  type ReadImageResponse,
 } from "./api-contract";
 import { apiFetch } from "@/lib/platform";
 import { readLines } from "./read-lines";
@@ -52,12 +53,12 @@ export async function requestChat(
   if (!finished || failure) throw new Error(failure ?? "Câu trả lời bị gián đoạn.");
 }
 
-/** AI chép chữ trong ảnh (data URL). */
-export async function requestImageText(image: string): Promise<string> {
+/** AI chép chữ và tả ngắn bức ảnh (data URL). */
+export async function requestImageReading(image: string): Promise<ReadImageResponse> {
   const res = await post("/api/read-image", { image });
   const parsed = ReadImageResponseSchema.safeParse(await res.json().catch(() => null));
   if (!parsed.success) throw new Error("Kết quả trả về không đúng định dạng.");
-  return parsed.data.text;
+  return parsed.data;
 }
 
 export async function requestAnalysis(
@@ -65,7 +66,9 @@ export async function requestAnalysis(
   links: LinkTarget[],
   onPartial: (evidence: Evidence[]) => void,
 ): Promise<AnalyzeResponse> {
-  const res = await post("/api/analyze", { text, links });
+  // Chỉ gửi tên miền của trang đang xem, để cảnh báo khi chính trang đó đáng ngờ.
+  const pageHost = typeof location === "undefined" ? "" : location.hostname;
+  const res = await post("/api/analyze", { text, links, ...(pageHost ? { pageHost } : {}) });
   if (!res.body) throw new Error("Máy chủ không phản hồi đúng.");
 
   let response: AnalyzeResponse | null = null;

@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { MAX_TEXT_LENGTH, MIN_TEXT_LENGTH } from "@/lib/api-contract";
 import { toUploadDataUrl } from "@/lib/image";
 import { apiFetch, canCaptureScreen, captureScreenFrame, decodeQrImage } from "@/lib/platform";
-import { requestAnalysis, requestImageText, SessionLimitError } from "@/lib/requests";
+import { requestAnalysis, requestImageReading, SessionLimitError } from "@/lib/requests";
 import { ChatPresenceContext, type ChatImageReceiver } from "./chat-presence";
 import { CropOverlay } from "./crop-overlay";
 import { FloatingWindow } from "./floating-window";
@@ -19,7 +19,7 @@ type WindowState = { id: number; anchor: Anchor; status: WindowStatus };
 
 type ScamLensApi = {
   /** Mở cửa sổ kiểm tra cho một đoạn văn bản, đặt cạnh `anchor`. */
-  analyze: (text: string, anchor: Anchor, links?: LinkTarget[]) => void;
+  analyze: (text: string, anchor: Anchor, links?: LinkTarget[], skippedLinks?: number) => void;
   /** Mở cửa sổ kiểm tra ảnh: đọc QR trên máy, rồi xin đồng ý trước khi gửi ảnh. */
   checkImage: (image: Blob, anchor: Anchor) => void;
   /** Chụp màn hình rồi khoanh vùng cần kiểm tra. */
@@ -108,19 +108,27 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
 
   /** Phân tích văn bản trong cửa sổ `id`; `image` khác null khi văn bản đến từ ảnh. */
   const runAnalysis = useCallback(
-    async (id: number, text: string, links: LinkTarget[], image: { payment: PaymentQr | null } | null) => {
+    async (
+      id: number,
+      text: string,
+      links: LinkTarget[],
+      image: { payment: PaymentQr | null } | null,
+      skippedLinks = 0,
+    ) => {
       const response = await requestAnalysis(text, links, (evidence) =>
         update(id, { kind: "loading", label: "Đang kiểm tra…", evidence }),
       );
-      update(id, { kind: "done", response, text, image });
+      update(id, { kind: "done", response, text, image, skippedLinks });
     },
     [update],
   );
 
   const analyze = useCallback(
-    function start(text: string, anchor: Anchor, links: LinkTarget[] = []) {
+    function start(text: string, anchor: Anchor, links: LinkTarget[] = [], skippedLinks = 0) {
       const id = openWindow(anchor, { kind: "loading", label: "Đang kiểm tra…", evidence: [] });
-      runAnalysis(id, text, links, null).catch((err: unknown) => fail(id, err, () => start(text, anchor, links)));
+      runAnalysis(id, text, links, null, skippedLinks).catch((err: unknown) =>
+        fail(id, err, () => start(text, anchor, links, skippedLinks)),
+      );
     },
     [openWindow, runAnalysis, fail],
   );
@@ -130,7 +138,7 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
     async function send(preview: string, qr: QrContent | null, anchor: Anchor) {
       const id = openWindow(anchor, { kind: "loading", label: "Đang đọc chữ trong ảnh…", evidence: [] });
       try {
-        const text = buildImageText(await requestImageText(preview), qr, MAX_TEXT_LENGTH);
+        const text = buildImageText((await requestImageReading(preview)).text, qr, MAX_TEXT_LENGTH);
         // Người dùng đã đóng cửa sổ thì không phân tích tiếp, tránh tốn lượt.
         if (requestId.current !== id) return;
         if (text.length < MIN_TEXT_LENGTH) throw new Error("Không thấy chữ hay mã QR nào trong ảnh.");
@@ -243,7 +251,7 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
         <SelectionDot
           x={selection.end.x}
           y={selection.end.y}
-          onActivate={() => analyze(selection.text, selection.anchor, selection.links)}
+          onActivate={() => analyze(selection.text, selection.anchor, selection.links, selection.skippedLinks)}
         />
       )}
 

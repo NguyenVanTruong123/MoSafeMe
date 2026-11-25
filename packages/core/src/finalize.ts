@@ -36,7 +36,7 @@ export function levelFromSystemEvidence(evidence: readonly Evidence[]): RiskLeve
 /** Câu thay cho lời của AI khi mức cuối cùng làm lời đó sai hoặc dễ hiểu nhầm. */
 export const NO_SIGNAL_SUMMARY =
   "Chưa thấy dấu hiệu lừa đảo trong đoạn này. Điều đó không bảo đảm là không có rủi ro.";
-export const SYSTEM_RAISED_SUMMARY = "Kiểm tra đường link phát hiện dấu hiệu đáng ngờ. Xem bằng chứng bên dưới.";
+export const SYSTEM_RAISED_SUMMARY = "Kiểm tra địa chỉ web phát hiện dấu hiệu đáng ngờ. Xem bằng chứng bên dưới.";
 const SYSTEM_RAISED_ACTIONS = [
   "Không bấm vào đường link, không nhập thông tin hay mã OTP.",
   "Tự mở ứng dụng hoặc trang chính thức để kiểm tra.",

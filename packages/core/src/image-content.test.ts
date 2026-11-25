@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildImageText, describeQr, transcriptToText } from "./image-content";
+import { buildImageText, describeQr, imageForChat, transcriptToText } from "./image-content";
 import { redactSensitive } from "./redact";
 import type { QrContent } from "./vietqr";
 
@@ -69,5 +69,18 @@ describe("buildImageText", () => {
   it("chỉ có một phần", () => {
     expect(buildImageText("chữ", null, 100)).toBe("chữ");
     expect(buildImageText("", null, 100)).toBe("");
+  });
+});
+
+describe("imageForChat", () => {
+  it("luôn cho biết đây là ảnh, kể cả khi không có chữ", () => {
+    expect(imageForChat("Nhóm người\nở sân bóng.", "", 500)).toBe(
+      "Ảnh người dùng gửi.\nMô tả hình: Nhóm người ở sân bóng.\nChữ trong ảnh: không đọc được chữ nào.",
+    );
+  });
+
+  it("kèm chữ đọc được và không quá độ dài", () => {
+    expect(imageForChat("", "Quét mã", 500)).toBe("Ảnh người dùng gửi.\nChữ trong ảnh:\nQuét mã");
+    expect(imageForChat("x".repeat(900), "y".repeat(900), 400)).toHaveLength(400);
   });
 });

@@ -122,7 +122,7 @@ describe("mergeAttachmentText", () => {
   it("một phần thì giữ nguyên, hai phần thì ghi nhãn", () => {
     expect(mergeAttachmentText("chữ", null)).toBe("chữ");
     expect(mergeAttachmentText(null, "ảnh")).toBe("ảnh");
-    expect(mergeAttachmentText("chữ", "ảnh")).toBe("Đoạn đã chọn:\nchữ\n\nChữ trong ảnh:\nảnh");
+    expect(mergeAttachmentText("chữ", "ảnh")).toBe("Đoạn đã chọn:\nchữ\n\nảnh");
     expect(mergeAttachmentText(null, null)).toBe("");
   });
 

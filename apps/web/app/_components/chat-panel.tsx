@@ -299,8 +299,8 @@ function Bubble({ turn }: { turn: Turn }) {
         )}
         {turn.imageText && (
           <details className="mb-1 text-xs text-indigo-100">
-            <summary className="cursor-pointer">Chữ đọc từ ảnh (AI có thể đọc sai)</summary>
-            <p className="mt-1">{turn.imageText}</p>
+            <summary className="cursor-pointer">AI đọc được từ ảnh (có thể sai)</summary>
+            <p className="mt-1 whitespace-pre-wrap">{turn.imageText}</p>
           </details>
         )}
         <p>{turn.content.trim()}</p>

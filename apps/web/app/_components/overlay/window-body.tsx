@@ -8,7 +8,13 @@ export type WindowStatus =
   | { kind: "loading"; label: string; evidence: Evidence[] }
   | { kind: "consent"; preview: string; qr: QrContent | null; onSend: () => void; onCheckLinkOnly: () => void }
   | { kind: "error"; message: string; sessionLimit: boolean; retry: () => void }
-  | { kind: "done"; response: AnalyzeResponse; text: string; image: { payment: PaymentQr | null } | null };
+  | {
+      kind: "done";
+      response: AnalyzeResponse;
+      text: string;
+      image: { payment: PaymentQr | null } | null;
+      skippedLinks: number;
+    };
 
 type Props = { status: WindowStatus; onRestartSession: (retry: () => void) => void };
 
@@ -46,6 +52,13 @@ export function WindowBody({ status, onRestartSession }: Props) {
         </div>
       );
     case "done":
-      return <ResultView response={status.response} text={status.text} image={status.image} />;
+      return (
+        <ResultView
+          response={status.response}
+          text={status.text}
+          image={status.image}
+          skippedLinks={status.skippedLinks}
+        />
+      );
   }
 }
