@@ -1,4 +1,4 @@
-import type { LinkTarget } from "@scamlens/core";
+import { formatConversation, type ConversationMessage, type LinkTarget } from "@scamlens/core";
 import { MAX_LINKS, MAX_TEXT_LENGTH, MIN_TEXT_LENGTH } from "@/lib/api-contract";
 
 /** Hình chữ nhật trên màn hình (toạ độ viewport) của vùng bôi đen hoặc nút bấm. */
@@ -35,6 +35,31 @@ function readLinks(range: Range): LinkTarget[] {
     .map((a) => ({ text: (a.textContent ?? "").trim().slice(0, 500), href: a.href.slice(0, 2000) }));
 }
 
+/**
+ * Vùng chọn nằm trong khung chat đã đánh dấu thì ghép lại theo từng tin kèm người nói.
+ * Trả về null khi không biết chắc ai nói: gắn nhãn sai tệ hơn không gắn.
+ */
+function readConversation(range: Range): string | null {
+  const node = range.commonAncestorContainer;
+  const root = node instanceof Element ? node : node.parentElement;
+  const conversation = root?.closest("[data-sl-conversation]");
+  if (!conversation) return null;
+
+  const messages: ConversationMessage[] = [];
+  for (const el of conversation.querySelectorAll<HTMLElement>("[data-sl-speaker]")) {
+    const body = el.querySelector("[data-sl-message]");
+    const speaker = el.dataset.slSpeaker;
+    if (!body || (speaker !== "them" && speaker !== "me") || !range.intersectsNode(body)) continue;
+    // Cắt vùng chọn cho vừa trong nội dung tin, để không lấy giờ gửi hay tin bên cạnh.
+    const part = document.createRange();
+    part.selectNodeContents(body);
+    if (range.compareBoundaryPoints(Range.START_TO_START, part) > 0) part.setStart(range.startContainer, range.startOffset);
+    if (range.compareBoundaryPoints(Range.END_TO_END, part) < 0) part.setEnd(range.endContainer, range.endOffset);
+    messages.push({ speaker, text: part.toString() });
+  }
+  return formatConversation(messages) || null;
+}
+
 /** Đọc vùng đang bôi đen trên trang. Trả về null nếu không có hoặc không hợp lệ. */
 export function readSelection(): SelectionInfo | null {
   const selection = window.getSelection();
@@ -45,12 +70,13 @@ export function readSelection(): SelectionInfo | null {
   if (text.length < MIN_TEXT_LENGTH) return null;
 
   const range = selection.getRangeAt(0);
+  const conversationText = readConversation(range);
   const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0 && r.height > 0);
   const box = range.getBoundingClientRect();
   const last = rects[rects.length - 1] ?? box;
 
   return {
-    text: text.slice(0, MAX_TEXT_LENGTH),
+    text: (conversationText ?? text).slice(0, MAX_TEXT_LENGTH),
     links: readLinks(range),
     anchor: { top: box.top, bottom: box.bottom, left: box.left, right: box.right },
     end: { x: last.right, y: last.bottom },

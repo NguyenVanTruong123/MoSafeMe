@@ -236,9 +236,9 @@ function ChatDock() {
       </button>
 
       {open && (
-        <ol className="flex max-h-80 flex-col gap-1.5 overflow-y-auto bg-white px-3 py-3">
+        <ol data-sl-conversation className="flex max-h-80 flex-col gap-1.5 overflow-y-auto bg-white px-3 py-3">
           {CHAT.messages.map((m) => (
-            <li key={m.id} className={m.from === "me" ? "flex justify-end" : "flex justify-start"}>
+            <li key={m.id} data-sl-speaker={m.from} className={m.from === "me" ? "flex justify-end" : "flex justify-start"}>
               <div
                 className={
                   m.from === "me"
@@ -246,7 +246,9 @@ function ChatDock() {
                     : "max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 px-3 py-1.5"
                 }
               >
-                <p className="text-sm leading-snug">{m.text}</p>
+                <p data-sl-message className="text-sm leading-snug">
+                  {m.text}
+                </p>
                 <p
                   className={`mt-0.5 text-[10px] select-none ${m.from === "me" ? "text-right text-indigo-100" : "text-slate-400"}`}
                 >
