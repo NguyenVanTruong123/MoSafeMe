@@ -1,4 +1,4 @@
-import { ANALYSIS_INSTRUCTIONS, buildAnalysisPrompt, LlmAnalysisSchema, toRawAnalysis } from "@scamlens/core";
+import { buildAnalysisInstructions, buildAnalysisPrompt, LlmAnalysisSchema, toRawAnalysis } from "@scamlens/core";
 import { generateText, Output } from "ai";
 import { loadModelConfig } from "./model";
 
@@ -16,7 +16,7 @@ export async function analyzeContent(redactedText: string): Promise<ContentAnaly
   const config = loadModelConfig();
   const { output } = await generateText({
     model: config.model,
-    instructions: ANALYSIS_INSTRUCTIONS,
+    instructions: buildAnalysisInstructions(),
     prompt: buildAnalysisPrompt(redactedText),
     output: Output.object({ schema: LlmAnalysisSchema }),
     temperature: 0,

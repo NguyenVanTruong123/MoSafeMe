@@ -5,6 +5,7 @@ export * from "./redact";
 export * from "./url";
 export * from "./link-evidence";
 export * from "./llm";
+export * from "./knowledge";
 export * from "./normalize";
 export * from "./link-target";
 export * from "./inspect";

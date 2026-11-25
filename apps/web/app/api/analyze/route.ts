@@ -2,6 +2,7 @@ import {
   checkSafeBrowsing,
   finalizeAnalysis,
   inspectInput,
+  KNOWLEDGE_IDS,
   redactSensitive,
   totalRedactions,
   type SafeBrowsingResult,
@@ -14,9 +15,6 @@ export const dynamic = "force-dynamic";
 function jsonError(status: number, error: string): Response {
   return Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 }
-
-/** Kho tri thức có nguồn chưa được xây dựng, nên chưa mã nào được chấp nhận. */
-const KNOWLEDGE_IDS: ReadonlySet<string> = new Set();
 
 /** Chỉ ghi loại lỗi và mã HTTP; thông báo lỗi của SDK có thể chứa nội dung người dùng. */
 function describeError(err: unknown): string {

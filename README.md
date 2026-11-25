@@ -2,7 +2,7 @@
 
 Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoMo Tech Contest. Bôi đen một đoạn tin nhắn hoặc bài đăng, bấm vào chấm đỏ nhỏ ở cuối đoạn, ScamLens VN cho biết mức rủi ro kèm **bằng chứng có thể kiểm tra**.
 
-> Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI. Chưa có: kho tri thức có nguồn, tiện ích trình duyệt, đọc ảnh và mã QR.
+> Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI, đối chiếu với kho tri thức có nguồn (15 kịch bản). Chưa có: tiện ích trình duyệt, đọc ảnh và mã QR.
 
 ## Nguyên tắc bằng chứng
 
@@ -15,6 +15,14 @@ Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoM
 - Dữ liệu gửi ra ngoài: văn bản đã che tới nhà cung cấp AI (DeepSeek có máy chủ tại Trung Quốc); các đường link tới Google Safe Browsing.
 
 Cảnh báo từ danh sách của Google mang tính nghi ngờ: [Advisory provided by Google](https://developers.google.com/safe-browsing/v4/advisory). Google không bảo đảm danh sách đầy đủ hay không có sai sót. API này chỉ dành cho mục đích phi thương mại.
+
+## Kho tri thức
+
+`packages/core/src/knowledge-data.ts` gồm 15 kịch bản lừa đảo, mỗi kịch bản có dấu hiệu, việc nên làm (tóm tắt bằng lời của dự án) và nguồn công khai kèm câu trích ngắn, ngày đăng, ngày đọc.
+
+- Nguồn: Bộ Công an và công an địa phương, cổng thông tin cơ quan nhà nước, MoMo, BIDV, EVN, Bưu điện Việt Nam. Đọc và đối chiếu câu trích ngày 25/11/2026.
+- AI chỉ được chọn mã kịch bản và đoạn trích trong tin nhắn. Lý do, tên nguồn, link và lời khuyên của kịch bản do code lấy từ kho.
+- Giới hạn: việc đoạn trích có đúng là khớp kịch bản hay không vẫn do AI phán đoán.
 
 ## Cấu trúc
 
@@ -67,4 +75,5 @@ npm test        # test đơn vị của packages/core
 ## Công cụ AI đã dùng khi phát triển
 
 - **Claude Code** (Anthropic), model Claude Opus 5.5 và Claude Sonnet 5.5: lập kế hoạch, viết và review mã, chạy test.
+- **Claude Code subagent** (Claude Sonnet): tìm nguồn cảnh báo cho kho tri thức; câu trích được đối chiếu với trang gốc bằng script.
 - **Antigravity CLI (agy)**, model gemini-4-hydrogen-high: viết module phân tích link (`packages/core/src/url`), đã được review và bổ sung test.

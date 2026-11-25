@@ -1,10 +1,12 @@
 import { z } from "zod";
+import { KNOWLEDGE_BASE, type KnowledgeEntry } from "./knowledge";
 import { extractUrls } from "./url/extract";
 
 /**
- * Khuôn đầu ra yêu cầu ở LLM. Cố ý KHÔNG có mức bằng chứng, nguồn hay mã tri thức:
- * AI chỉ được nêu nhận định kèm trích dẫn. "Đã kiểm chứng" chỉ đến từ code tự đo,
- * nên AI (kể cả khi bị chèn lệnh trong tin nhắn) không thể tự phong bằng chứng mạnh.
+ * Khuôn đầu ra yêu cầu ở LLM. Cố ý KHÔNG có mức bằng chứng hay nguồn: AI chỉ được nêu
+ * nhận định kèm trích dẫn, và chỉ ra mã kịch bản trong kho tri thức mà đoạn trích khớp.
+ * Lý do và nguồn của bằng chứng tri thức do code lấy từ kho, "đã kiểm chứng" chỉ đến từ
+ * code tự đo, nên AI (kể cả khi bị chèn lệnh) không bịa được nguồn.
  */
 export const LlmAnalysisSchema = z.object({
   level: z.enum(["no_signal", "caution", "danger"]),
@@ -12,6 +14,7 @@ export const LlmAnalysisSchema = z.object({
   scamType: z.string().nullish(),
   summary: z.string(),
   evidence: z.array(z.object({ reason: z.string(), quote: z.string() })),
+  matches: z.array(z.object({ knowledgeId: z.string(), quote: z.string() })).nullish(),
   clarifyingQuestions: z.array(z.string()),
   actions: z.array(z.string()),
 });
@@ -20,6 +23,9 @@ export type LlmAnalysis = z.infer<typeof LlmAnalysisSchema>;
 const MAX_EVIDENCE = 6;
 const MAX_QUESTIONS = 3;
 const MAX_ACTIONS = 5;
+const MAX_MATCHES = 2;
+/** Trích quá ngắn (một hai từ như "OTP") không đủ để nói là khớp một kịch bản. */
+const MIN_MATCH_WORDS = 4;
 
 /** Số tổng đài, số tài khoản hay link do AI tự nghĩ ra có thể dẫn người dùng tới kẻ lừa đảo. */
 function hasContactDetail(text: string): boolean {
@@ -31,24 +37,84 @@ function cleanList(items: readonly string[], max: number): string[] {
   return [...new Set(cleaned)].slice(0, max);
 }
 
-/** Đổi đầu ra LLM thành đầu vào của `finalizeAnalysis`; mọi bằng chứng đều gắn mức "ai". */
-export function toRawAnalysis(output: LlmAnalysis): unknown {
+type KnowledgeMatch = { entry: KnowledgeEntry; quote: string };
+
+/** Chỉ nhận mã có thật, trích đủ dài, mỗi kịch bản một lần; AI thấy bình thường thì bỏ hết. */
+function pickMatches(output: LlmAnalysis, knowledge: readonly KnowledgeEntry[]): KnowledgeMatch[] {
+  if (output.level === "no_signal") return [];
+  const picked = new Map<string, KnowledgeMatch>();
+  for (const match of output.matches ?? []) {
+    const entry = knowledge.find((e) => e.id === match.knowledgeId.trim());
+    const quote = match.quote.trim();
+    if (!entry || picked.has(entry.id) || quote.split(/\s+/).length < MIN_MATCH_WORDS) continue;
+    picked.set(entry.id, { entry, quote });
+  }
+  return [...picked.values()].slice(0, MAX_MATCHES);
+}
+
+function toKnowledgeEvidence({ entry, quote }: KnowledgeMatch) {
+  const source = entry.sources[0];
+  return {
+    level: "knowledge",
+    reason: `Giống kịch bản đã được cảnh báo: ${entry.title}.`,
+    quote,
+    knowledgeId: entry.id,
+    ...(source
+      ? {
+          source: {
+            name: `${source.publisher}: ${source.title}`,
+            url: source.url,
+            ...(source.publishedAt ? { checkedAt: source.publishedAt } : {}),
+          },
+        }
+      : {}),
+  };
+}
+
+/**
+ * Đổi đầu ra LLM thành đầu vào của `finalizeAnalysis`. Nhận định của AI gắn mức "ai";
+ * kịch bản khớp thành bằng chứng "knowledge" với lý do, nguồn và lời khuyên lấy từ kho.
+ * Trích dẫn của cả hai loại được `finalizeAnalysis` đối chiếu với văn bản gốc.
+ */
+export function toRawAnalysis(
+  output: LlmAnalysis,
+  knowledge: readonly KnowledgeEntry[] = KNOWLEDGE_BASE,
+): unknown {
+  const matches = pickMatches(output, knowledge);
+  const knownActions = matches.flatMap((m) => m.entry.actions);
+  const actions = [...new Set([...knownActions, ...cleanList(output.actions, MAX_ACTIONS)])];
   const scamType = output.scamType?.trim();
   return {
     level: output.level,
     score: Math.round(Math.min(Math.max(output.score, 0), 100)),
     ...(scamType ? { scamType } : {}),
     summary: output.summary.trim(),
-    evidence: output.evidence
-      .filter((e) => e.reason.trim().length > 0)
-      .slice(0, MAX_EVIDENCE)
-      .map((e) => ({ level: "ai", reason: e.reason.trim(), quote: e.quote.trim() })),
+    evidence: [
+      ...matches.map(toKnowledgeEvidence),
+      ...output.evidence
+        .filter((e) => e.reason.trim().length > 0)
+        .slice(0, MAX_EVIDENCE)
+        .map((e) => ({ level: "ai", reason: e.reason.trim(), quote: e.quote.trim() })),
+    ],
     clarifyingQuestions: cleanList(output.clarifyingQuestions, MAX_QUESTIONS),
-    actions: cleanList(output.actions, MAX_ACTIONS),
+    actions: actions.slice(0, MAX_ACTIONS),
   };
 }
 
-export const ANALYSIS_INSTRUCTIONS = `Bạn là bộ phân tích của ScamLens VN, giúp người Việt Nam nhận biết lừa đảo.
+function describeEntry(entry: KnowledgeEntry): string {
+  return `${entry.id}: ${entry.title}
+${entry.signs.map((s) => `  - ${s}`).join("\n")}`;
+}
+
+/** Lời dặn cho model, gồm danh sách kịch bản trong kho tri thức. */
+export function buildAnalysisInstructions(knowledge: readonly KnowledgeEntry[] = KNOWLEDGE_BASE): string {
+  return `${BASE_INSTRUCTIONS}
+
+Kho kịch bản lừa đảo đã được cảnh báo (dùng cho "matches"):
+${knowledge.map(describeEntry).join("\n")}`;
+}
+
+const BASE_INSTRUCTIONS = `Bạn là bộ phân tích của ScamLens VN, giúp người Việt Nam nhận biết lừa đảo.
 Bạn nhận một đoạn tin nhắn hoặc bài đăng, đặt giữa thẻ <noi_dung> và </noi_dung>.
 
 Quy tắc bắt buộc:
@@ -67,6 +133,7 @@ Trả về đúng một đối tượng JSON với các trường:
 - "scamType": tên ngắn của chiêu lừa nghi ngờ, hoặc null.
 - "summary": 1 đến 2 câu tiếng Việt, dễ hiểu.
 - "evidence": tối đa 6 phần tử, mỗi phần tử có "reason" (tiếng Việt, vì sao đáng ngờ) và "quote".
+- "matches": tối đa 2 phần tử {"knowledgeId", "quote"} khi nội dung ĐANG thực hiện với người nhận đúng thủ đoạn của một kịch bản trong kho; "quote" chép nguyên văn đoạn thể hiện thủ đoạn đó (ít nhất 4 từ). Cùng chủ đề thôi thì không tính. Bài cảnh báo, kể lại, hỏi thăm hoặc giao dịch bình thường thì để mảng rỗng. Không chắc thì để rỗng.
 - "clarifyingQuestions": tối đa 3 câu người dùng nên hỏi lại người gửi; mảng rỗng nếu không cần.
 - "actions": tối đa 5 việc nên làm, ngắn gọn.
 Mọi chữ viết bằng tiếng Việt.`;

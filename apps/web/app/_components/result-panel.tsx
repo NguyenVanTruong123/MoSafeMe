@@ -10,7 +10,7 @@ const RISK_STYLE: Record<RiskLevel, { label: string; badge: string; bar: string 
 
 const EVIDENCE_STYLE: Record<EvidenceLevel, { label: string; chip: string }> = {
   verified: { label: "Đã kiểm chứng", chip: "bg-emerald-50 text-emerald-800 ring-emerald-200" },
-  knowledge: { label: "Theo tri thức", chip: "bg-blue-50 text-blue-800 ring-blue-200" },
+  knowledge: { label: "Theo cảnh báo đã công bố", chip: "bg-blue-50 text-blue-800 ring-blue-200" },
   ai: { label: "AI nhận định", chip: "bg-slate-100 text-slate-700 ring-slate-200" },
 };
 
@@ -123,6 +123,11 @@ export function ResultPanel({ analyzedText, response }: Props) {
   );
 }
 
+/** Ngày đăng nguồn dạng "2025-08-01" thành "đăng ngày 01/08/2025". */
+function formatPublishedAt(date: string): string {
+  return `đăng ngày ${date.split("-").reverse().join("/")}`;
+}
+
 /** Hiển thị thời điểm kiểm tra theo giờ Việt Nam; chuỗi không phải ngày giờ thì giữ nguyên. */
 function formatCheckedAt(iso: string): string {
   const d = new Date(iso);
@@ -158,7 +163,8 @@ function EvidenceItem({ evidence }: { evidence: Evidence }) {
           ) : (
             evidence.source.name
           )}
-          {evidence.source.checkedAt && ` · ${formatCheckedAt(evidence.source.checkedAt)}`}
+          {evidence.source.checkedAt &&
+            ` · ${(evidence.level === "knowledge" ? formatPublishedAt : formatCheckedAt)(evidence.source.checkedAt)}`}
         </p>
       )}
     </li>
