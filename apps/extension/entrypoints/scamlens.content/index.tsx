@@ -3,7 +3,8 @@ import { createShadowRootUi } from "wxt/utils/content-script-ui/shadow-root";
 import { defineContentScript } from "wxt/utils/define-content-script";
 import { ScamLensOverlay } from "@/app/_components/overlay/scamlens-overlay";
 import { SCAMLENS_UI_ATTR } from "@/app/_components/overlay/selection";
-import "./style.css";
+// Nhúng CSS vào mã: tải file riêng bị một số trang (ví dụ YouTube) chặn.
+import styles from "./style.css?inline";
 
 /** Phím gõ trong cửa sổ ScamLens không được lọt ra trang (kẻo kích hoạt phím tắt của trang). */
 function keepKeysInside(root: ShadowRoot): void {
@@ -18,10 +19,11 @@ function keepKeysInside(root: ShadowRoot): void {
 
 export default defineContentScript({
   matches: ["<all_urls>"],
-  cssInjectionMode: "ui",
+  cssInjectionMode: "manual",
   async main(context) {
     const ui = await createShadowRootUi(context, {
       name: "scamlens-ui",
+      css: styles,
       position: "overlay",
       anchor: "html",
       zIndex: 2147483647,
