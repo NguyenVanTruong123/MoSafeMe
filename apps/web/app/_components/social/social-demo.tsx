@@ -3,13 +3,13 @@
 import { useRef, useState } from "react";
 import { MAX_TEXT_LENGTH, MIN_TEXT_LENGTH } from "@/lib/api-contract";
 import { CHAT, CONTACTS, ME, POSTS, type Person, type Post } from "@/lib/demo-content";
-import { ShieldIcon } from "../overlay/floating-window";
+import { ShieldIcon } from "../overlay/shield-logo";
 import { useScamLens } from "../overlay/scamlens-overlay";
 import { anchorFromElement } from "../overlay/selection";
 import { ImageCheckBar, useImageCheck } from "./image-check";
 
 /**
- * Trang mạng xã hội giả lập để thử ScamLens VN như khi dùng tiện ích trên trang thật.
+ * Trang mạng xã hội giả lập để thử MoSafeMe như khi dùng tiện ích trên trang thật.
  * Giờ, nút bấm, số lượt thích để `select-none` để không lẫn vào đoạn bôi đen.
  */
 export function SocialDemo() {
@@ -67,7 +67,7 @@ function DemoNotice() {
   return (
     <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-[13px] text-amber-900">
       <ShieldIcon className="mr-1 inline size-4 align-[-3px]" />
-      Đây là <b>mạng xã hội giả lập</b> để thử ScamLens VN. Bôi đen chữ bất kỳ trên trang, rồi bấm vào{" "}
+      Đây là <b>mạng xã hội giả lập</b> để thử MoSafeMe. Bôi đen chữ bất kỳ trên trang, rồi bấm vào{" "}
       <b>biểu tượng khiên</b> ở cuối
       đoạn.
     </div>
@@ -119,7 +119,7 @@ function Composer() {
           }}
           maxLength={MAX_TEXT_LENGTH}
           rows={2}
-          placeholder="Nhận được tin nhắn lạ? Dán vào đây để ScamLens VN kiểm tra…"
+          placeholder="Nhận được tin nhắn lạ? Dán vào đây để MoSafeMe kiểm tra…"
           className="min-h-10 flex-1 resize-y rounded-2xl bg-slate-100 px-4 py-2.5 text-[15px] outline-none placeholder:text-slate-500 focus:bg-slate-50 focus:ring-2 focus:ring-indigo-200"
         />
       </div>

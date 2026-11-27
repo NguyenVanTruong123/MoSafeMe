@@ -15,7 +15,7 @@ export const ChatPresenceContext = createContext<(receiver: ChatImageReceiver | 
 /**
  * Báo cho lớp phủ biết khung chat đang hiện, nhận ảnh chụp, và theo dõi đoạn bôi đen trên trang.
  * `onSelection(null)` nghĩa là người dùng bấm ra chỗ khác trên trang nên đoạn bôi đen đã bỏ;
- * thao tác trong cửa sổ ScamLens (kể cả bấm vào ô nhập) không tính.
+ * thao tác trong cửa sổ MoSafeMe (kể cả bấm vào ô nhập) không tính.
  */
 export function useChatPresence(
   visible: boolean,

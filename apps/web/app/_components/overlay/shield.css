@@ -1,0 +1,57 @@
+/* Hiệu ứng của khiên khi bôi đen, dùng chung cho trang web và tiện ích. */
+
+/* Tỏa sáng nhẹ theo nhịp; rê chuột vào thì nhịp nhanh hơn và kính lúp soi quét. */
+@keyframes scamlens-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgb(224 33 138 / 0.65));
+  }
+  50% {
+    filter: drop-shadow(0 0 7px rgb(224 33 138 / 0.95));
+  }
+}
+
+@keyframes scamlens-scan {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(4px, -3px);
+  }
+  50% {
+    transform: translate(3px, 4px);
+  }
+  75% {
+    transform: translate(-4px, 2px);
+  }
+}
+
+.scamlens-glow {
+  animation: scamlens-glow 1.8s ease-in-out infinite;
+}
+
+.scamlens-trigger:is(:hover, :focus-visible) .scamlens-glow {
+  animation-duration: 0.9s;
+}
+
+.scamlens-trigger:is(:hover, :focus-visible) .scamlens-lens {
+  animation: scamlens-scan 1.1s ease-in-out infinite;
+}
+
+/* Người dùng giảm chuyển động thì khiên chỉ sáng đứng yên. */
+@media (prefers-reduced-motion: reduce) {
+  .scamlens-glow {
+    animation: none;
+    filter: drop-shadow(0 0 4px rgb(224 33 138 / 0.8));
+  }
+  .scamlens-trigger:is(:hover, :focus-visible) .scamlens-lens {
+    animation: none;
+  }
+}
+
+/* Con trỏ bàn tay cho mọi nút bấm được (Tailwind mặc định để mũi tên). */
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}

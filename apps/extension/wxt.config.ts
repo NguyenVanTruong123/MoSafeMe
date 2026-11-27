@@ -18,11 +18,11 @@ export default defineConfig({
     },
   },
   manifest: {
-    name: "ScamLens VN",
+    name: "MoSafeMe",
     description: "Bôi đen một đoạn tin nhắn hay bài đăng để kiểm tra dấu hiệu lừa đảo, kèm bằng chứng.",
     // Cần quyền mọi trang để hiện khiên khi bôi đen và chụp vùng đang xem. Chỉ gửi đi khi người dùng bấm.
     host_permissions: ["<all_urls>"],
-    action: { default_title: "ScamLens VN" },
+    action: { default_title: "MoSafeMe" },
   },
   vite: () => ({
     plugins: [

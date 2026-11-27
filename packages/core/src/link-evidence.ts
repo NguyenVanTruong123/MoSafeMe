@@ -6,7 +6,7 @@ import { extractUrls } from "./url/extract";
 /** Giới hạn số bằng chứng từ link, để kết quả không bị ngập khi tin nhắn có nhiều link. */
 const MAX_LINK_EVIDENCE = 8;
 
-const SOURCE_NAME = "ScamLens VN: phân tích tên miền";
+const SOURCE_NAME = "MoSafeMe: phân tích tên miền";
 
 export type LinkEvidenceResult = {
   evidence: Evidence[];

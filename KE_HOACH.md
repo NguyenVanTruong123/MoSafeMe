@@ -1,4 +1,4 @@
-# Kế hoạch sản phẩm MoMo Tech Contest ("ScamLens VN")
+# Kế hoạch sản phẩm MoMo Tech Contest ("MoSafeMe")
 
 Phiên bản 2, chốt tạm thời sau khi thống nhất ý tưởng với đội. Thay thế bản 1 (chỉ có trang web, không có extension).
 
@@ -175,4 +175,4 @@ Kích hoạt bằng phím tắt, biểu tượng extension hoặc chuột phải
 6. **Mặc định khi chọn nội dung mới:** "Thêm vào" hay "Phân tích mới".
 7. **Chrome Web Store:** có trả phí và nộp không, thời điểm nào.
 8. **Nguồn tri thức:** duyệt danh sách tên miền chính chủ và kho kịch bản lừa đảo trước khi đưa vào.
-9. ~~**Tên sản phẩm**~~: đã chốt **ScamLens VN** (25/11), repo `scamlens`. Thêm "VN" để phân biệt với ứng dụng ScamLens đã có trên Google Play. Còn lại: logo và nhận diện.
+9. ~~**Tên sản phẩm**~~: đã đổi thành **MoSafeMe** (27/11), repo vẫn là `scamlens`. Logo: khiên hồng tím với kính lúp.

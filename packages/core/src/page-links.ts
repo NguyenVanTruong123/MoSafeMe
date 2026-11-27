@@ -5,7 +5,7 @@ import type { Evidence } from "./schema";
 import { analyzeUrl } from "./url/analyze";
 import { extractUrls } from "./url/extract";
 
-const SOURCE_NAME = "ScamLens VN: phân tích địa chỉ trang đang xem";
+const SOURCE_NAME = "MoSafeMe: phân tích địa chỉ trang đang xem";
 const HTTP_SCHEME_RE = /^https?:\/\//i;
 const FORBIDDEN_HOST_CHARS_RE = /[\s/?@#:\\]/;
 

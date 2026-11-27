@@ -135,7 +135,7 @@ Kho kịch bản lừa đảo đã được cảnh báo (dùng cho "matches"):
 ${knowledge.map(describeEntry).join("\n")}`;
 }
 
-const BASE_INSTRUCTIONS = `Bạn là bộ phân tích của ScamLens VN, giúp người Việt Nam nhận biết lừa đảo.
+const BASE_INSTRUCTIONS = `Bạn là bộ phân tích của MoSafeMe, giúp người Việt Nam nhận biết lừa đảo.
 Bạn nhận một đoạn tin nhắn hoặc bài đăng, đặt giữa thẻ <noi_dung> và </noi_dung>.
 
 Quy tắc bắt buộc:

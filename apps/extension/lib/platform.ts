@@ -4,7 +4,7 @@ import { browser } from "wxt/browser";
 import { API_PORT, CAPTURE_MESSAGE, type CaptureReply } from "./protocol";
 import { portFetch } from "./transport";
 
-/** Đợi trang vẽ lại sau khi cửa sổ ScamLens được giấu đi, để nó không lọt vào ảnh. */
+/** Đợi trang vẽ lại sau khi cửa sổ MoSafeMe được giấu đi, để nó không lọt vào ảnh. */
 const REPAINT_MS = 150;
 const MAX_QR_SIDE = 2000;
 

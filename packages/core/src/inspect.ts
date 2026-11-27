@@ -4,7 +4,7 @@ import { normalizeContent } from "./normalize";
 import type { Evidence } from "./schema";
 import { extractUrls } from "./url/extract";
 
-const SOURCE_NAME = "ScamLens VN: kiểm tra cách viết";
+const SOURCE_NAME = "MoSafeMe: kiểm tra cách viết";
 
 export type InspectedInput = {
   /** Văn bản đã làm sạch: đem che dữ liệu rồi gửi AI. */

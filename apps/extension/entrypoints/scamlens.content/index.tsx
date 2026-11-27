@@ -6,12 +6,12 @@ import { SCAMLENS_UI_ATTR } from "@/app/_components/overlay/selection";
 // Nhúng CSS vào mã: tải file riêng bị một số trang (ví dụ YouTube) chặn.
 import styles from "./style.css?inline";
 
-/** Phím gõ trong cửa sổ ScamLens không được lọt ra trang (kẻo kích hoạt phím tắt của trang). */
+/** Phím gõ trong cửa sổ MoSafeMe không được lọt ra trang (kẻo kích hoạt phím tắt của trang). */
 function keepKeysInside(root: ShadowRoot): void {
   for (const type of ["keydown", "keyup", "keypress"] as const) {
     root.addEventListener(type, (event) => {
       const { altKey, key } = event as KeyboardEvent;
-      // Alt+A và Esc vẫn đi tiếp tới nơi xử lý của ScamLens.
+      // Alt+A và Esc vẫn đi tiếp tới nơi xử lý của MoSafeMe.
       if (!altKey && key !== "Alt" && key !== "Escape") event.stopPropagation();
     });
   }

@@ -1,4 +1,4 @@
-/** Gọi API của ScamLens VN từ trình duyệt. */
+/** Gọi API của MoSafeMe từ trình duyệt. */
 import type { ChatRequest, Evidence, LinkTarget } from "@scamlens/core";
 import {
   ApiErrorSchema,

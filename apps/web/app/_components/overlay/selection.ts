@@ -15,7 +15,7 @@ export type SelectionInfo = {
   end: { x: number; y: number };
 };
 
-/** Phần tử thuộc giao diện của ScamLens VN: không bắt bôi đen bên trong. */
+/** Phần tử thuộc giao diện của MoSafeMe: không bắt bôi đen bên trong. */
 export const SCAMLENS_UI_ATTR = "data-scamlens-ui";
 
 function isIgnoredNode(node: Node | null): boolean {

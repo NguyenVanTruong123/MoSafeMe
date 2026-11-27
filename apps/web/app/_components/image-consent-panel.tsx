@@ -26,7 +26,7 @@ export function ImageConsentPanel({ preview, qr, onSend, onCheckLinkOnly }: Prop
 
       <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 ring-1 ring-amber-200">
         Để đọc chữ, <b>ảnh được gửi nguyên</b> cho dịch vụ AI (DeepSeek, máy chủ tại Trung Quốc). Tên, số tài khoản, mã
-        OTP hay mã QR trong ảnh <b>không được che</b>. ScamLens VN không lưu ảnh.
+        OTP hay mã QR trong ảnh <b>không được che</b>. MoSafeMe không lưu ảnh.
       </p>
 
       <button type="button" onClick={onSend} className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white">

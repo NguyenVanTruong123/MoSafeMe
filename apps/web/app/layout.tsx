@@ -10,7 +10,7 @@ const beVietnam = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "ScamLens VN: trợ lý nhận biết lừa đảo",
+  title: "MoSafeMe: trợ lý nhận biết lừa đảo",
   description: "Bôi đen một đoạn tin nhắn để kiểm tra dấu hiệu lừa đảo, kèm bằng chứng rõ ràng.",
 };
 

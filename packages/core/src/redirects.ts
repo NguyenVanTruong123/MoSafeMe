@@ -13,7 +13,7 @@ import { extractUrls } from "./url/extract";
 const MAX_HOPS = 5;
 const MAX_FOLLOWED_LINKS = 3;
 const TIMEOUT_MS = 5000;
-const SOURCE_NAME = "ScamLens VN: truy cập link để tìm đích";
+const SOURCE_NAME = "MoSafeMe: truy cập link để tìm đích";
 
 export type HopResponse = { status: number; location: string | null };
 export type RequestHop = (url: URL, signal: AbortSignal) => Promise<HopResponse>;

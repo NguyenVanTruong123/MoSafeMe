@@ -57,7 +57,7 @@ export function PaymentQrPanel({ payment }: { payment: PaymentQr }) {
         </section>
       )}
       <p className="text-xs text-slate-500">
-        Mã QR được đọc ngay trên máy bạn. ScamLens VN không biết chủ tài khoản là ai.
+        Mã QR được đọc ngay trên máy bạn. MoSafeMe không biết chủ tài khoản là ai.
       </p>
     </div>
   );

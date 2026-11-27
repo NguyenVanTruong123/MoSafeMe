@@ -7,7 +7,7 @@ import { extractUrls } from "./url/extract";
 /** Một link trong vùng bôi đen: chữ người đọc thấy và địa chỉ thật khi bấm. */
 export type LinkTarget = { text: string; href: string };
 
-const SOURCE_NAME = "ScamLens VN: so chữ hiển thị với địa chỉ thật";
+const SOURCE_NAME = "MoSafeMe: so chữ hiển thị với địa chỉ thật";
 
 /** Trang trung gian của nền tảng lớn bọc link ngoài; cần lấy địa chỉ đích để so. */
 const WRAPPERS: readonly { host: RegExp; path: string; param: string }[] = [

@@ -1,6 +1,6 @@
 /**
  * Nội dung của trang mạng xã hội giả lập. Mọi tên người, trang, số tiền và đường link đều là giả,
- * viết theo các kiểu lừa đảo phổ biến để người dùng thử ScamLens VN.
+ * viết theo các kiểu lừa đảo phổ biến để người dùng thử MoSafeMe.
  */
 
 export type Person = {

@@ -3,7 +3,7 @@ import { defineBackground } from "wxt/utils/define-background";
 import { API_PORT, CAPTURE_MESSAGE, type CaptureReply } from "../lib/protocol";
 import { handleApiPort } from "../lib/relay";
 
-/** Máy chủ của ScamLens VN; đổi bằng biến WXT_API_BASE khi thử với máy chủ trên máy. */
+/** Máy chủ của MoSafeMe; đổi bằng biến WXT_API_BASE khi thử với máy chủ trên máy. */
 const API_BASE: string = import.meta.env.WXT_API_BASE || "https://scamlens-seven-gamma.vercel.app";
 
 async function captureVisible(windowId: number | undefined): Promise<CaptureReply> {

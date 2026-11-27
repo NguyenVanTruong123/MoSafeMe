@@ -1,6 +1,6 @@
-# ScamLens VN
+# MoSafeMe
 
-Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoMo Tech Contest. Bôi đen một đoạn tin nhắn hoặc bài đăng, bấm vào biểu tượng khiên nhỏ ở cuối đoạn, ScamLens VN cho biết mức rủi ro kèm **bằng chứng có thể kiểm tra**.
+Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoMo Tech Contest. Bôi đen một đoạn tin nhắn hoặc bài đăng, bấm vào biểu tượng khiên nhỏ ở cuối đoạn, MoSafeMe cho biết mức rủi ro kèm **bằng chứng có thể kiểm tra**.
 
 > Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI, đối chiếu với kho tri thức có nguồn (25 kịch bản). Đã kiểm tra được ảnh và mã QR. Tiện ích Chrome/Edge chạy được trên trang bất kỳ, mới thử trên trang thử nghiệm, chưa thử trên Facebook, Zalo.
 

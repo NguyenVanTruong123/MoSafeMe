@@ -4,7 +4,7 @@ import { request as httpsRequest } from "node:https";
 import type { LookupFunction } from "node:net";
 import { assertAllowedTarget, BlockedTargetError, isPublicAddress, type RequestHop } from "@scamlens/core";
 
-const USER_AGENT = "Mozilla/5.0 (compatible; ScamLensVN-LinkCheck/1.0)";
+const USER_AGENT = "Mozilla/5.0 (compatible; MoSafeMe-LinkCheck/1.0)";
 
 /**
  * Phân giải tên miền rồi kiểm tra MỌI địa chỉ ngay trong chính lần kết nối: socket chỉ nối tới

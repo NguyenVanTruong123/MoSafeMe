@@ -41,7 +41,7 @@ function topCenterAnchor(): Anchor {
 }
 
 /**
- * Lớp phủ của ScamLens VN: theo dõi bôi đen trên cả trang, hiện chấm nhỏ,
+ * Lớp phủ của MoSafeMe: theo dõi bôi đen trên cả trang, hiện chấm nhỏ,
  * bấm chấm thì mở cửa sổ nổi; Alt+A để chụp vùng. Tiện ích trình duyệt sẽ dùng lại khối này.
  */
 export function ScamLensOverlay({ children }: { children: ReactNode }) {

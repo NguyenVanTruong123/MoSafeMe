@@ -161,7 +161,7 @@ describe("evidenceFromPageHost", () => {
       expect(ev.reason.startsWith("Trang bạn đang xem: ")).toBe(true);
       expect(ev.reason.endsWith(".")).toBe(true);
       expect(ev.source).toEqual({
-        name: "ScamLens VN: phân tích địa chỉ trang đang xem",
+        name: "MoSafeMe: phân tích địa chỉ trang đang xem",
         checkedAt: AT,
       });
     }

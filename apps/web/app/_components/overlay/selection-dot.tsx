@@ -1,5 +1,5 @@
-import { useId } from "react";
 import { SCAMLENS_UI_ATTR } from "./selection";
+import { ShieldIcon } from "./shield-logo";
 
 type Props = {
   x: number;
@@ -7,47 +7,50 @@ type Props = {
   onActivate: () => void;
 };
 
-const HIT_SIZE = 34;
-const SHIELD_PATH = "M16 3.5C19.4 6.4 23.6 7.9 28 8.5V17C28 24.8 22.8 30.2 16 33C9.2 30.2 4 24.8 4 17V8.5C8.4 7.9 12.6 6.4 16 3.5Z";
+/** Đường kính phần tròn bao khiên, cũng là chiều cao của nút. */
+const HIT_SIZE = 40;
+/** Bề rộng khi đã bung nhãn, dùng để chọn hướng bung. */
+const EXPANDED_WIDTH = 110;
+const MARGIN = 4;
 
-/** Khiên viền sáng chuyển từ đỏ sang xanh tím. Nền tối để viền sáng nổi được trên trang nền trắng. */
-function NeonShield() {
-  const gradient = useId();
-  return (
-    <svg viewBox="0 0 32 36" className="h-8 w-7 overflow-visible" aria-hidden>
-      <defs>
-        <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="10%" stopColor="#ff2d3d" />
-          <stop offset="50%" stopColor="#e145d8" />
-          <stop offset="90%" stopColor="#4f5bff" />
-        </linearGradient>
-      </defs>
-      <path d={SHIELD_PATH} fill="#0d0820" stroke={`url(#${gradient})`} strokeWidth="3" strokeLinejoin="round" />
-      {/* Lõi sáng mảnh giữa viền, cho giống đèn neon. */}
-      <path d={SHIELD_PATH} fill="none" stroke="#fff" strokeWidth="0.8" strokeLinejoin="round" opacity="0.75" />
-    </svg>
-  );
-}
+const clamp = (value: number, max: number) => Math.max(MARGIN, Math.min(value, max));
 
-/** Biểu tượng khiên hiện ở cuối đoạn bôi đen. Vùng bấm lớn hơn hình để dễ trúng. */
+/**
+ * Biểu tượng khiên hiện ở cuối đoạn bôi đen; rê chuột vào thì bung chữ "Kiểm tra".
+ * Sát mép phải thì chữ bung sang trái để khiên đứng yên và không tràn màn hình.
+ */
 export function SelectionDot({ x, y, onActivate }: Props) {
-  const left = Math.max(4, Math.min(x + 2, window.innerWidth - HIT_SIZE - 4));
-  const top = Math.max(4, Math.min(y - 8, window.innerHeight - HIT_SIZE - 4));
+  const screenWidth = document.documentElement.clientWidth;
+  const left = clamp(x - 1, screenWidth - HIT_SIZE - MARGIN);
+  const top = clamp(y - 11, window.innerHeight - HIT_SIZE - MARGIN);
+  const opensLeft = left + EXPANDED_WIDTH > screenWidth - MARGIN;
 
   return (
     <button
       type="button"
       {...{ [SCAMLENS_UI_ATTR]: "" }}
       aria-label="Kiểm tra lừa đảo cho đoạn đã bôi đen"
-      title="ScamLens VN: kiểm tra đoạn này"
+      title="MoSafeMe: kiểm tra đoạn này"
       // Chặn mousedown để vùng bôi đen không bị mất trước khi click.
       onMouseDown={(e) => e.preventDefault()}
       onClick={onActivate}
-      className="group fixed z-[2147483646] flex items-center justify-center"
-      style={{ left, top, width: HIT_SIZE, height: HIT_SIZE }}
+      className={`scamlens-trigger group fixed z-[2147483646] flex items-center rounded-full transition-[background-color,box-shadow] duration-300 ease-out select-none hover:bg-[#a50064] hover:shadow-lg focus-visible:bg-[#a50064] ${
+        opensLeft ? "flex-row-reverse" : ""
+      }`}
+      style={{ height: HIT_SIZE, top, ...(opensLeft ? { right: screenWidth - left - HIT_SIZE } : { left }) }}
     >
-      <span className="scamlens-glow block transition-transform duration-150 group-hover:scale-125">
-        <NeonShield />
+      <span className="flex items-center justify-center" style={{ width: HIT_SIZE, height: HIT_SIZE }}>
+        <span className="scamlens-glow block transition-transform duration-150 group-hover:scale-105">
+          <ShieldIcon className="block size-7" />
+        </span>
+      </span>
+      {/* Cột co giãn từ 0 đến đúng bề rộng chữ nên chữ trượt ra đều, không khựng. */}
+      <span className="grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] duration-300 ease-out group-hover:grid-cols-[1fr] group-hover:opacity-100 group-focus-visible:grid-cols-[1fr] group-focus-visible:opacity-100">
+        <span className="min-w-0 overflow-hidden">
+          <span className={`block text-[13px] leading-none font-semibold whitespace-nowrap text-white ${opensLeft ? "pl-2.5" : "pr-2.5"}`}>
+            Kiểm tra
+          </span>
+        </span>
       </span>
     </button>
   );

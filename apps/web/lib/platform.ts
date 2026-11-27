@@ -5,7 +5,7 @@
 export { canCaptureScreen, captureScreenFrame } from "./image";
 export { decodeQrImage } from "./qr/decode";
 
-/** Gọi API của ScamLens VN. `path` bắt đầu bằng "/api/". */
+/** Gọi API của MoSafeMe. `path` bắt đầu bằng "/api/". */
 export function apiFetch(path: string, init: RequestInit): Promise<Response> {
   return fetch(path, init);
 }

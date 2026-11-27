@@ -1,6 +1,6 @@
 # Hướng dẫn cho agent viết code trong dự án này
 
-Dự án: "ScamLens VN" (repo `scamlens`), trợ lý nhận biết lừa đảo cho cuộc thi MoMo Tech Contest. Gồm extension trình duyệt kiểu Grammarly và trang web demo online. Xem `KE_HOACH.md` để biết phạm vi và kiến trúc. Hạn nộp bài 03/12/2026. Ưu tiên số 1 là chất lượng: chính xác, có bằng chứng, ổn định.
+Dự án: "MoSafeMe" (repo `scamlens`), trợ lý nhận biết lừa đảo cho cuộc thi MoMo Tech Contest. Gồm extension trình duyệt kiểu Grammarly và trang web demo online. Xem `KE_HOACH.md` để biết phạm vi và kiến trúc. Hạn nộp bài 03/12/2026. Ưu tiên số 1 là chất lượng: chính xác, có bằng chứng, ổn định.
 
 ## Cấu trúc (npm workspaces)
 

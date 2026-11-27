@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { SCAMLENS_UI_ATTR, type Anchor } from "./selection";
+import { ShieldIcon } from "./shield-logo";
 
 type Props = {
   anchor: Anchor;
@@ -95,7 +96,7 @@ export function FloatingWindow({ anchor, onClose, badge, children }: Props) {
       ref={boxRef}
       {...{ [SCAMLENS_UI_ATTR]: "" }}
       role="dialog"
-      aria-label="Kết quả kiểm tra của ScamLens VN"
+      aria-label="Kết quả kiểm tra của MoSafeMe"
       className="fixed z-[2147483647] flex max-h-[min(78vh,640px)] min-h-40 w-[min(380px,calc(100vw-16px))] min-w-72 resize flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl"
       style={{ left: pos.x, top: pos.y }}
     >
@@ -107,7 +108,7 @@ export function FloatingWindow({ anchor, onClose, badge, children }: Props) {
         className="flex shrink-0 cursor-grab touch-none items-center gap-2 border-b border-slate-100 px-3 py-2 select-none active:cursor-grabbing"
       >
         <ShieldIcon />
-        <span className="text-sm font-semibold">ScamLens VN</span>
+        <span className="text-sm font-semibold">MoSafeMe</span>
         <div className="ml-auto flex items-center gap-1">
           {badge}
           <button
@@ -124,15 +125,5 @@ export function FloatingWindow({ anchor, onClose, badge, children }: Props) {
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">{children}</div>
     </div>
-  );
-}
-
-export function ShieldIcon({ className = "size-5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="#e11d48" />
-      {/* Không dùng dấu tích: biểu tượng không được gợi ý "an toàn". */}
-      <path d="M12 6.5l5 1.9v3.6c0 3-2 5.6-5 6.6-3-1-5-3.6-5-6.6V8.4l5-1.9z" fill="#fff" opacity="0.35" />
-    </svg>
   );
 }
