@@ -28,7 +28,10 @@ export function shadowCss() {
           initial.push(`${rule.params}: ${decl.value};`);
         });
       });
-      if (initial.length > 0) root.prepend(`*, ::before, ::after, ::backdrop { ${initial.join(" ")} }\n`);
+      if (initial.length === 0) return;
+      // Phải nằm trong lớp thấp nhất: CSS ngoài mọi @layer sẽ đè lên các lớp tiện ích của Tailwind,
+      // làm mất đổ bóng, viền và căn giữa.
+      root.prepend(`@layer properties { *, ::before, ::after, ::backdrop { ${initial.join(" ")} } }\n`);
     },
   };
 }
