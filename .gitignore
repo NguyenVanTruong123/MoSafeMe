@@ -32,3 +32,6 @@ Thumbs.db
 # log
 *.log
 npm-debug.log*
+
+# nhật ký tra cứu khi phát triển: chứa nội dung bài đã thử, KHÔNG commit
+.dev-logs/

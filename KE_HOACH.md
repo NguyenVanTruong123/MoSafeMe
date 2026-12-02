@@ -8,6 +8,17 @@ Hạn đăng ký đội 23:59:59 27/11/2026. Hạn nộp bài 23:59:59 03/12/202
 
 Tiện ích trình duyệt (extension) kiểu Grammarly giúp người dùng nhận biết lừa đảo ngay trên trang chat hoặc bài đăng, cộng một trang web demo chạy online cho ban giám khảo.
 
+### 1.0 Phạm vi người dùng (chốt 02/12/2026)
+
+| Vai | Là ai | Dùng thế nào |
+|---|---|---|
+| Nhóm chính | Sinh viên, người đi làm trẻ (18–35 tuổi) dùng máy tính | Bôi đen tin trên Facebook, Messenger, Zalo web, email; hay gặp tuyển CTV, học bổng, giả ngân hàng hoặc ví, link lạ |
+| Nhóm phụ | Con cháu kiểm tra hộ người thân | Dán tin hoặc tải ảnh người thân chuyển sang lên trang web |
+| Giai đoạn sau | Người chỉ dùng điện thoại, người lớn tuổi | Tích hợp vào app MoMo (kiểm tra trước khi chuyển tiền, quét QR) |
+
+- Vẫn bắt đủ mọi kịch bản trong kho tri thức; phạm vi không bỏ kịch bản nào.
+- Nhóm chính đọc nhiều tin tuyển dụng, học bổng, quảng cáo thật mỗi ngày, nên tin "lưng chừng" chỉ cảnh báo khi có dấu hiệu thật (lương cao bất thường, đòi nạp tiền, đòi phí trước…). Tin có lời đòi hỏi rõ (OTP, tài khoản tạm giữ, cài app lạ) cảnh báo như cũ.
+
 ### 1.1 Trải nghiệm người dùng
 
 1. **Đầu vào** (người dùng chủ động chọn):

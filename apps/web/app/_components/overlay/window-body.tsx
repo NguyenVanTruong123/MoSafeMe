@@ -12,7 +12,7 @@ export type WindowStatus =
       kind: "done";
       response: AnalyzeResponse;
       text: string;
-      image: { payment: PaymentQr | null } | null;
+      image: { payment: PaymentQr | null; textUnread?: boolean } | null;
       skippedLinks: number;
     };
 
@@ -24,7 +24,6 @@ export function WindowBody({ status, onRestartSession }: Props) {
       return (
         <div className="flex flex-col gap-3" role="status">
           <div className="h-6 w-32 animate-pulse rounded-full bg-slate-200" />
-          <div className="h-2 w-full animate-pulse rounded-full bg-slate-100" />
           <div className="h-16 w-full animate-pulse rounded-lg bg-slate-100" />
           <p className="text-sm text-slate-500">
             {status.evidence.length > 0 ? "Đã có kết quả kiểm tra bước đầu, đang phân tích tiếp…" : status.label}

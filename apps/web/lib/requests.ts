@@ -61,14 +61,27 @@ export async function requestImageReading(image: string): Promise<ReadImageRespo
   return parsed.data;
 }
 
+export type AnalyzeOptions = {
+  /** Gửi tên miền trang đang xem: khi bôi đen hoặc chụp vùng trên trang, không gửi với ảnh tải từ máy. */
+  sendPageHost: boolean;
+  /** Tài khoản nhận tiền đọc từ mã QR chuyển tiền. */
+  qrAccount?: { bankBin: string; accountNumber: string } | undefined;
+};
+
 export async function requestAnalysis(
   text: string,
   links: LinkTarget[],
   onPartial: (evidence: Evidence[]) => void,
+  options: AnalyzeOptions = { sendPageHost: true },
 ): Promise<AnalyzeResponse> {
   // Chỉ gửi tên miền của trang đang xem, để cảnh báo khi chính trang đó đáng ngờ.
-  const pageHost = typeof location === "undefined" ? "" : location.hostname;
-  const res = await post("/api/analyze", { text, links, ...(pageHost ? { pageHost } : {}) });
+  const pageHost = options.sendPageHost && typeof location !== "undefined" ? location.hostname : "";
+  const res = await post("/api/analyze", {
+    text,
+    links,
+    ...(pageHost ? { pageHost } : {}),
+    ...(options.qrAccount ? { qrAccount: options.qrAccount } : {}),
+  });
   if (!res.body) throw new Error("Máy chủ không phản hồi đúng.");
 
   let response: AnalyzeResponse | null = null;

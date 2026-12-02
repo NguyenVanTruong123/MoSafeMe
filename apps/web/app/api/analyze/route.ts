@@ -6,7 +6,12 @@ import { SESSION_LIMIT, sessionCookie } from "@/lib/rate-limit";
 export const dynamic = "force-dynamic";
 
 /** Mỗi sự kiện một dòng JSON, gửi ngay khi có. */
-function streamAnalysis(input: AnalyzeRequest, remainingUses: number, headers: Record<string, string>): Response {
+function streamAnalysis(
+  input: AnalyzeRequest,
+  remainingUses: number,
+  headers: Record<string, string>,
+  client: string,
+): Response {
   const encoder = new TextEncoder();
   let closed = false;
   const stream = new ReadableStream<Uint8Array>({
@@ -16,7 +21,7 @@ function streamAnalysis(input: AnalyzeRequest, remainingUses: number, headers: R
         if (!closed) controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
       };
       try {
-        await runAnalysis(input, remainingUses, emit);
+        await runAnalysis(input, remainingUses, emit, client);
       } catch (err) {
         console.error("[analyze] unexpected error:", err instanceof Error ? err.name : "unknown");
         emit({ type: "error", error: "Có lỗi khi phân tích, vui lòng thử lại." });
@@ -59,5 +64,7 @@ export async function POST(request: Request): Promise<Response> {
   const { uses } = quota;
   const cookie = { "Set-Cookie": sessionCookie(uses + 1) };
 
-  return streamAnalysis(input.data, SESSION_LIMIT - uses - 1, cookie);
+  // Chỉ để ghi nhật ký khi phát triển: lượt kiểm tra đến từ tiện ích hay trang web.
+  const client = request.headers.get("origin")?.startsWith("chrome-extension://") ? "tiện ích" : "web";
+  return streamAnalysis(input.data, SESSION_LIMIT - uses - 1, cookie, client);
 }

@@ -1,4 +1,4 @@
-import { AnalysisResultSchema, EvidenceSchema } from "@scamlens/core";
+import { AnalysisResultSchema, CheckGroupSchema, EvidenceSchema } from "@scamlens/core";
 import { z } from "zod";
 
 /** Giới hạn độ dài đoạn được bôi đen, tránh gửi cả trang lên server. */
@@ -20,14 +20,19 @@ export const AnalyzeRequestSchema = z.object({
   links: z.array(LinkTargetSchema).max(MAX_LINKS).optional(),
   /** Chỉ tên miền của trang đang xem, không gồm đường dẫn. */
   pageHost: z.string().max(255).optional(),
+  /** Tài khoản nhận tiền đọc từ mã QR chuyển tiền trong ảnh, gửi riêng cho nhánh tài khoản. */
+  qrAccount: z
+    .object({ bankBin: z.string().regex(/^\d{6}$/), accountNumber: z.string().regex(/^[0-9A-Za-z]{4,19}$/) })
+    .optional(),
 });
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
 
 export const AnalyzeResponseSchema = z.object({
   result: AnalysisResultSchema,
-  downgraded: z.boolean(),
-  raisedBySystem: z.boolean(),
-  droppedEvidence: z.number().int().min(0),
+  /** Kết quả từng nhánh, từng đối tượng, kèm các bước đã xác minh. */
+  checks: z.array(CheckGroupSchema),
+  /** Số nhận định của AI bị bỏ vì câu trích không có trong bài. */
+  droppedLabels: z.number().int().min(0),
   /** Số thông tin nhạy cảm đã che trước khi gửi cho AI. */
   redactedCount: z.number().int().min(0),
   /** Số link tìm thấy và đã kiểm tra. */

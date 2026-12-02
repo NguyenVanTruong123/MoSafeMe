@@ -1,20 +1,21 @@
 import {
-  buildLinkContext,
+  applyRules,
   checkSafeBrowsing,
+  collectFacts,
+  composeResult,
   createDomainAgeChecker,
-  finalizeAnalysis,
+  DEMO_WARNED_ACCOUNTS,
+  DEMO_WARNED_PHONES,
+  hitsToEvidence,
   inspectDestinations,
-  inspectInput,
-  inspectPage,
-  KNOWLEDGE_IDS,
-  redactSensitive,
-  totalRedactions,
-  uniqueEvidence,
-  type LinkContext,
+  verifyLabels,
+  type FactLookups,
   type SafeBrowsingResult,
+  type VerifiedLabels,
 } from "@scamlens/core";
-import { analyzeContent, type ContentAnalysis } from "./ai/analyze-content";
+import { LabelFormatError, labelContent, type ContentLabels } from "./ai/label-content";
 import type { AnalyzeRequest, StreamEvent } from "./api-contract";
+import { DEV_LOG_ENABLED, writeDevLog } from "./dev-log";
 import { requestHop } from "./net/safe-hop";
 
 /** Tạo một lần để nhớ danh bạ RDAP giữa các yêu cầu. */
@@ -25,15 +26,6 @@ function describeError(err: unknown): string {
   if (!(err instanceof Error)) return "unknown";
   const status = "statusCode" in err && typeof err.statusCode === "number" ? ` HTTP ${err.statusCode}` : "";
   return `${err.name}${status}`;
-}
-
-async function tryAnalyzeContent(redactedText: string, links: LinkContext): Promise<ContentAnalysis | null> {
-  try {
-    return await analyzeContent(redactedText, links);
-  } catch (err) {
-    console.error("[analyze] AI failed:", describeError(err));
-    return null;
-  }
 }
 
 async function lookupSafeBrowsing(
@@ -47,7 +39,7 @@ async function lookupSafeBrowsing(
   return result;
 }
 
-/** Đi theo link tìm đích thật, rồi tra cả link gốc lẫn đích với Google và RDAP. */
+/** Đi theo link tìm đích thật, rồi tra cả link gốc lẫn đích với Google và RDAP (dùng cho khung chat). */
 export async function checkLinks(linkText: string, checkedAt: string) {
   const destinations = await inspectDestinations(linkText, requestHop, checkedAt);
   const [google, domainAge] = await Promise.all([
@@ -57,90 +49,91 @@ export async function checkLinks(linkText: string, checkedAt: string) {
   return { destinations, google, domainAge };
 }
 
-/** Trang đang xem chỉ được phân tích tên miền, tra Google và ngày đăng ký; không truy cập. */
-function checkPage(pageHost: string, checkedAt: string) {
-  return inspectPage(pageHost, checkedAt, [
-    async (url, at) => (await lookupSafeBrowsing(url, at)).evidence,
-    checkDomainAge,
-  ]);
+function lookupsFor(checkedAt: string): FactLookups {
+  return {
+    requestHop,
+    google: (text) => lookupSafeBrowsing(text, checkedAt),
+    domainAge: (text) => checkDomainAge(text, checkedAt),
+    // Dữ liệu minh hoạ; khi triển khai thay bằng danh sách được phép dùng.
+    warnedPhones: DEMO_WARNED_PHONES,
+    warnedAccounts: DEMO_WARNED_ACCOUNTS,
+  };
 }
 
-/** Đầu vào thay thế khi AI lỗi: chỉ còn bằng chứng do hệ thống tự đo. */
-const WITHOUT_AI = {
-  level: "no_signal",
-  score: 0,
-  summary: "Chưa phân tích được lời lẽ.",
-  evidence: [],
-  clarifyingQuestions: [],
-  actions: [],
-};
+type LabelAttempt = { ai: ContentLabels | null; error: string | null; rawText: string | null };
+
+async function tryLabel(facts: Parameters<typeof labelContent>[0]): Promise<LabelAttempt> {
+  try {
+    const ai = await labelContent(facts);
+    return { ai, error: null, rawText: ai.rawText };
+  } catch (err) {
+    const error = describeError(err);
+    console.error("[analyze] AI failed:", error);
+    return { ai: null, error, rawText: err instanceof LabelFormatError ? err.rawText : null };
+  }
+}
 
 /**
- * Đường nhanh:
- * 1. Làm sạch cách viết né và bóc tách link; che dữ liệu nhạy cảm, AI chỉ nhận bản đã che.
- * 2. Song song: AI đọc nội dung; code phân tích tên miền, đi theo link tìm đích rồi tra
- *    Google Safe Browsing (chỉ nhận các link) và ngày đăng ký tên miền.
- * 3. Gộp và áp quy tắc bằng chứng; trích dẫn của AI được đối chiếu với bản đã che.
- *
- * `emit` nhận bằng chứng do code đo được ngay khi có, rồi tới kết quả cuối hoặc lỗi.
+ * Luồng chung trong LUONG_VA_LUAT.md:
+ * 1. Các nhánh (link, trang đang xem, email, số điện thoại, tài khoản) ghi phiếu bằng code.
+ *    Luật không cần AI được áp ngay và gửi trước dạng kết quả tạm.
+ * 2. Gộp phiếu + bài đã che, gọi AI MỘT lần để lấy nhãn và câu trích.
+ * 3. Code kiểm câu trích, sai thì bỏ; áp luật từng nhánh; mức chung = mức cao nhất.
+ * AI lỗi: luật không cần AI vẫn chạy; không luật nào khớp thì báo lỗi, không hiện "chưa thấy dấu hiệu".
  */
 export async function runAnalysis(
-  { text, links = [], pageHost = "" }: AnalyzeRequest,
+  input: AnalyzeRequest,
   remainingUses: number,
   emit: (event: StreamEvent) => void,
+  client = "web",
 ): Promise<void> {
+  const { text, links = [], pageHost = "", qrAccount } = input;
+  const started = Date.now();
   const checkedAt = new Date().toISOString();
-  const inspected = inspectInput(text, links, checkedAt);
-  const redaction = redactSensitive(inspected.contentText);
-  const emitPartial = (evidence: typeof inspected.evidence) => {
-    if (evidence.length > 0) emit({ type: "partial", evidence });
+  // Chỉ khi chạy dev: ghi lại toàn bộ lượt kiểm tra để xem lại và cải thiện luật.
+  const log: Record<string, unknown> = DEV_LOG_ENABLED ? { at: checkedAt, client, input } : {};
+  const finish = (result: Record<string, unknown>) => {
+    if (DEV_LOG_ENABLED) writeDevLog({ ...log, ...result, ms: { ...(log.ms as object), total: Date.now() - started } });
   };
-  emitPartial(inspected.evidence);
 
-  let aiFinished = false;
-  const page = checkPage(pageHost, checkedAt);
-  const [ai, system] = await Promise.all([
-    tryAnalyzeContent(redaction.text, buildLinkContext(inspected.linkText, links)).finally(() => {
-      aiFinished = true;
-    }),
-    Promise.all([checkLinks(inspected.linkText, checkedAt), page]).then(([{ destinations, google, domainAge }, onPage]) => {
-      const evidence = uniqueEvidence([
-        ...onPage,
-        ...google.evidence,
-        ...inspected.evidence,
-        ...destinations.evidence,
-        ...domainAge,
-      ]);
-      // AI xong trước thì kết quả cuối đến ngay, không cần gửi bản tạm.
-      if (!aiFinished) emitPartial(evidence);
-      return { evidence, google, visitedLinks: destinations.visitedLinks };
-    }),
-  ]);
+  const facts = await collectFacts({ text, links, pageHost, qrAccount: qrAccount ?? null }, lookupsFor(checkedAt), checkedAt);
+  if (DEV_LOG_ENABLED) Object.assign(log, { facts, ms: { facts: Date.now() - started } });
 
-  // Không có AI lẫn bằng chứng thì báo lỗi, tránh hiển thị "chưa thấy dấu hiệu" khi chưa đọc nội dung.
-  if (!ai && system.evidence.length === 0) {
-    return emit({ type: "error", error: "Chưa phân tích được nội dung lúc này, vui lòng thử lại." });
+  const machineOnly = applyRules(facts, null, DEMO_WARNED_PHONES.isDemo);
+  if (machineOnly.hits.length > 0) emit({ type: "partial", evidence: hitsToEvidence(machineOnly.hits) });
+
+  const aiStarted = Date.now();
+  const attempt = await tryLabel(facts);
+  const ai = attempt.ai;
+  const labels: VerifiedLabels | null = ai ? verifyLabels(ai.labels, facts) : null;
+  const outcome = ai ? applyRules(facts, labels, DEMO_WARNED_PHONES.isDemo) : machineOnly;
+  if (DEV_LOG_ENABLED) {
+    Object.assign(log, {
+      ai: { model: ai?.model ?? null, error: attempt.error, rawText: attempt.rawText, labels: ai?.labels ?? null },
+      verifiedLabels: labels,
+    });
+    (log.ms as Record<string, number>).ai = Date.now() - aiStarted;
   }
 
-  const outcome = finalizeAnalysis(redaction.text, ai?.raw ?? WITHOUT_AI, KNOWLEDGE_IDS, system.evidence);
-  if (!outcome.ok) {
-    // Chỉ ghi lỗi khuôn, không ghi nội dung người dùng.
-    console.error("[analyze] finalize failed:", outcome.error);
-    return emit({ type: "error", error: "AI trả kết quả không hợp lệ, vui lòng thử lại." });
+  if (outcome.incomplete) {
+    const error = "Chưa phân tích xong nội dung lúc này, vui lòng thử lại.";
+    finish({ error, outcome });
+    return emit({ type: "error", error });
   }
 
+  const result = composeResult(outcome, labels);
+  finish({ level: outcome.level, codes: [...new Set(outcome.hits.map((h) => h.code))], result, checks: outcome.groups });
   emit({
     type: "result",
     response: {
-      result: outcome.result,
-      downgraded: outcome.downgraded,
-      raisedBySystem: ai !== null && outcome.raisedBySystem,
-      droppedEvidence: outcome.droppedEvidence,
-      redactedCount: totalRedactions(redaction.counts),
-      checkedLinks: inspected.checkedLinks,
-      visitedLinks: system.visitedLinks,
+      result,
+      checks: outcome.groups,
+      droppedLabels: labels?.dropped ?? 0,
+      redactedCount: facts.redactedCount,
+      checkedLinks: facts.links.length,
+      visitedLinks: facts.visitedLinks,
       aiModel: ai?.model ?? null,
-      safeBrowsing: system.google.status,
+      safeBrowsing: facts.googleStatus,
       remainingUses,
     },
   });
