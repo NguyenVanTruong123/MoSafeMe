@@ -359,11 +359,14 @@ function phoneItem(phone: PhoneFact, labels: VerifiedLabels | null, speaker: Spe
   } else {
     const q = speaker.quote;
     const quote = q ? { quote: q } : {};
-    if (speaker.trusted && phone.kind === "mobile") {
+    // DT1, DT2 chỉ tính khi bài bảo người đọc liên hệ hay đòi điều gì; số của người chuyển tiền trong
+    // thông báo biến động số dư không phải lời bảo liên hệ.
+    const asks = [...labels.facts.keys()].some((c) => /^(TI|BM)/.test(c) || ["HD4", "HD5"].includes(c));
+    if (speaker.trusted && phone.kind === "mobile" && asks) {
       const reason = "Người gửi tự xưng cơ quan, ngân hàng hoặc ví nhưng bảo liên hệ qua số di động.";
       hits.push({ code: "DT1", level: "caution", reason, basis: "ai", ...quote });
       steps.push(step("Người gửi tự xưng", reason, "ai", true, quote));
-    } else if (speaker.trusted && phone.kind === "foreign") {
+    } else if (speaker.trusted && phone.kind === "foreign" && asks) {
       const reason = "Người gửi tự xưng cơ quan trong nước nhưng dùng số nước ngoài.";
       hits.push({ code: "DT2", level: "caution", reason, basis: "ai", ...quote });
       steps.push(step("Người gửi tự xưng", reason, "ai", true, quote));
@@ -371,7 +374,7 @@ function phoneItem(phone: PhoneFact, labels: VerifiedLabels | null, speaker: Spe
       steps.push(step("Người gửi tự xưng", speaker.trusted ? "Tự xưng tổ chức, số không phải di động hay nước ngoài." : "Không tự xưng cơ quan, ngân hàng hay ví.", "ai", false, quote));
     }
     const prize = labels.facts.get("DU1");
-    if (phone.digits.startsWith("1900") && prize) {
+    if (phone.digits.startsWith("1900") && prize && labels.facts.has("HD5")) {
       const reason = "Bảo gọi số 1900 (tính cước cao) để nhận quà, nhận tiền.";
       hits.push({ code: "DT3", level: "caution", reason, basis: "ai", quote: prize.quote });
       steps.push(step("Gọi để làm gì", reason, "ai", true, { quote: prize.quote }));
@@ -421,7 +424,9 @@ function accountItem(
     steps.push(step("Ai đòi chuyển, ai nhận", "Bài cảnh báo, kể lại hoặc hỏi han: bỏ qua TK2, TK4.", "ai", false));
   } else {
     const r = labels.recipient;
-    if (speaker.trusted && r?.kind === "ca_nhan") {
+    // TK2 chỉ tính khi bài đòi người đọc chuyển tiền (thông báo nhận tiền thì không).
+    const wantsMoney = [...labels.facts.keys()].some((c) => c.startsWith("TI"));
+    if (speaker.trusted && r?.kind === "ca_nhan" && wantsMoney) {
       const reason = "Người gửi tự xưng cơ quan, ngân hàng hoặc ví nhưng người nhận tiền là một cá nhân.";
       hits.push({ code: "TK2", level: "caution", reason, basis: "ai", quote: r.quote });
       steps.push(step("Người nhận tiền", reason, "ai", true, { quote: r.quote }));
@@ -450,10 +455,10 @@ function accountItem(
 
 type NdRule = { code: string; reason: string; uses: readonly ContentFactCode[] };
 
-/** Luật ND1–ND7; trả về các luật khớp kèm sự kiện làm căn cứ. */
+/** Luật ND1–ND7, ND9–ND12; trả về các luật khớp kèm sự kiện làm căn cứ. */
 function contentRules(f: VerifiedLabels["facts"], trusted: boolean): NdRule[] {
   const has = (...codes: ContentFactCode[]) => codes.filter((c) => f.has(c));
-  const money = has("TI1", "TI2", "TI3", "TI4", "TI5");
+  const money = has("TI1", "TI2", "TI3", "TI4", "TI5", "TI6");
   const action = has("HD1", "HD2", "HD3", "HD4", "HD5");
   const threat = has("AL2", "AL3", "AL4", "AL6");
   const lure = has("DU1", "DU2", "DU3", "DU4", "DU5");
@@ -483,9 +488,23 @@ function contentRules(f: VerifiedLabels["facts"], trusted: boolean): NdRule[] {
       ...secret,
     ]);
   }
-  const promise = has("DU2", "DU3", "DU5");
+  const promise = has("DU2", "DU3", "DU4", "DU5");
   const move = has("HD3", "HD4");
-  if (promise.length && move.length) add("ND7", "Mời việc nhẹ, lãi cao hoặc lấy lại tiền, kèm bấm link hay chuyển kênh.", [...promise, ...move]);
+  if (promise.length && move.length) {
+    add("ND7", "Mời việc nhẹ, lãi cao, vay dễ hoặc lấy lại tiền, kèm bấm link hay chuyển kênh.", [...promise, ...move]);
+  }
+  const transfer = has("TI1", "TI3");
+  if (transfer.length && selfClaim.length && f.has("AL1")) {
+    add("ND13", "Tự xưng tổ chức hoặc người quen, đòi chuyển tiền và giục gấp.", [...selfClaim, ...transfer, "AL1"]);
+  }
+  if (f.has("HD6")) {
+    add("ND9", "Rủ mở hộ, cho thuê hay mua bán tài khoản ngân hàng, ví. Việc này bị pháp luật cấm, tài khoản thường bị dùng để nhận tiền lừa đảo.", ["HD6"]);
+  }
+  if (f.has("TI6")) add("ND10", "Đòi đặt cọc hay đóng phí để được nhận việc. Nơi tuyển dụng thật không thu tiền của người xin việc.", ["TI6"]);
+  if (f.has("DU6")) add("ND11", "Mời chơi cờ bạc, cá cược hay game đổi thưởng ra tiền.", ["DU6"]);
+  if (f.has("NC4") && f.has("HD4")) {
+    add("ND12", "Tuyển việc online không rõ công ty hay địa chỉ, lại bảo nhắn qua ứng dụng khác. Kiểu tin này hay dẫn tới việc làm nhiệm vụ, đặt cọc.", ["NC4", "HD4"]);
+  }
   return out;
 }
 
@@ -517,14 +536,14 @@ function contentGroup(labels: VerifiedLabels | null, speaker: Speaker, droppedLa
     };
   }
   const steps: CheckStep[] = [...labels.facts.values()].map((f) =>
-    step(`${FACT_GROUP[FACT_LABEL(f.code)] ?? "Sự kiện"}`, `${capitalize(CONTENT_FACTS[f.code])}.`, "ai", f.code !== "NC1" && f.code !== "NC2" && f.code !== "NC3", { quote: f.quote }),
+    step(`${FACT_GROUP[FACT_LABEL(f.code)] ?? "Sự kiện"}`, `${capitalize(CONTENT_FACTS[f.code])}.`, "ai", !f.code.startsWith("NC"), { quote: f.quote }),
   );
   if (steps.length === 0) steps.push(step("AI đọc lời lẽ", "AI không thấy lời đòi hỏi, doạ dẫm hay dụ dỗ nào.", "ai", false));
   steps.push(step("Đối chiếu câu trích", droppedLabel, "machine", false));
 
   let hits: RuleHit[] = [];
   if (speaker.warning) {
-    steps.push(step("Loại bài", "Bài cảnh báo, kể lại hoặc hỏi han: bỏ qua luật ND1–ND8.", "ai", false));
+    steps.push(step("Loại bài", "Bài cảnh báo, kể lại hoặc hỏi han: bỏ qua luật ND1–ND13.", "ai", false));
   } else {
     hits = contentRules(labels.facts, speaker.trusted).map((r) => {
       const quote = r.uses.map((c) => labels.facts.get(c)?.quote).find((q): q is string => !!q);
@@ -536,8 +555,10 @@ function contentGroup(labels: VerifiedLabels | null, speaker: Speaker, droppedLa
       const source = src
         ? { name: `${src.publisher}: ${src.title}`, url: src.url, ...(src.publishedAt ? { checkedAt: src.publishedAt } : {}) }
         : undefined;
-      // ND8 chỉ nêu kịch bản làm lý do khi đã có luật ND khác khớp, không tự đổi mức.
-      if (hits.length > 0) {
+      // ND8: khớp kịch bản đã được cảnh báo (code đã kiểm câu trích và dấu hiệu chính của kịch bản)
+      // và bài có đòi hỏi người đọc (tiền, bí mật, hành động) thì tự đủ để ra Đáng ngờ.
+      const demands = [...labels.facts.keys()].some((c) => /^(TI|BM|HD)/.test(c));
+      if (hits.length > 0 || demands) {
         hits.push({
           code: "ND8",
           level: "caution",

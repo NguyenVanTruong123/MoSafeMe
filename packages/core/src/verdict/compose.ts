@@ -18,7 +18,12 @@ const ACTIONS: readonly { codes: readonly string[]; text: string }[] = [
   { codes: ["ND4"], text: "Không chuyển tiền theo lời đe doạ. Giữ lại tin nhắn và báo công an." },
   { codes: ["ND6"], text: "Liên hệ trực tiếp người hoặc tổ chức đó qua kênh bạn tự tìm để xác minh." },
   { codes: ["ND7"], text: "Không tham gia việc làm, đầu tư hay dịch vụ lấy lại tiền qua tin nhắn." },
+  { codes: ["ND9"], text: "Không mở hộ, cho thuê hay bán tài khoản ngân hàng, ví. Người đứng tên tài khoản có thể bị xử lý khi tài khoản dùng để nhận tiền lừa đảo." },
+  { codes: ["ND11"], text: "Không nạp tiền vào trò chơi đổi thưởng, cá cược. Tiền nạp vào thường không rút ra được." },
 ];
+/** Tin tuyển việc: luôn dặn câu này, kể cả khi chưa thấy dấu hiệu. */
+const JOB_FACTS = ["DU2", "TI6", "NC4"] as const;
+const JOB_ACTION = "Không đặt cọc, mua tài liệu hay nạp tiền trước để nhận việc. Nếu bị đòi thì dừng lại.";
 const MAX_ACTIONS = 5;
 
 /** Tóm tắt một câu theo mức và luật khớp. */
@@ -39,7 +44,8 @@ export function writeActions(hits: readonly RuleHit[], labels: VerifiedLabels | 
   const codes = new Set(hits.map((h) => h.code));
   const fromRules = ACTIONS.filter((a) => a.codes.some((c) => codes.has(c))).map((a) => a.text);
   const fromScenario = codes.has("ND8") && labels?.scenario ? labels.scenario.entry.actions : [];
-  return [...new Set([...fromRules, ...fromScenario])].slice(0, MAX_ACTIONS);
+  const job = JOB_FACTS.some((c) => labels?.facts.has(c)) ? [JOB_ACTION] : [];
+  return [...new Set([...job, ...fromRules, ...fromScenario])].slice(0, MAX_ACTIONS);
 }
 
 const SCORE: Record<RulesOutcome["level"], number> = { no_signal: 0, caution: 55, danger: 90 };

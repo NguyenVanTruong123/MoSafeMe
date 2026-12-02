@@ -124,3 +124,14 @@ describe("redactSensitive: chữ bắt đầu bằng đ không phải đơn vị
     expect(r("tổng 500000000 đồng").text).toBe("tổng 500000000 đồng");
   });
 });
+
+describe("redactSensitive: số tài khoản 12 số bắt đầu bằng 0", () => {
+  it("che là số tài khoản, không phải CCCD, khi đứng cạnh tên ngân hàng", () => {
+    const r = redactSensitive("chuyển vào 000055556666 TPBank");
+    expect(r.text).toBe("chuyển vào [SỐ TÀI KHOẢN] TPBank");
+    expect(r.counts.national_id).toBe(0);
+  });
+  it("12 số đứng một mình vẫn che là CCCD", () => {
+    expect(redactSensitive("số 012345678901 nhé").text).toBe("số [SỐ CCCD] nhé");
+  });
+});

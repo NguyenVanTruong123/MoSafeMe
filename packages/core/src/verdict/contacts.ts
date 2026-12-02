@@ -98,6 +98,11 @@ const ACCOUNT_RE = new RegExp(
   String.raw`(?<!\p{L})(${ACCOUNT_WORD}|${BANK_WORD})(?!\p{L})([^\d\n]{0,25}?)(\d(?:[ -]?\d){5,18})(?!\d)`,
   "giu",
 );
+// Số đứng ngay trước tên ngân hàng: "000055556666 TPBank", "123456789 - MB Bank". Bỏ tổng đài 1800/1900.
+const ACCOUNT_BEFORE_BANK_RE = new RegExp(
+  String.raw`(?<![\d+])(?!1[89]00)(\d(?:[ -]?\d){5,18})(?!\d)(?=[ \t]*[-,–(]?[ \t]*(?:(?:tại )?ngân hàng )?(${BANK_WORD})(?!\p{L}))`,
+  "giu",
+);
 const BANK_IN_TEXT = new RegExp(String.raw`(?<!\p{L})${BANK_WORD}(?!\p{L})`, "giu");
 
 function bankBinOf(word: string): string | undefined {
@@ -122,6 +127,11 @@ export function findAccounts(text: string): AccountFound[] {
     const bankBin = bankWord ? bankBinOf(bankWord) : undefined;
     const prev = seen.get(accountNumber);
     if (!prev || (!prev.bankBin && bankBin)) seen.set(accountNumber, { accountNumber, bankBin });
+  }
+  for (const m of text.matchAll(ACCOUNT_BEFORE_BANK_RE)) {
+    const accountNumber = (m[1] ?? "").replace(/\D/g, "");
+    if (seen.get(accountNumber)?.bankBin) continue;
+    seen.set(accountNumber, { accountNumber, bankBin: bankBinOf(m[2] ?? "") });
   }
   return [...seen.values()];
 }

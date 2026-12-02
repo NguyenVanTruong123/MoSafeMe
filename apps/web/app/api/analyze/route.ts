@@ -1,6 +1,7 @@
 import { AnalyzeRequestSchema, type AnalyzeRequest, type StreamEvent } from "@/lib/api-contract";
 import { runAnalysis } from "@/lib/analyze-pipeline";
 import { guardQuota, jsonError } from "@/lib/api-guard";
+import { DEV_LOG_ENABLED } from "@/lib/dev-log";
 import { SESSION_LIMIT, sessionCookie } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -57,6 +58,10 @@ export async function POST(request: Request): Promise<Response> {
   const input = AnalyzeRequestSchema.safeParse(body);
   if (!input.success) {
     return jsonError(400, "Đoạn văn bản quá ngắn hoặc quá dài.");
+  }
+  // Chỉ khi chạy dev: script chạy lại bộ bài (thu_nghiem_ai/chay_lai.mjs) không bị giới hạn lượt.
+  if (DEV_LOG_ENABLED && request.headers.get("x-mosafeme-rerun") === "1") {
+    return streamAnalysis(input.data, SESSION_LIMIT, {}, "chạy lại");
   }
   // Chỉ yêu cầu hợp lệ mới tốn lượt; lượt đã gọi tính cả khi AI lỗi vì vẫn tốn chi phí.
   const quota = guardQuota(request);

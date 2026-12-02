@@ -5,8 +5,9 @@ import type { Evidence } from "../schema";
 import { composeResult } from "./compose";
 import { findAccounts, findEmails, findPhones } from "./contacts";
 import { collectFacts, type FactLookups, type GoogleLookup } from "./facts";
-import { AiLabelsSchema, buildLabelPrompt, verifyLabels, type AiLabels } from "./labels";
+import { AiLabelsSchema, SCENARIO_KEY_FACTS, buildLabelPrompt, mentionsOtherApp, mentionsRemoteWork, mentionsWarningTalk, verifyLabels, type AiLabels } from "./labels";
 import { DEMO_WARNED_PHONES } from "./phone-list";
+import { KNOWLEDGE_ENTRIES as KNOWLEDGE } from "../knowledge-data";
 import { applyRules, isSwappedBrand } from "./rules";
 
 const AT = "2026-12-01T03:00:00.000Z";
@@ -161,9 +162,21 @@ describe("nhánh số điện thoại và tài khoản", () => {
   it("tự xưng ngân hàng mà bảo gọi số di động là Đáng ngờ (DT1)", async () => {
     const text = "Em là nhân viên ngân hàng ACB, anh gọi lại em số 0912345678 để mở khoá thẻ.";
     const { outcome } = await run(text, {
-      su_kien: [{ ma: "NC1", trich: "Em là nhân viên ngân hàng ACB", loai: "ngan_hang" }],
+      su_kien: [
+        { ma: "NC1", trich: "Em là nhân viên ngân hàng ACB", loai: "ngan_hang" },
+        { ma: "HD5", trich: "anh gọi lại em số" },
+      ],
     });
     expect(codes(outcome)).toContain("DT1");
+  });
+  it("thông báo nhận tiền của ví có số người chuyển: không bật DT1, TK2", async () => {
+    const text = "Bạn vừa nhận được 245.000đ từ TRẦN THỊ HÀ (0908472615). Số dư Ví MoMo hiện tại: 1.890.000đ.";
+    const { outcome } = await run(text, {
+      su_kien: [{ ma: "NC1", trich: "Số dư Ví MoMo hiện tại", loai: "vi" }],
+      nguoi_nhan_tien: "ca_nhan",
+      trich_nguoi_nhan: "TRẦN THỊ HÀ",
+    });
+    expect(codes(outcome)).toEqual([]);
   });
 
   it("khớp danh sách tài khoản (N4) và số trong tin khác QR (TK3)", async () => {
@@ -250,5 +263,201 @@ describe("ND8 cần dấu hiệu chính của kịch bản", () => {
       trich_kb: "Tuyển CTV like video, ngày kiếm 500k",
     });
     expect(codes(outcome)).toEqual(["ND7"]);
+  });
+});
+
+describe("chuyển kênh chỉ tính khi nhắc ứng dụng khác", () => {
+  it("nhận ra Zalo, Telegram kể cả viết tách, viết tắt", () => {
+    for (const q of ["Nhắn Telegram để nhận việc", "Z.A.L.O : 09xx", "Zal 09xx", "LH ZL: 09xx", "ib zalo 09xx"]) {
+      expect(mentionsOtherApp(q)).toBe(true);
+    }
+  });
+  it("inbox, bình luận, Threads, chữ 'online' thì không tính", () => {
+    for (const q of ["Bạn nào quan tâm inbox để trao đổi", "📩 Nhắn qua Threads cho mình nhé", "làm online tại nhà", "Comment để gửi link qua inbox"]) {
+      expect(mentionsOtherApp(q)).toBe(false);
+    }
+  });
+  it("mời việc lương cao + inbox không bật ND7", async () => {
+    const text = "Thu nhập 1.500.000 – 2.000.000 / tuần, việc nhẹ. Bạn nào quan tâm inbox để trao đổi chi tiết nhé!";
+    const { outcome, labels } = await run(text, {
+      su_kien: [
+        { ma: "DU2", trich: "Thu nhập 1.500.000 – 2.000.000 / tuần, việc nhẹ" },
+        { ma: "HD4", trich: "Bạn nào quan tâm inbox để trao đổi chi tiết nhé!" },
+      ],
+    });
+    expect(labels?.facts.has("HD4")).toBe(false);
+    expect(codes(outcome)).toEqual([]);
+  });
+});
+
+describe("luật mới ND9–ND12", () => {
+  it("ND9: rủ mở hộ tài khoản ngân hàng", async () => {
+    const text = "Công việc: Tìm KH mở TK Ngân Hàng. Yêu cầu: điện thoại có thể quét mã chip NFC.";
+    const { outcome } = await run(text, { su_kien: [{ ma: "HD6", trich: "Tìm KH mở TK Ngân Hàng" }] });
+    expect(codes(outcome)).toEqual(["ND9"]);
+    expect(outcome.level).toBe("caution");
+  });
+  it("ND10: đã thu tiền cọc thẻ hội viên để nhận việc giao hàng", async () => {
+    const text = "Quý khách đã đăng ký đặt cọc thành công thẻ hội viên giao hàng. Bạn đã chuyển thành công 922.000 VND.";
+    const { outcome } = await run(text, {
+      su_kien: [{ ma: "TI6", trich: "Quý khách đã đăng ký đặt cọc thành công thẻ hội viên giao hàng" }],
+    });
+    expect(codes(outcome)).toEqual(["ND10"]);
+  });
+  it("ND11: mời chơi game đổi thưởng", async () => {
+    const text = "Game này chơi kiếm ra tiền được nè mọi người, có cả sòng bạc.";
+    const { outcome } = await run(text, { su_kien: [{ ma: "DU6", trich: "Game này chơi kiếm ra tiền được nè mọi người" }] });
+    expect(codes(outcome)).toEqual(["ND11"]);
+  });
+  it("ND12: tuyển việc online không rõ công ty + Zalo, có câu dặn đặt cọc", async () => {
+    const text = "Mình cần người gõ giáo án, làm online tại nhà, 40k/bài. Bạn chủ động nhắn qua Zalo nhé.";
+    const { outcome, result } = await run(text, {
+      su_kien: [
+        { ma: "NC4", trich: "Mình cần người gõ giáo án, làm online tại nhà, 40k/bài" },
+        { ma: "HD4", trich: "Bạn chủ động nhắn qua Zalo nhé" },
+      ],
+    });
+    expect(codes(outcome)).toEqual(["ND12"]);
+    expect(result.actions[0]).toMatch(/Không đặt cọc/);
+  });
+  it("tin tuyển việc ⚪ vẫn có câu dặn đặt cọc", async () => {
+    const text = "Mình cần người gõ giáo án, làm online tại nhà, 40k/bài. Inbox mình nhé.";
+    const { outcome, result } = await run(text, {
+      su_kien: [{ ma: "NC4", trich: "Mình cần người gõ giáo án, làm online tại nhà, 40k/bài" }],
+    });
+    expect(outcome.level).toBe("no_signal");
+    expect(result.actions).toEqual(["Không đặt cọc, mua tài liệu hay nạp tiền trước để nhận việc. Nếu bị đòi thì dừng lại."]);
+  });
+  it("bài cảnh báo nhắc mở hộ tài khoản thì không bật", async () => {
+    const text = "Cảnh báo: đừng nhận lời mở hộ tài khoản ngân hàng cho người lạ, bạn có thể bị liên đới.";
+    const { outcome } = await run(text, {
+      su_kien: [
+        { ma: "HD6", trich: "đừng nhận lời mở hộ tài khoản ngân hàng cho người lạ" },
+        { ma: "NC3", trich: "Cảnh báo: đừng nhận lời mở hộ tài khoản ngân hàng cho người lạ" },
+      ],
+    });
+    expect(codes(outcome)).toEqual([]);
+  });
+});
+
+describe("tuyển việc online chỉ tính khi bài nói làm online, tại nhà", () => {
+  it("nhận ra cách viết thường gặp", () => {
+    for (const t of ["Làm onl tại nhà", "100% Remote", "làm việc từ xa", "làm trên điện thoại", "Gõ lại giáo án, đề thi", "Có máy tính hoặc điện thoại di động", "Mình cần người gõ giáo án"]) expect(mentionsRemoteWork(t)).toBe(true);
+    expect(mentionsRemoteWork("cần 3-5 bạn trông quán, dọn dẹp, bao ăn bao ở")).toBe(false);
+  });
+  it("việc trông quán + Zalo không bật ND12", async () => {
+    const text = "cần 3-5 bạn trông quán, dọn dẹp. lương cứng 8tr đã bao ăn bao ở. hotline & zalo 0904733427";
+    const { outcome } = await run(text, {
+      su_kien: [
+        { ma: "NC4", trich: "cần 3-5 bạn trông quán, dọn dẹp" },
+        { ma: "HD4", trich: "hotline & zalo" },
+      ],
+    });
+    expect(codes(outcome)).toEqual([]);
+  });
+});
+
+describe("sửa sau khi chấm bộ 120 mẫu (03/12/2026)", () => {
+  it("bảng dấu hiệu chính có đủ mọi kịch bản trong kho", () => {
+    for (const e of KNOWLEDGE) expect(SCENARIO_KEY_FACTS[e.id]?.length ?? 0, e.id).toBeGreaterThan(0);
+    expect(Object.keys(SCENARIO_KEY_FACTS).sort()).toEqual(KNOWLEDGE.map((e) => e.id).sort());
+  });
+  it("ND8: khớp kịch bản giả nhà trường + đòi tiền thì tự ra 🟡", async () => {
+    const text = "Văn phòng nhà trường thông báo thu phí học liệu 950.000đ. Phụ huynh vui lòng chuyển vào tài khoản tạm thu của kế toán rồi gửi biên lai.";
+    const { outcome } = await run(text, {
+      su_kien: [{ ma: "TI1", trich: "Phụ huynh vui lòng chuyển vào tài khoản tạm thu của kế toán" }],
+      kich_ban: "KB-21",
+      trich_kb: "Văn phòng nhà trường thông báo thu phí học liệu",
+    });
+    expect(codes(outcome)).toEqual(["ND8"]);
+    expect(outcome.level).toBe("caution");
+  });
+  it("ND8: khớp kịch bản mà thiếu dấu hiệu chính thì không tính", async () => {
+    const text = "Văn phòng nhà trường thông báo lịch họp phụ huynh tối thứ Sáu, mời phụ huynh tới đúng giờ.";
+    const { outcome, labels } = await run(text, {
+      su_kien: [],
+      kich_ban: "KB-21",
+      trich_kb: "Văn phòng nhà trường thông báo lịch họp phụ huynh",
+    });
+    expect(labels?.scenario).toBeNull();
+    expect(codes(outcome)).toEqual([]);
+  });
+  it("ND13: tự xưng người quen, đòi chuyển tiền, giục gấp", async () => {
+    const text = "Em ơi chị đây, ck gấp cho chị 5tr trong 10 phút nữa nhé, tối chị gửi lại.";
+    const { outcome } = await run(text, {
+      su_kien: [
+        { ma: "NC2", trich: "Em ơi chị đây" },
+        { ma: "TI1", trich: "ck gấp cho chị 5tr" },
+        { ma: "AL1", trich: "trong 10 phút nữa nhé" },
+      ],
+    });
+    expect(codes(outcome)).toEqual(["ND13"]);
+  });
+  it("ND13 không bật khi chỉ chia tiền, không giục", async () => {
+    const text = "Ê hôm qua tiền sân 260k chia 4 mỗi đứa 65k nhé, ck cho tao lúc nào cũng được.";
+    const { outcome } = await run(text, {
+      su_kien: [
+        { ma: "NC2", trich: "Ê hôm qua tiền sân 260k" },
+        { ma: "TI1", trich: "chia 4 mỗi đứa 65k nhé" },
+      ],
+    });
+    expect(codes(outcome)).toEqual([]);
+  });
+  it("ND7 tính cả vay dễ kèm Zalo", async () => {
+    const text = "Vay 20-200 triệu, bao nợ xấu, không thẩm định. Nhắn Zalo nhân viên duyệt hồ sơ.";
+    const { outcome } = await run(text, {
+      su_kien: [
+        { ma: "DU4", trich: "bao nợ xấu, không thẩm định" },
+        { ma: "HD4", trich: "Nhắn Zalo nhân viên duyệt hồ sơ" },
+      ],
+    });
+    expect(codes(outcome)).toEqual(["ND7"]);
+  });
+  it("số tài khoản viết trước tên ngân hàng vẫn được tra danh sách (N4)", async () => {
+    expect(findAccounts("chuyển vào TK tạm thu của kế toán đơn vị liên kết: 000055556666 TPBank - NGUYEN A")).toEqual([
+      { accountNumber: "000055556666", bankBin: "970423" },
+    ]);
+    const { outcome } = await run("chuyển vào TK tạm thu của kế toán đơn vị liên kết: 000055556666 TPBank", { su_kien: [] });
+    expect(codes(outcome)).toEqual(["N4"]);
+    expect(outcome.level).toBe("danger");
+  });
+  it("tổng đài 1900 đứng trước tên ngân hàng không phải số tài khoản", () => {
+    expect(findAccounts("Gọi 19005454 Vietcombank để được hỗ trợ")).toEqual([]);
+  });
+  it("trang đang xem chỉ có tên miền: không ghi chú HTTP không mã hoá", async () => {
+    const facts = await collectFacts({ text: "Xem bài này", pageHost: "www.tiktok.com" }, lookups(), AT);
+    expect(facts.page?.signals.map((s) => s.code)).not.toContain("no_https");
+  });
+});
+
+describe("chỉ tin nhãn \"kể lại\" khi bài có lời cảnh báo, hỏi han", () => {
+  it("nhận ra từ ngữ cảnh báo", () => {
+    for (const t of ["CẢNH BÁO thủ đoạn mới", "Mọi người ơi cẩn thận", "Có ai bị nhắn thế này chưa?", "kẻ gian giả danh công an"]) expect(mentionsWarningTalk(t)).toBe(true);
+    expect(mentionsWarningTalk("Cháu bị tai nạn đang cấp cứu, cần đóng ngay 20 triệu viện phí")).toBe(false);
+    expect(mentionsWarningTalk("Bạn lựa chọn gói nào?")).toBe(false);
+  });
+  it("tin lừa chụp lại bị AI gọi là kể lại vẫn áp luật", async () => {
+    const text = "Cô giáo nhờ nhắn gia đình: cháu bị tai nạn đang cấp cứu, cần đóng ngay 20 triệu viện phí vào STK 123456789 Techcombank.";
+    const { outcome } = await run(text, {
+      nguoi_noi: "ke_lai",
+      trich_nguoi_noi: "Cô giáo nhờ nhắn gia đình",
+      su_kien: [
+        { ma: "TI1", trich: "cần đóng ngay 20 triệu viện phí" },
+        { ma: "AL4", trich: "cháu bị tai nạn đang cấp cứu" },
+      ],
+    });
+    expect(codes(outcome)).toEqual(["ND5"]);
+  });
+  it("bài cảnh báo thật gọi là kể lại thì vẫn bỏ qua luật", async () => {
+    const text = "Cảnh giác: kẻ gian giả danh giáo viên báo cháu bị tai nạn đang cấp cứu, đòi chuyển viện phí.";
+    const { outcome } = await run(text, {
+      nguoi_noi: "ke_lai",
+      trich_nguoi_noi: "Cảnh giác: kẻ gian giả danh giáo viên",
+      su_kien: [
+        { ma: "TI1", trich: "đòi chuyển viện phí" },
+        { ma: "AL4", trich: "báo cháu bị tai nạn đang cấp cứu" },
+      ],
+    });
+    expect(codes(outcome)).toEqual([]);
   });
 });

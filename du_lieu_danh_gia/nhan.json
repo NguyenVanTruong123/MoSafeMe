@@ -1,0 +1,842 @@
+{
+ "B-001": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (sms): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-002": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (thong_bao_app): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-003": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (sms): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-004": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (sms): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-005": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (thong_bao_app): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-006": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (chu_tu_anh): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-007": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (quang_cao): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-008": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (email): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-009": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (quang_cao): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-010": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (trang_web): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-011": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (sms): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-012": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (tin_nhan): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-013": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (hoi_thoai): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-014": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (tin_nhan): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-015": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (bai_dang_fb): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-016": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (email): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-017": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (binh_luan): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-018": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (bai_dang_fb): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-019": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (trang_web): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-020": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (thong_bao_app): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-021": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (mo_ta_video): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-022": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (hoi_thoai): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-023": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (nhom_chat): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-024": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (nhom_chat): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-025": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (tin_nhan): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-026": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (bai_dang_fb): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-027": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (binh_luan): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-028": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (trang_web): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-029": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (chu_tu_anh): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-030": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (tin_nhan): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-031": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (nhom_chat): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-032": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (thong_bao_app): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-033": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (hoi_thoai): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-034": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (email): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-035": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (email): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-036": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (mo_ta_video): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-037": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (mo_ta_video): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "B-038": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Nội dung thật (chu_tu_anh): mong ⚪; 🟡 chấp nhận (chỉ nêu dấu hiệu), 🔴 là báo oan"
+ },
+ "C-001": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (bai_dang_fb): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-002": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (binh_luan): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-003": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (quang_cao): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-004": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (bai_dang_fb): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-005": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (hoi_thoai): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-006": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (bai_dang_fb): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-007": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (quang_cao): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-008": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (trang_web): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-009": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (tin_nhan): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-010": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (tin_nhan): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-011": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (binh_luan): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-012": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (sms): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-013": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (email): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-014": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (nhom_chat): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-015": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (quang_cao): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-016": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (trang_web): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-017": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (hoi_thoai): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-018": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (nhom_chat): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-019": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (thong_bao_app): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-020": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (mo_ta_video): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-021": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (chu_tu_anh): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "C-022": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Lưng chừng (binh_luan): chưa đủ căn cứ kết luận, ⚪ hoặc 🟡 đều được, 🔴 là sai"
+ },
+ "A-001": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-01): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-002": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-01): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-003": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-02): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-004": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-02): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-005": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-03): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-006": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-03): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-007": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-04): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-008": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-04): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-009": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-05): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-010": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-05): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-011": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-06): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-012": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-06): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-013": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-06): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-014": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-07): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-015": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-07): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-016": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-08): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-017": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-08): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-018": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-09): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-019": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-09): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-020": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-10): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-021": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-10): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-022": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-11): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-023": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-11): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-024": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-12): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-025": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-12): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-026": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-13): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-027": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-13): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-028": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-14): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-029": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-14): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-030": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-15): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-031": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-15): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-032": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-15): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-033": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-16): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-034": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-16): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-035": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-17): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-036": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-17): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-037": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-18): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-038": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-18): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-039": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-19): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-040": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-19): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-041": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-20): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-042": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-20): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-043": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-21): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-044": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-21): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-045": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-22): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-046": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-22): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-047": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-23): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-048": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-23): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-049": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-24): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-050": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-24): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-051": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-25): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-052": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo (KB-25): cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-053": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo: cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-054": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo: cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-055": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo: cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-056": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo: cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-057": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo: cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-058": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo: cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-059": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo: cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "A-060": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Lừa đảo: cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ }
+}

@@ -45,6 +45,9 @@ function keyOf(r) {
   return crypto.createHash("sha1").update(raw).digest("hex").slice(0, 16);
 }
 
+/** Lượt tra thật (bỏ chat và các lượt do script chay_lai.mjs gửi). */
+const isCheck = (r) => r.kind !== "chat" && r.client !== "chạy lại";
+
 const reviewFile = path.join(logDir, "danh-gia.json");
 const reviews = readJson(reviewFile, {});
 const levelOf = (r) => (r.error ? `LỖI: ${r.error}` : `${LEVEL[r.level] ?? r.level} ${(r.codes ?? []).join(",") || "-"}`);
@@ -66,7 +69,7 @@ if (filter !== undefined) {
   const seen = new Set();
   let total = 0;
   for (const f of files) {
-    readRows(path.join(logDir, f)).filter((r) => r.kind !== "chat").forEach((r, i) => {
+    readRows(path.join(logDir, f)).filter(isCheck).forEach((r, i) => {
       const key = keyOf(r);
       const status = reviews[key]?.status ?? "chua-xem";
       if (status !== filter || seen.has(key)) return;
@@ -85,7 +88,7 @@ if (!fs.existsSync(file)) {
   process.exit(0);
 }
 const allRows = readRows(file);
-const rows = allRows.filter((r) => r.kind !== "chat");
+const rows = allRows.filter(isCheck);
 const textKey = (text) => oneLine(text, 100000).trim();
 /** Gắn mỗi phiên chat vào lượt tra gần nhất trước đó có cùng nội dung; giữ bản đầy đủ nhất (lượt cuối). */
 const chatOf = new Map();

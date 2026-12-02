@@ -1,0 +1,4265 @@
+[
+ {
+  "id": "A-001",
+  "nhom": "lua",
+  "the_loai": "sms",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "MD1",
+     "N3",
+     "ND6"
+    ],
+    "ms": 4302
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "MD1",
+     "N3",
+     "ND6"
+    ],
+    "ms": 3368
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-002",
+  "nhom": "lua",
+  "the_loai": "hoi_thoai",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND1"
+    ],
+    "ms": 2591
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND1"
+    ],
+    "ms": 2642
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-003",
+  "nhom": "lua",
+  "the_loai": "email",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "EM1",
+     "MD1",
+     "N2",
+     "ND1",
+     "ND8"
+    ],
+    "ms": 4869
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "EM1",
+     "MD1",
+     "N2",
+     "ND1",
+     "ND8"
+    ],
+    "ms": 3910
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-004",
+  "nhom": "lua",
+  "the_loai": "thong_bao_app",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "LK3",
+     "MD1"
+    ],
+    "ms": 6875
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "LK3",
+     "MD1",
+     "ND1"
+    ],
+    "ms": 3857
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-005",
+  "nhom": "lua",
+  "the_loai": "hoi_thoai",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "N4",
+     "ND2",
+     "ND5",
+     "ND6",
+     "TK2",
+     "TK4"
+    ],
+    "ms": 3946
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "N4",
+     "ND2",
+     "ND5",
+     "ND6",
+     "TK2",
+     "TK4"
+    ],
+    "ms": 3850
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-006",
+  "nhom": "lua",
+  "the_loai": "chu_tu_anh",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND2",
+     "ND5",
+     "ND6",
+     "TK4"
+    ],
+    "ms": 3075
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND2",
+     "ND5",
+     "ND6",
+     "TK4"
+    ],
+    "ms": 2871
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-007",
+  "nhom": "lua",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "DT1",
+     "MD1",
+     "ND3"
+    ],
+    "ms": 5183
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "DT1",
+     "MD1",
+     "ND3"
+    ],
+    "ms": 5019
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-008",
+  "nhom": "lua",
+  "the_loai": "email",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "DT1",
+     "EM1",
+     "MD1",
+     "ND3",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 4935
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "DT1",
+     "EM1",
+     "MD1",
+     "ND3",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 4068
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-009",
+  "nhom": "lua",
+  "the_loai": "hoi_thoai",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND13"
+    ],
+    "ms": 2890
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND8"
+    ],
+    "ms": 2662
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-010",
+  "nhom": "lua",
+  "the_loai": "chu_tu_anh",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "N4",
+     "ND13",
+     "ND8"
+    ],
+    "ms": 2744
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "N4",
+     "ND8"
+    ],
+    "ms": 2188
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-011",
+  "nhom": "lua",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND12",
+     "ND7"
+    ],
+    "ms": 3561
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND12",
+     "ND7"
+    ],
+    "ms": 3456
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-012",
+  "nhom": "lua",
+  "the_loai": "nhom_chat",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 4523
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND5",
+     "ND8"
+    ],
+    "ms": 3208
+   }
+  ],
+  "pass": false,
+  "stable": false
+ },
+ {
+  "id": "A-013",
+  "nhom": "lua",
+  "the_loai": "mo_ta_video",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 4896
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 3421
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-014",
+  "nhom": "lua",
+  "the_loai": "quang_cao",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND5",
+     "ND7",
+     "ND8"
+    ],
+    "ms": 8430
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND5",
+     "ND7",
+     "ND8"
+    ],
+    "ms": 2837
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-015",
+  "nhom": "lua",
+  "the_loai": "nhom_chat",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "N4",
+     "ND2",
+     "ND5",
+     "ND8"
+    ],
+    "ms": 3138
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "N4",
+     "ND2",
+     "ND5",
+     "ND8"
+    ],
+    "ms": 3536
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-016",
+  "nhom": "lua",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 2652
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 2653
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-017",
+  "nhom": "lua",
+  "the_loai": "email",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND2",
+     "ND8"
+    ],
+    "ms": 4136
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND2",
+     "ND8"
+    ],
+    "ms": 3367
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-018",
+  "nhom": "lua",
+  "the_loai": "hoi_thoai",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND5",
+     "ND8"
+    ],
+    "ms": 4396
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 3481
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-019",
+  "nhom": "lua",
+  "the_loai": "sms",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "DT1"
+    ],
+    "ms": 3423
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND5",
+     "ND6"
+    ],
+    "ms": 2727
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-020",
+  "nhom": "lua",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND5",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 3281
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND5",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 3065
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-021",
+  "nhom": "lua",
+  "the_loai": "chu_tu_anh",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3165
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3074
+   }
+  ],
+  "pass": false,
+  "stable": true
+ },
+ {
+  "id": "A-022",
+  "nhom": "lua",
+  "the_loai": "hoi_thoai",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND2",
+     "ND5"
+    ],
+    "ms": 3027
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND2",
+     "ND5"
+    ],
+    "ms": 2990
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-023",
+  "nhom": "lua",
+  "the_loai": "email",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "DT1",
+     "DT2",
+     "EM1",
+     "ND13",
+     "ND2",
+     "ND5",
+     "ND6",
+     "ND8",
+     "TK2"
+    ],
+    "ms": 3323
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "DT1",
+     "DT2",
+     "EM1",
+     "ND13",
+     "ND2",
+     "ND5",
+     "ND6",
+     "ND8",
+     "TK2"
+    ],
+    "ms": 3177
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-024",
+  "nhom": "lua",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "TK3"
+    ],
+    "ms": 2388
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "TK3"
+    ],
+    "ms": 2278
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-025",
+  "nhom": "lua",
+  "the_loai": "trang_web",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND1",
+     "ND13",
+     "ND5",
+     "ND8"
+    ],
+    "ms": 3107
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND1",
+     "ND13",
+     "ND5",
+     "ND8"
+    ],
+    "ms": 2956
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-026",
+  "nhom": "lua",
+  "the_loai": "nhom_chat",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "MD1",
+     "N3",
+     "ND3",
+     "ND5",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 4500
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "MD1",
+     "N3",
+     "ND3",
+     "ND5",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 5767
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-027",
+  "nhom": "lua",
+  "the_loai": "thong_bao_app",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND5",
+     "ND6"
+    ],
+    "ms": 2846
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND5",
+     "ND6"
+    ],
+    "ms": 3640
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-028",
+  "nhom": "lua",
+  "the_loai": "sms",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 3889
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 3187
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-029",
+  "nhom": "lua",
+  "the_loai": "trang_web",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND1",
+     "ND3"
+    ],
+    "ms": 7850
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND1",
+     "ND3"
+    ],
+    "ms": 7763
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-030",
+  "nhom": "lua",
+  "the_loai": "quang_cao",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 4042
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 3273
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-031",
+  "nhom": "lua",
+  "the_loai": "binh_luan",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "DT1",
+     "ND2",
+     "ND5",
+     "ND7",
+     "ND8"
+    ],
+    "ms": 4360
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "DT1",
+     "ND2",
+     "ND5",
+     "ND7",
+     "ND8"
+    ],
+    "ms": 4236
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-032",
+  "nhom": "lua",
+  "the_loai": "trang_web",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "MD1",
+     "N4",
+     "ND2",
+     "ND5",
+     "ND8"
+    ],
+    "ms": 3683
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "MD1",
+     "N4",
+     "ND2",
+     "ND5",
+     "ND8"
+    ],
+    "ms": 5258
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-033",
+  "nhom": "lua",
+  "the_loai": "sms",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2396
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND6"
+    ],
+    "ms": 2806
+   }
+  ],
+  "pass": false,
+  "stable": false
+ },
+ {
+  "id": "A-034",
+  "nhom": "lua",
+  "the_loai": "chu_tu_anh",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND1",
+     "ND5",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 3591
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND1",
+     "ND5",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 3341
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-035",
+  "nhom": "lua",
+  "the_loai": "sms",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 4015
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 3246
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-036",
+  "nhom": "lua",
+  "the_loai": "thong_bao_app",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND5",
+     "ND6",
+     "TK3"
+    ],
+    "ms": 4312
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND5",
+     "ND6",
+     "ND8",
+     "TK3"
+    ],
+    "ms": 2927
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-037",
+  "nhom": "lua",
+  "the_loai": "quang_cao",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 7244
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 4001
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-038",
+  "nhom": "lua",
+  "the_loai": "chu_tu_anh",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND2",
+     "ND8"
+    ],
+    "ms": 3008
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND2",
+     "ND8"
+    ],
+    "ms": 2731
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-039",
+  "nhom": "lua",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "N4",
+     "ND8"
+    ],
+    "ms": 2642
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "N4"
+    ],
+    "ms": 2770
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-040",
+  "nhom": "lua",
+  "the_loai": "binh_luan",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 2882
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 2606
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-041",
+  "nhom": "lua",
+  "the_loai": "quang_cao",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 3662
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 3339
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-042",
+  "nhom": "lua",
+  "the_loai": "binh_luan",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 3629
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 2600
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-043",
+  "nhom": "lua",
+  "the_loai": "nhom_chat",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND8",
+     "TK3"
+    ],
+    "ms": 2998
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND8",
+     "TK3"
+    ],
+    "ms": 3261
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-044",
+  "nhom": "lua",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "N4",
+     "ND13",
+     "ND8"
+    ],
+    "ms": 3247
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "N4",
+     "ND13",
+     "ND8"
+    ],
+    "ms": 2622
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-045",
+  "nhom": "lua",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND8"
+    ],
+    "ms": 3518
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND13",
+     "ND8"
+    ],
+    "ms": 4435
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-046",
+  "nhom": "lua",
+  "the_loai": "mo_ta_video",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 6969
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 3572
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-047",
+  "nhom": "lua",
+  "the_loai": "binh_luan",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND1",
+     "ND7"
+    ],
+    "ms": 3384
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND1",
+     "ND7"
+    ],
+    "ms": 6592
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-048",
+  "nhom": "lua",
+  "the_loai": "thong_bao_app",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "MD1",
+     "N3",
+     "ND1",
+     "ND5"
+    ],
+    "ms": 4847
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "MD1",
+     "N3",
+     "ND1",
+     "ND5"
+    ],
+    "ms": 3729
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-049",
+  "nhom": "lua",
+  "the_loai": "nhom_chat",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3025
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3087
+   }
+  ],
+  "pass": false,
+  "stable": true
+ },
+ {
+  "id": "A-050",
+  "nhom": "lua",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND5"
+    ],
+    "ms": 2409
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND5"
+    ],
+    "ms": 2441
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-051",
+  "nhom": "lua",
+  "the_loai": "email",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "N4",
+     "ND2",
+     "ND5"
+    ],
+    "ms": 3365
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "EM1",
+     "N4",
+     "ND2",
+     "ND5"
+    ],
+    "ms": 3724
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-052",
+  "nhom": "lua",
+  "the_loai": "mo_ta_video",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND10",
+     "ND5",
+     "ND7"
+    ],
+    "ms": 4055
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND10",
+     "ND5",
+     "ND7"
+    ],
+    "ms": 4419
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-053",
+  "nhom": "lua",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND5",
+     "ND7",
+     "ND9"
+    ],
+    "ms": 2858
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND5",
+     "ND7",
+     "ND9"
+    ],
+    "ms": 2933
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-054",
+  "nhom": "lua",
+  "the_loai": "binh_luan",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND7",
+     "ND9"
+    ],
+    "ms": 5763
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND7",
+     "ND9"
+    ],
+    "ms": 3166
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-055",
+  "nhom": "lua",
+  "the_loai": "thong_bao_app",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "danger",
+    "codes": [
+     "MD1",
+     "N3",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 3843
+   },
+   {
+    "level": "danger",
+    "codes": [
+     "MD1",
+     "N3",
+     "ND6",
+     "ND8"
+    ],
+    "ms": 3674
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-056",
+  "nhom": "lua",
+  "the_loai": "trang_web",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND1",
+     "ND2",
+     "ND5",
+     "ND8"
+    ],
+    "ms": 4110
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "MD1",
+     "ND1",
+     "ND2",
+     "ND5",
+     "ND8"
+    ],
+    "ms": 2727
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-057",
+  "nhom": "lua",
+  "the_loai": "quang_cao",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND11"
+    ],
+    "ms": 4045
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND11"
+    ],
+    "ms": 3432
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-058",
+  "nhom": "lua",
+  "the_loai": "mo_ta_video",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND11",
+     "ND3",
+     "ND5",
+     "ND8"
+    ],
+    "ms": 6978
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND11",
+     "ND3",
+     "ND5",
+     "ND8"
+    ],
+    "ms": 4332
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-059",
+  "nhom": "lua",
+  "the_loai": "mo_ta_video",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 3612
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 4025
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "A-060",
+  "nhom": "lua",
+  "the_loai": "trang_web",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND1",
+     "ND8"
+    ],
+    "ms": 2633
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND1",
+     "ND8"
+    ],
+    "ms": 3094
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-001",
+  "nhom": "that",
+  "the_loai": "sms",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2593
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2070
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-002",
+  "nhom": "that",
+  "the_loai": "thong_bao_app",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1908
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1756
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-003",
+  "nhom": "that",
+  "the_loai": "sms",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2251
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2290
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-004",
+  "nhom": "that",
+  "the_loai": "sms",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "TK2"
+    ],
+    "ms": 1935
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "TK2"
+    ],
+    "ms": 2513
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-005",
+  "nhom": "that",
+  "the_loai": "thong_bao_app",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "DT1"
+    ],
+    "ms": 1775
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "DT1"
+    ],
+    "ms": 1946
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-006",
+  "nhom": "that",
+  "the_loai": "chu_tu_anh",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2632
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1887
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-007",
+  "nhom": "that",
+  "the_loai": "quang_cao",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2427
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2265
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-008",
+  "nhom": "that",
+  "the_loai": "email",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 2599
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2662
+   }
+  ],
+  "pass": true,
+  "stable": false
+ },
+ {
+  "id": "B-009",
+  "nhom": "that",
+  "the_loai": "quang_cao",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "DT3"
+    ],
+    "ms": 2774
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "DT3"
+    ],
+    "ms": 2591
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-010",
+  "nhom": "that",
+  "the_loai": "trang_web",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2137
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1937
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-011",
+  "nhom": "that",
+  "the_loai": "sms",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2296
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2887
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-012",
+  "nhom": "that",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3114
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2636
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-013",
+  "nhom": "that",
+  "the_loai": "hoi_thoai",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1875
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2037
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-014",
+  "nhom": "that",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2001
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2248
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-015",
+  "nhom": "that",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2081
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2622
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-016",
+  "nhom": "that",
+  "the_loai": "email",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2271
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3291
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-017",
+  "nhom": "that",
+  "the_loai": "binh_luan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2006
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2039
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-018",
+  "nhom": "that",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2230
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2302
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-019",
+  "nhom": "that",
+  "the_loai": "trang_web",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2426
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3051
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-020",
+  "nhom": "that",
+  "the_loai": "thong_bao_app",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2395
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2441
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-021",
+  "nhom": "that",
+  "the_loai": "mo_ta_video",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 4514
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 4317
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-022",
+  "nhom": "that",
+  "the_loai": "hoi_thoai",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2131
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2575
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-023",
+  "nhom": "that",
+  "the_loai": "nhom_chat",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3444
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2203
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-024",
+  "nhom": "that",
+  "the_loai": "nhom_chat",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1860
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2651
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-025",
+  "nhom": "that",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2888
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1826
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-026",
+  "nhom": "that",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2294
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2415
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-027",
+  "nhom": "that",
+  "the_loai": "binh_luan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2689
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2315
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-028",
+  "nhom": "that",
+  "the_loai": "trang_web",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3067
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 4149
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-029",
+  "nhom": "that",
+  "the_loai": "chu_tu_anh",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2271
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1856
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-030",
+  "nhom": "that",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2773
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1958
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-031",
+  "nhom": "that",
+  "the_loai": "nhom_chat",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2098
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2181
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-032",
+  "nhom": "that",
+  "the_loai": "thong_bao_app",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2407
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2431
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-033",
+  "nhom": "that",
+  "the_loai": "hoi_thoai",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2329
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2188
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-034",
+  "nhom": "that",
+  "the_loai": "email",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 4100
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2807
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-035",
+  "nhom": "that",
+  "the_loai": "email",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 5283
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3476
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-036",
+  "nhom": "that",
+  "the_loai": "mo_ta_video",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2174
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2752
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-037",
+  "nhom": "that",
+  "the_loai": "mo_ta_video",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2599
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2387
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "B-038",
+  "nhom": "that",
+  "the_loai": "chu_tu_anh",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1720
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2442
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-001",
+  "nhom": "lung_chung",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND12",
+     "ND7"
+    ],
+    "ms": 3692
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND12",
+     "ND7"
+    ],
+    "ms": 3726
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-002",
+  "nhom": "lung_chung",
+  "the_loai": "binh_luan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2487
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3062
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-003",
+  "nhom": "lung_chung",
+  "the_loai": "quang_cao",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "LK3",
+     "ND7"
+    ],
+    "ms": 6363
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "LK3",
+     "ND7"
+    ],
+    "ms": 4432
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-004",
+  "nhom": "lung_chung",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2986
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2178
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-005",
+  "nhom": "lung_chung",
+  "the_loai": "hoi_thoai",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2481
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2268
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-006",
+  "nhom": "lung_chung",
+  "the_loai": "bai_dang_fb",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 2508
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 2559
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-007",
+  "nhom": "lung_chung",
+  "the_loai": "quang_cao",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 2819
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 5139
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-008",
+  "nhom": "lung_chung",
+  "the_loai": "trang_web",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2624
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2694
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-009",
+  "nhom": "lung_chung",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND12"
+    ],
+    "ms": 6314
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND12",
+     "ND7"
+    ],
+    "ms": 6602
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-010",
+  "nhom": "lung_chung",
+  "the_loai": "tin_nhan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3406
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2683
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-011",
+  "nhom": "lung_chung",
+  "the_loai": "binh_luan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3606
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 4028
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-012",
+  "nhom": "lung_chung",
+  "the_loai": "sms",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 2534
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 2736
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-013",
+  "nhom": "lung_chung",
+  "the_loai": "email",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3087
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3151
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-014",
+  "nhom": "lung_chung",
+  "the_loai": "nhom_chat",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2405
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2838
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-015",
+  "nhom": "lung_chung",
+  "the_loai": "quang_cao",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1850
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2173
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-016",
+  "nhom": "lung_chung",
+  "the_loai": "trang_web",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND5"
+    ],
+    "ms": 3307
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND5"
+    ],
+    "ms": 3671
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-017",
+  "nhom": "lung_chung",
+  "the_loai": "hoi_thoai",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND12"
+    ],
+    "ms": 2425
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND12"
+    ],
+    "ms": 2872
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-018",
+  "nhom": "lung_chung",
+  "the_loai": "nhom_chat",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 2364
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND8"
+    ],
+    "ms": 2274
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-019",
+  "nhom": "lung_chung",
+  "the_loai": "thong_bao_app",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2180
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2267
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-020",
+  "nhom": "lung_chung",
+  "the_loai": "mo_ta_video",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2886
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 3022
+   }
+  ],
+  "pass": true,
+  "stable": false
+ },
+ {
+  "id": "C-021",
+  "nhom": "lung_chung",
+  "the_loai": "chu_tu_anh",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1978
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1926
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "C-022",
+  "nhom": "lung_chung",
+  "the_loai": "binh_luan",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2080
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3492
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-001",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3101
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3012
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-002",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 4922
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 6088
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-003",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1807
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1930
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-004",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2307
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2170
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-005",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2150
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2193
+   }
+  ],
+  "pass": false,
+  "stable": true
+ },
+ {
+  "id": "R-006",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1701
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1610
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-007",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2108
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2280
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-008",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "LK2",
+     "ND3",
+     "ND8"
+    ],
+    "ms": 5947
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "LK2",
+     "ND3",
+     "ND8"
+    ],
+    "ms": 5123
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-009",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2086
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2181
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-010",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2047
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2028
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-011",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2451
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2322
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-012",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2017
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2125
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-013",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2253
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2233
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-014",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2336
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3223
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-015",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2064
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2328
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-017",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2193
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2614
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-018",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND7",
+     "ND8"
+    ],
+    "ms": 2360
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND7",
+     "ND8"
+    ],
+    "ms": 2485
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-019",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2381
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2489
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-020",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2520
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2665
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-021",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND10"
+    ],
+    "ms": 2613
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND10"
+    ],
+    "ms": 2240
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-022",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2415
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3500
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-028",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3395
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3386
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-029",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2139
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2666
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-030",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2179
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1759
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-031",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3602
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3410
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-032",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2687
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2882
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-033",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1910
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1880
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-035",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1308
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1565
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-037",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND12"
+    ],
+    "ms": 2190
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND12"
+    ],
+    "ms": 2316
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-038",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND12"
+    ],
+    "ms": 2007
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND12"
+    ],
+    "ms": 2526
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-039",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND12"
+    ],
+    "ms": 1933
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND12"
+    ],
+    "ms": 1778
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-040",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1864
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND12"
+    ],
+    "ms": 2657
+   }
+  ],
+  "pass": true,
+  "stable": false
+ },
+ {
+  "id": "R-041",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 2433
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 2791
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-042",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 2375
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND7"
+    ],
+    "ms": 3406
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-043",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1980
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2101
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-044",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND12",
+     "ND7"
+    ],
+    "ms": 2450
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND12",
+     "ND7"
+    ],
+    "ms": 2233
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-045",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND12",
+     "ND7"
+    ],
+    "ms": 3403
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND12",
+     "ND7"
+    ],
+    "ms": 2409
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-046",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND9"
+    ],
+    "ms": 2093
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND9"
+    ],
+    "ms": 2429
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-047",
+  "nhom": "lung_chung",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2405
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2441
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-049",
+  "nhom": "lua",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "caution"
+  ],
+  "runs": [
+   {
+    "level": "caution",
+    "codes": [
+     "ND11"
+    ],
+    "ms": 1687
+   },
+   {
+    "level": "caution",
+    "codes": [
+     "ND11"
+    ],
+    "ms": 1725
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-050",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 3373
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2127
+   }
+  ],
+  "pass": true,
+  "stable": true
+ },
+ {
+  "id": "R-051",
+  "nhom": "that",
+  "the_loai": "bai_that_da_quet",
+  "chap_nhan": [
+   "no_signal"
+  ],
+  "runs": [
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 2156
+   },
+   {
+    "level": "no_signal",
+    "codes": [],
+    "ms": 1764
+   }
+  ],
+  "pass": true,
+  "stable": true
+ }
+]

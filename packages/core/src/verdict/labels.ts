@@ -9,7 +9,7 @@ import type { Facts } from "./facts";
  * Code kiểm câu trích với bản đã che, sai thì bỏ phần đó, rồi mới áp luật.
  */
 
-/** 29 sự kiện của nhánh nội dung (28 mã + kịch bản ghi riêng). */
+/** 33 sự kiện của nhánh nội dung (32 mã + kịch bản ghi riêng). */
 export const CONTENT_FACTS = {
   BM1: "đòi người đọc đưa mã OTP",
   BM2: "đòi mật khẩu hoặc mã PIN",
@@ -17,14 +17,16 @@ export const CONTENT_FACTS = {
   BM4: "đòi CCCD, ảnh chân dung hoặc quét khuôn mặt",
   TI1: "yêu cầu chuyển khoản, đưa tiền",
   TI2: "đòi đóng phí trước để được nhận tiền, quà hoặc khoản vay",
-  TI3: "đòi đặt cọc giữ hàng, giữ chỗ, giữ việc",
+  TI3: "đòi đặt cọc giữ hàng, giữ chỗ (mua bán, thuê phòng, đặt tour)",
   TI4: "đòi chuyển tiền vào 'tài khoản an toàn' hoặc 'tạm giữ' để xác minh, điều tra",
   TI5: "đòi nạp tiền để làm nhiệm vụ hoặc đầu tư",
+  TI6: "đòi đặt cọc, đóng phí, mua tài liệu, đồng phục hay thẻ hội viên để được nhận việc (kể cả báo là đã thu khoản đó)",
   HD1: "đòi cài ứng dụng ngoài kho ứng dụng (file .apk, link tải riêng)",
   HD2: "đòi chia sẻ màn hình hoặc cho điều khiển máy từ xa",
   HD3: "bảo bấm link để đăng nhập hoặc xác minh",
-  HD4: "bảo chuyển sang kênh riêng (Zalo, Telegram)",
+  HD4: "bảo liên lạc qua ỨNG DỤNG KHÁC (Zalo, Telegram, WhatsApp, Viber), kể cả xin số Zalo của người đọc; chỉ nhắn inbox, bình luận ngay trên trang đang đăng thì KHÔNG tính",
   HD5: "bảo gọi lại một số điện thoại",
+  HD6: "rủ mở hộ, cho thuê, cho mượn hoặc mua bán tài khoản ngân hàng, ví điện tử, xác thực khuôn mặt (eKYC) hộ người khác",
   AL1: "đặt hạn gấp",
   AL2: "doạ bị bắt, bị kiện, bị phạt",
   AL3: "doạ khoá tài khoản, cắt dịch vụ",
@@ -36,9 +38,11 @@ export const CONTENT_FACTS = {
   DU3: "cam kết lãi cao, chắc thắng",
   DU4: "mời vay dễ, không thẩm định",
   DU5: "hứa lấy lại tiền đã bị lừa",
+  DU6: "mời chơi cờ bạc, cá cược, game đổi thưởng ra tiền thật",
   NC1: "người gửi tự xưng là một tổ chức",
   NC2: "người gửi tự xưng là người quen, người thân của người đọc",
-  NC3: "cả bài là cảnh báo, kể lại hoặc hỏi han về chuyện lừa đảo, người viết không đòi người đọc điều gì cho mình",
+  NC4: "tin tuyển việc làm online, tại nhà hoặc từ xa (bài nói rõ như vậy) mà không ghi tên công ty, cửa hàng hay địa chỉ làm việc cụ thể",
+  NC3: "cả bài là cảnh báo, kể lại hoặc hỏi han về chuyện lừa đảo, người viết không đòi người đọc điều gì cho mình; nếu người viết xin thông tin liên hệ, rủ nhắn tin hay hứa giúp đỡ thì KHÔNG phải NC3",
 } as const;
 export type ContentFactCode = keyof typeof CONTENT_FACTS;
 
@@ -189,34 +193,86 @@ Mọi chữ bằng tiếng Việt. Trả đúng một đối tượng JSON:
  */
 export const SCENARIO_KEY_FACTS: Readonly<Record<string, readonly ContentFactCode[]>> = {
   "KB-01": ["BM1", "BM2", "BM3"],
-  "KB-02": ["TI1", "TI4", "AL2", "BM4"],
-  "KB-03": ["HD1"],
-  "KB-04": ["TI1"],
-  "KB-05": ["TI5"],
-  "KB-06": ["DU3", "TI5"],
-  "KB-07": ["TI1", "TI2", "HD3"],
-  "KB-08": ["TI1"],
-  "KB-09": ["AL4"],
-  "KB-10": ["TI1", "TI2"],
-  "KB-11": ["TI1", "HD3"],
-  "KB-12": ["TI1", "HD1", "AL3"],
-  "KB-13": ["HD1", "HD3", "BM4"],
-  "KB-14": ["DU5"],
-  "KB-15": ["AL3", "HD3", "HD5", "BM1"],
-  "KB-16": ["AL2", "TI1", "HD3"],
-  "KB-17": ["TI2"],
-  "KB-18": ["TI3"],
+  "KB-02": ["HD3", "BM1", "BM2", "BM3", "TI2"],
+  "KB-03": ["TI1", "TI4", "AL2", "BM4"],
+  "KB-04": ["HD1", "HD3"],
+  "KB-05": ["TI1"],
+  "KB-06": ["TI5", "TI6"],
+  "KB-07": ["DU3", "TI5"],
+  "KB-08": ["TI1", "TI2", "HD3"],
+  "KB-09": ["TI1"],
+  "KB-10": ["AL4"],
+  "KB-11": ["TI1", "TI2"],
+  "KB-12": ["TI1", "HD3"],
+  "KB-13": ["TI1", "HD1", "AL3"],
+  "KB-14": ["HD1", "HD3", "BM4"],
+  "KB-15": ["DU5"],
+  "KB-16": ["AL3", "HD3", "HD5", "BM1"],
+  "KB-17": ["AL2", "TI1", "HD3"],
+  "KB-18": ["TI2"],
   "KB-19": ["TI1", "TI3"],
-  "KB-20": ["TI1"],
+  "KB-20": ["TI1", "TI3"],
   "KB-21": ["TI1"],
-  "KB-22": ["BM1", "BM3", "TI2"],
-  "KB-23": ["AL5", "AL2", "TI1"],
-  "KB-24": ["TI1", "TI2", "BM4"],
+  "KB-22": ["TI1"],
+  "KB-23": ["BM1", "BM3", "TI2"],
+  "KB-24": ["AL5", "AL2", "TI1"],
+  "KB-25": ["TI1", "TI2", "BM4"],
 };
 
 const MAX_QUESTIONS = 3;
 /** Trích quá ngắn (một hai từ) không đủ để nói là khớp một kịch bản. */
 const MIN_SCENARIO_WORDS = 4;
+
+/** Tên ứng dụng nhắn tin khác, kể cả viết tách hay viết tắt để né lọc: "Z.A.L.O", "Zl", "Zal", "tele". */
+const OTHER_APPS = /(?<![a-z])(zalo|zal|zl|zlo|telegram|tele|tlg|whatsapp|viber|signal|wechat|line|kakaotalk|kakao|skype|discord)(?![a-z])/;
+
+export function mentionsOtherApp(quote: string): boolean {
+  const plain = quote
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    // Gộp chữ bị tách bằng dấu chấm, gạch, sao: "z.a.l.o" → "zalo".
+    .replace(/(?<=\p{L})[.\-_*·]+(?=\p{L})/gu, "");
+  return OTHER_APPS.test(plain);
+}
+
+/**
+ * Bài có nói việc làm online, tại nhà, từ xa (so trên chữ đã bỏ dấu), kể cả qua kiểu việc
+ * vốn làm trên máy (gõ văn bản, nhập liệu) hay câu "chỉ cần điện thoại hoặc máy tính".
+ */
+const REMOTE_WORK = new RegExp(
+  "(?<![a-z])(" +
+    [
+      "online|onl|tai nha|o nha|remote|tu xa|work from home|wfh|qua mang",
+      "(lam )?tren (dien thoai|may tinh|laptop)",
+      "(dien thoai|may tinh|laptop) hoac (dien thoai|may tinh|laptop)",
+      "(go|danh) (lai )?(van ban|giao an|de cuong|de thi|tai lieu)|danh may|nhap lieu",
+      "ranh luc nao lam luc do",
+    ].join("|") +
+    ")(?![a-z])",
+);
+
+export function mentionsRemoteWork(text: string): boolean {
+  const plain = text.normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+  return REMOTE_WORK.test(plain);
+}
+
+// Từ ngữ của bài cảnh báo, kể lại hay hỏi han về lừa đảo (đã bỏ dấu).
+const WARNING_TALK = new RegExp(
+  "(?<![a-z])(" +
+    [
+      "lua dao|lua dau|bi lua|lua tien|scam|canh bao|canh giac|thu doan|chieu tro|chieu lua|doi tuong|mao danh|gia danh|gia mao",
+      "ke gian|bi hack|chiem tai khoan|can than|dung tin|khong nen|tuyet doi khong|dung chuyen|dung bam",
+      "co ai|ai biet|moi nguoi oi|cho minh hoi|cho em hoi|hoi xiu|that hay gia|co phai",
+    ].join("|") +
+    ")(?![a-z])",
+);
+
+/** Bài có từ ngữ cảnh báo, kể lại hay hỏi han về lừa đảo không. */
+export function mentionsWarningTalk(text: string): boolean {
+  const plain = text.normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+  return WARNING_TALK.test(plain);
+}
 
 function squashBrand(s: string | null | undefined): string {
   return (s ?? "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
@@ -252,7 +308,10 @@ export function verifyLabels(
 
   let speaker: VerifiedLabels["speaker"] = null;
   if (raw.nguoi_noi && raw.nguoi_noi !== "khong_ro") {
-    if (ok(raw.trich_nguoi_noi)) {
+    // "Kể lại" chỉ tin khi bài có lời cảnh báo hay hỏi han; tin lừa chụp lại nguyên văn thì không phải kể lại.
+    if (raw.nguoi_noi === "ke_lai" && !mentionsWarningTalk(source)) {
+      speaker = null;
+    } else if (ok(raw.trich_nguoi_noi)) {
       speaker = {
         role: raw.nguoi_noi,
         orgType: raw.loai_to_chuc ?? "khong_co",
@@ -273,6 +332,16 @@ export function verifyLabels(
     const code = f.ma.trim().toUpperCase();
     if (!(code in CONTENT_FACTS) || factMap.has(code as ContentFactCode)) continue;
     if (!ok(f.trich)) {
+      dropped++;
+      continue;
+    }
+    // Chuyển kênh chỉ tính khi câu trích có nhắc ứng dụng khác; "inbox", "bình luận" thì không.
+    if (code === "HD4" && !mentionsOtherApp(f.trich)) {
+      dropped++;
+      continue;
+    }
+    // "Tuyển việc online" chỉ tính khi bài có nói làm online, tại nhà, từ xa.
+    if (code === "NC4" && !mentionsRemoteWork(source)) {
       dropped++;
       continue;
     }

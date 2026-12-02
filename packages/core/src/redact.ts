@@ -107,10 +107,6 @@ export function redactSensitive(input: string): RedactionResult {
     counts.national_id++;
     return `${prefix}${REDACTION_LABELS.national_id}`;
   });
-  text = text.replace(CCCD_BARE, () => {
-    counts.national_id++;
-    return REDACTION_LABELS.national_id;
-  });
 
   text = text.replace(PHONE, (m) => {
     if (!isPhoneDigits(digitsOf(m))) return m;
@@ -139,6 +135,13 @@ export function redactSensitive(input: string): RedactionResult {
   text = text.replace(ACCOUNT_BEFORE_BANK, () => {
     counts.bank_account++;
     return REDACTION_LABELS.bank_account;
+  });
+
+  // CCCD trần (12 số bắt đầu bằng 0) che sau số tài khoản: dãy số đứng sau "STK" hay cạnh tên ngân hàng
+  // là số tài khoản, không phải CCCD.
+  text = text.replace(CCCD_BARE, () => {
+    counts.national_id++;
+    return REDACTION_LABELS.national_id;
   });
 
   text = text.replace(LONG_NUMBER, (m) => {

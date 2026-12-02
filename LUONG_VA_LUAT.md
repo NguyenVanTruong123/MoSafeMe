@@ -60,7 +60,7 @@ AI lỗi: chỉ mất nhãn thêm
 | Luật | AI lỗi |
 |---|---|
 | Không cần AI: N1, LK1–LK6, N3, N4, TK1, TK3 | Vẫn chạy |
-| Cần AI: N2, MD1, EM1, DT1–DT3, TK2, TK4, ND0–ND8 | Bỏ qua |
+| Cần AI: N2, MD1, EM1, DT1–DT3, TK2, TK4, ND0–ND13 | Bỏ qua |
 
 - Có luật khớp: hiện mức, lý do và câu "Chưa phân tích được bằng AI, có thể còn dấu hiệu khác".
 - Không luật nào khớp: **không hiện ⚪**, báo "Chưa phân tích xong, hãy thử lại".
@@ -250,9 +250,9 @@ Luật số điện thoại
 | Mã | Nếu | Mức |
 |---|---|---|
 | N3 | Khớp đúng cả số trong danh sách cảnh báo còn hạn | 🔴 |
-| DT1 | Người gửi tự xưng cơ quan nhà nước, ngân hàng, ví **và** bảo liên hệ qua số di động | 🟡 |
+| DT1 | Người gửi tự xưng cơ quan nhà nước, ngân hàng, ví **và** bảo liên hệ qua số di động (bài có lời đòi tiền, bí mật, hay bảo gọi, nhắn) | 🟡 |
 | DT2 | Người gửi tự xưng cơ quan trong nước **và** dùng số nước ngoài | 🟡 |
-| DT3 | Bảo gọi số 1900 để nhận quà, nhận tiền | 🟡 |
+| DT3 | Bảo gọi số 1900 để nhận quà, nhận tiền (có lời bảo gọi, không chỉ ghi số tổng đài) | 🟡 |
 
 - Bài cảnh báo, kể lại, hỏi han: bỏ qua DT1–DT3. N3 vẫn áp.
 - Chỉ thấy số điện thoại thì không cảnh báo.
@@ -292,7 +292,7 @@ Phiếu tài khoản (số đã che) ─► Gộp ─► AI ghi: ai đang nói, 
 |---|---|---|
 | N4 | Khớp cả ngân hàng và số trong danh sách cảnh báo còn hạn | 🔴 |
 | TK1 | Chỉ khớp số, chưa rõ ngân hàng | 🟡 |
-| TK2 | Người gửi tự xưng cơ quan nhà nước, ngân hàng, ví **và** người nhận là cá nhân | 🟡 |
+| TK2 | Người gửi tự xưng cơ quan nhà nước, ngân hàng, ví **và** đòi người đọc chuyển tiền **và** người nhận là cá nhân | 🟡 |
 | TK3 | Tin ghi đúng một số tài khoản và số đó khác số trong QR | 🟡 |
 | TK4 | Người gửi tự xưng cơ quan nhà nước đòi chuyển vào "tài khoản an toàn", "tạm giữ" | 🟡 |
 
@@ -316,10 +316,11 @@ Che số thẻ, OTP, CCCD, số điện thoại, số tài khoản
 Gộp (bài đã che + kịch bản + lời dặn + phiếu các nhánh)
         │
         ▼
-AI đánh dấu 29 sự kiện + câu trích
+AI đánh dấu 33 sự kiện + câu trích
         │
         ▼
 Code kiểm câu trích ── sai ──► bỏ sự kiện đó
+(đổi kênh phải nhắc tên ứng dụng khác; tuyển việc online phải có chữ online, tại nhà…)
         │
         ▼
 Luật nội dung
@@ -327,27 +328,35 @@ Luật nội dung
 
 **Sự kiện:**
 - Đòi bí mật (4): OTP; mật khẩu, PIN; số thẻ, CVV; CCCD, khuôn mặt
-- Đòi tiền (5): chuyển khoản; phí trước; đặt cọc; tài khoản tạm giữ; nạp làm nhiệm vụ
-- Đòi hành động (5): cài app lạ; chia sẻ màn hình; bấm link xác minh; đổi kênh; gọi lại số
+- Đòi tiền (6): chuyển khoản; phí trước; đặt cọc giữ hàng, giữ chỗ; tài khoản tạm giữ; nạp làm nhiệm vụ; cọc, phí để nhận việc
+- Đòi hành động (6): cài app lạ; chia sẻ màn hình; bấm link xác minh; đổi kênh sang ứng dụng khác (Zalo, Telegram…; inbox, bình luận không tính); gọi lại số; mở hộ, thuê, bán tài khoản ngân hàng, ví
 - Áp lực (6): hạn gấp; doạ bắt, phạt; doạ khoá; người thân gặp nạn; giữ bí mật; doạ tung ảnh
-- Dụ lợi (5): trúng thưởng; việc nhẹ; lãi cao; vay dễ; lấy lại tiền
-- Ngữ cảnh (4): tự xưng tổ chức; tự xưng người quen; cảnh báo, kể lại; khớp kịch bản
+- Dụ lợi (6): trúng thưởng; việc nhẹ; lãi cao; vay dễ; lấy lại tiền; cờ bạc, game đổi thưởng
+- Ngữ cảnh (5): tự xưng tổ chức; tự xưng người quen; cảnh báo, kể lại; tuyển việc online không rõ công ty, địa chỉ; khớp kịch bản
 
 **Luật:**
 
 | Mã | Nếu | Mức |
 |---|---|---|
-| ND0 | Bài cảnh báo, kể lại, hỏi han | Bỏ qua ND1–ND8 |
+| ND0 | Bài cảnh báo, kể lại, hỏi han | Bỏ qua ND1–ND13 |
 | ND1 | Đòi OTP, mật khẩu, số thẻ | 🟡 |
 | ND2 | Đòi phí trước để nhận tiền, quà, khoản vay; hoặc chuyển vào "tài khoản tạm giữ" | 🟡 |
 | ND3 | Đòi cài app ngoài kho ứng dụng; hoặc chia sẻ màn hình **và** tự xưng cơ quan, ngân hàng | 🟡 |
 | ND4 | Doạ tung ảnh, thông tin | 🟡 |
 | ND5 | (Đòi tiền hoặc CCCD) **và** (doạ dẫm, giữ bí mật hoặc dụ lợi) | 🟡 |
 | ND6 | (Đòi tiền, CCCD hoặc hành động rủi ro) **và** tự xưng **và** (doạ dẫm hoặc giữ bí mật) | 🟡 |
-| ND7 | (Việc nhẹ, lãi cao, lấy lại tiền) **và** (bấm link hoặc đổi kênh) | 🟡 |
-| ND8 | Khớp kịch bản đã được cảnh báo **và** đã có luật ND khác khớp | Nêu kịch bản làm lý do, không tự đổi mức |
+| ND7 | (Việc nhẹ, lãi cao, vay dễ, lấy lại tiền) **và** (bấm link hoặc đổi kênh) | 🟡 |
+| ND8 | Khớp kịch bản đã được cảnh báo (câu trích khớp, có dấu hiệu chính của kịch bản) **và** (có luật ND khác khớp hoặc bài đòi tiền, bí mật, hành động) | 🟡 |
+| ND9 | Rủ mở hộ, thuê, mua bán tài khoản ngân hàng, ví, eKYC hộ | 🟡 |
+| ND10 | Đòi đặt cọc, đóng phí, mua tài liệu, thẻ hội viên để được nhận việc | 🟡 |
+| ND11 | Mời chơi cờ bạc, cá cược, game đổi thưởng ra tiền | 🟡 |
+| ND12 | Tuyển việc online không rõ công ty, địa chỉ **và** bảo liên lạc qua ứng dụng khác | 🟡 |
+| ND13 | (Đòi chuyển tiền hoặc đặt cọc) **và** tự xưng tổ chức, người quen **và** đặt hạn gấp | 🟡 |
 
 - Chỉ tính khi người gửi đang đòi hoặc nói với người đọc.
+- Tin tuyển việc (việc nhẹ, cọc nhận việc, tuyển việc online) luôn kèm lời dặn không đặt cọc, kể cả khi ⚪.
+- ND9–ND12 thêm ngày 02/12/2026 sau khi rà 51 bài quét thật (log phát triển).
+- Ngày 03/12/2026, sau khi chấm bộ 120 mẫu do AI độc lập viết: sửa bảng dấu hiệu chính của 25 kịch bản (trước đó bị lệch một mã), cho ND8 tự ra 🟡, thêm ND13, ND7 tính cả vay dễ.
 - Tin gửi mã OTP kèm dặn không chia sẻ **không phải** đòi OTP.
 - "Doạ dẫm" gồm: doạ bắt, phạt; doạ khoá; người thân gặp nạn; doạ tung ảnh. Hạn gấp một mình không tính.
 

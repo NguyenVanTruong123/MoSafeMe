@@ -104,8 +104,11 @@ function structureSignals(url: string): { host: string; signals: UrlSignal[] } {
   }
 }
 
-async function checkAddress(url: string, lookups: FactLookups): Promise<AddressFact> {
-  const { host, signals } = structureSignals(url);
+async function checkAddress(url: string, lookups: FactLookups, onlyHost = false): Promise<AddressFact> {
+  const structure = structureSignals(url);
+  const host = structure.host;
+  // Trang đang xem chỉ có tên miền, không biết giao thức: bỏ ghi chú "HTTP không mã hoá".
+  const signals = onlyHost ? structure.signals.filter((s) => s.code !== "no_https") : structure.signals;
   const [google, age] = await Promise.all([
     lookups.google(url).catch((): GoogleLookup => ({ status: "unavailable", evidence: [] })),
     lookups.domainAge(url).catch(() => []),
@@ -236,7 +239,7 @@ export async function collectFacts(input: FactInput, lookups: FactLookups, check
   const emailsFound = findEmails(normalized.text);
   const [{ links, visited }, page, emails] = await Promise.all([
     collectLinks(normalized.text, targets, lookups, checkedAt),
-    pageUrl ? checkAddress(pageUrl, lookups) : Promise.resolve(null),
+    pageUrl ? checkAddress(pageUrl, lookups, true) : Promise.resolve(null),
     Promise.all(
       emailsFound.map(async (e): Promise<EmailFact> => {
         const google = e.free
