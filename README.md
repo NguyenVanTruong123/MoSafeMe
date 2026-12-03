@@ -88,7 +88,7 @@ Sau khi có kết quả, người dùng hỏi tiếp tối đa 8 câu về đo�
 
 ## Giới hạn lượt gọi
 
-Mỗi phiên trình duyệt được 15 lượt kiểm tra, có nút bắt đầu phiên mới. Thêm lớp chặn 60 lượt một giờ cho mỗi IP, đếm trong bộ nhớ máy chủ nên chỉ là giới hạn tương đối.
+Mỗi phiên trình duyệt được 15 lượt kiểm tra, có nút bắt đầu phiên mới. Không giới hạn theo IP, để nhiều người dùng chung một mạng (ví dụ phòng chấm thi) không bị chặn.
 
 ## Cài tiện ích trình duyệt
 

@@ -4,7 +4,6 @@ import type { ChatEvent } from "@/lib/api-contract";
 import { jsonError } from "@/lib/api-guard";
 import { DEV_LOG_ENABLED, writeDevLog } from "@/lib/dev-log";
 import { checkQuestion } from "@/lib/check-attachment";
-import { clientIp, takeIpSlot } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -12,8 +11,8 @@ export const maxDuration = 60;
 const MAX_BODY_BYTES = 500_000;
 
 /**
- * Hỏi đáp tiếp về một đoạn đã kiểm tra. Số câu mỗi hội thoại do khuôn yêu cầu giới hạn, lạm dụng
- * bị chặn theo IP; không trừ lượt kiểm tra của phiên. Không lưu và không ghi nội dung vào log.
+ * Hỏi đáp tiếp về một đoạn đã kiểm tra. Số câu mỗi hội thoại do khuôn yêu cầu giới hạn;
+ * không trừ lượt kiểm tra của phiên. Không lưu và không ghi nội dung vào log.
  *
  * Link trong câu hỏi và đoạn gắn thêm được kiểm tra trước, kết quả gửi ngay rồi mới đến lời AI.
  * Chữ được gửi theo từng dòng trọn vẹn để kịp ẩn số điện thoại, link do AI tự đưa ra.
@@ -30,14 +29,6 @@ export async function POST(request: Request): Promise<Response> {
   }
   const input = ChatRequestSchema.safeParse(body);
   if (!input.success) return jsonError(400, "Câu hỏi quá dài hoặc đã hết lượt hỏi.");
-
-  const waitSeconds = takeIpSlot(clientIp(request));
-  if (waitSeconds !== null) {
-    const minutes = Math.ceil(waitSeconds / 60);
-    return jsonError(429, `Mạng của bạn đã hỏi quá nhiều lần. Thử lại sau khoảng ${minutes} phút.`, {
-      "Retry-After": String(waitSeconds),
-    });
-  }
 
   const encoder = new TextEncoder();
   let closed = false;

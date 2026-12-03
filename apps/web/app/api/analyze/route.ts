@@ -44,7 +44,7 @@ function streamAnalysis(
 }
 
 /**
- * Kiểm tra đầu vào và giới hạn lượt theo phiên, theo IP; lỗi ở bước này trả JSON kèm mã HTTP.
+ * Kiểm tra đầu vào và giới hạn lượt theo phiên; lỗi ở bước này trả JSON kèm mã HTTP.
  * Sau đó trả luồng sự kiện của `runAnalysis`.
  */
 export async function POST(request: Request): Promise<Response> {

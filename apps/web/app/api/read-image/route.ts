@@ -7,7 +7,7 @@ export const maxDuration = 60;
 
 /**
  * Chép chữ trong ảnh. Không trừ lượt của phiên: lượt được tính ở bước phân tích chữ ngay sau đó,
- * còn lạm dụng bị chặn bởi giới hạn theo IP. Không lưu ảnh, không ghi nội dung vào log.
+ * mỗi phiên vẫn bị giới hạn 15 lượt kiểm tra. Không lưu ảnh, không ghi nội dung vào log.
  */
 export async function POST(request: Request): Promise<Response> {
   const declared = Number(request.headers.get("content-length") ?? 0);
