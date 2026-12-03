@@ -3,7 +3,7 @@
 // Chạy: node thu_nghiem_ai/kiem_tra_demo.mjs [--lan 2] [--chi feed-qua,chat-otp]
 import { allCases } from "../apps/web/lib/demo-content.ts";
 
-const API = "http://localhost:3000/api/analyze";
+const API = (process.env.DEMO_URL || "http://localhost:3000") + "/api/analyze";
 const LEVEL = { danger: "🔴", caution: "🟡", no_signal: "⚪" };
 const args = process.argv.slice(2);
 const after = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);

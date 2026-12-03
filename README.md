@@ -2,7 +2,20 @@
 
 Trợ lý nhận biết lừa đảo cho người dùng Việt Nam, dự thi MoMo Tech Contest. Bôi đen một đoạn tin nhắn hoặc bài đăng, bấm vào biểu tượng khiên nhỏ ở cuối đoạn, MoSafeMe cho biết mức rủi ro kèm **bằng chứng có thể kiểm tra**.
 
-> Trạng thái: đang phát triển. Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, phân tích lời lẽ bằng AI, đối chiếu với kho tri thức có nguồn (25 kịch bản). Đã kiểm tra được ảnh và mã QR. Tiện ích Chrome/Edge chạy được trên trang bất kỳ, mới thử trên trang thử nghiệm, chưa thử trên Facebook, Zalo.
+## Dùng thử
+
+- **Trang demo:** https://scamlens-seven-gamma.vercel.app (mạng xã hội giả lập, không cần đăng nhập). Mọi tên, số điện thoại, số tài khoản trên trang là dữ liệu minh hoạ.
+- **Tiện ích Chrome/Edge:** https://scamlens-seven-gamma.vercel.app/MoSafeMe-extension.zip (giải nén rồi cài theo mục "Cài tiện ích trình duyệt").
+- Đối tượng người dùng: người dùng cá nhân đọc tin nhắn, bài đăng, email trên máy tính.
+
+Đã chạy thật: che dữ liệu, kiểm tra tên miền, Google Safe Browsing, theo dõi chuyển hướng, tra ngày đăng ký tên miền, phân tích lời lẽ bằng AI, đối chiếu kho tri thức có nguồn (25 kịch bản), đọc mã QR và chữ trong ảnh, trò chuyện thêm với AI. Tiện ích chạy trên trang bất kỳ; trên trang demo tiện ích tự tắt vì trang đã có sẵn MoSafeMe.
+
+## AI làm gì trong sản phẩm
+
+- **Đọc hiểu nội dung:** một lần gọi model gắn nhãn các dấu hiệu lừa đảo (đòi tiền, đòi mã OTP, hối thúc, mạo danh, hứa lợi…), người nói trong hội thoại và kịch bản lừa đảo khớp nhất, kèm câu trích nguyên văn. Code kiểm tra từng câu trích, rồi áp luật để ra mức rủi ro.
+- **Đọc chữ trong ảnh:** ảnh chụp tin nhắn, bài đăng được AI chép thành chữ rồi đi qua cùng đường phân tích.
+- **Trò chuyện:** người dùng hỏi tiếp về đoạn vừa kiểm tra (ví dụ "lỡ đó là người quen thật thì sao?"), AI trả lời dựa trên kết quả và bằng chứng đã có.
+- Những gì đo được (danh sách cảnh báo, tên miền, chuyển hướng, mã QR) do code làm, để kết luận "Nguy hiểm" luôn có bằng chứng kiểm tra được.
 
 ## Nguyên tắc bằng chứng
 
@@ -33,10 +46,15 @@ Cảnh báo từ danh sách của Google mang tính nghi ngờ: [Advisory provid
 ## Cấu trúc
 
 ```
-packages/core   logic phát hiện: schema kết quả, quy tắc bằng chứng, che dữ liệu, phân tích link
-apps/web        Next.js 15: trang demo (mạng xã hội giả lập) và API /api/analyze
-apps/extension  Tiện ích Chrome/Edge (WXT, Manifest V3), dùng chung giao diện với apps/web
+packages/core     logic phát hiện: schema kết quả, luật, che dữ liệu, phân tích link, VietQR, kho tri thức
+apps/web          Next.js 15: trang demo (mạng xã hội giả lập), API /api/analyze, /api/chat, /api/read-image
+apps/extension    Tiện ích Chrome/Edge (WXT, Manifest V3), dùng chung giao diện với apps/web
+du_lieu_danh_gia  bộ mẫu đánh giá, nhãn, kết quả chấm
+thu_nghiem_ai     script chấm bộ mẫu, chạy thử các tình huống demo
+video_demo        script quay và dựng video giới thiệu (không thuộc sản phẩm)
 ```
+
+Luật quyết định mức rủi ro: xem `LUONG_VA_LUAT.md`.
 
 ## Chạy thử
 
@@ -110,13 +128,36 @@ Tiện ích gọi máy chủ `https://scamlens-seven-gamma.vercel.app`; đổi b
 | ESLint | 9 | MIT | Kiểm tra mã |
 | Be Vietnam Pro (Google Fonts) | | SIL OFL 1.1 | Phông chữ |
 
+Chỉ dùng khi làm video giới thiệu (`video_demo`, không thuộc sản phẩm): Playwright 1.65 (Apache-2.0) để quay, marked 18 (MIT) để xuất kịch bản ra PDF, FFmpeg (LGPL/GPL, chạy như công cụ ngoài, không phân phối kèm) để dựng video.
+
 ## Dịch vụ và model AI trong sản phẩm
 
-- DeepSeek, model `deepseek-flash`: phân tích lời lẽ.
+- DeepSeek, model `deepseek-flash`, gọi qua AI SDK: gắn nhãn nội dung, đọc chữ trong ảnh, trò chuyện. Chọn nhà cung cấp và model bằng biến môi trường `AI_PROVIDER`, `MODEL_ID`; có sẵn kết nối Amazon Bedrock.
 - Google Safe Browsing API v5: tra cứu đường link.
+- RDAP (danh bạ IANA): ngày đăng ký tên miền.
+
+## Tài sản có sẵn và dữ liệu bên ngoài
+
+Toàn bộ mã nguồn được viết trong thời gian cuộc thi. Phần dùng lại từ bên ngoài:
+
+- Thư viện mã nguồn mở ở bảng "Thư viện sử dụng".
+- Danh sách mã ngân hàng (BIN) công khai tại api.vietqr.io/v2/banks, lấy ngày 25/11/2026 (`packages/core/src/vietqr.ts`).
+- Kho tri thức 25 kịch bản: tóm tắt bằng lời của dự án, kèm nguồn công khai và câu trích ngắn (mục "Kho tri thức").
+- Danh sách số điện thoại, số tài khoản bị cảnh báo trong bản demo là **dữ liệu minh hoạ** do đội tự đặt (đầu số 0123 đã thôi dùng, số tài khoản dạng 0000…), không phải dữ liệu cảnh báo thật.
+- Phông Be Vietnam Pro (Google Fonts, SIL OFL 1.1); biểu tượng dùng emoji của hệ điều hành.
+
+## Đánh giá
+
+Thư mục `du_lieu_danh_gia`, chấm bằng `node thu_nghiem_ai/danh_gia.mjs` (cần máy chủ chạy ở localhost và key AI).
+
+- Bộ mẫu do AI viết theo hướng dẫn `HUONG_DAN_TAO_MAU.md` (dựa trên cảnh báo chính thức và văn phong bài đăng thật, có nhiễu), cùng 42 bài thật đã ẩn danh. Nhãn do đội gán trước khi chấm.
+- Bộ thử độc lập `mau_thu_moi.jsonl` (45 mẫu) viết riêng, người viết không đọc mã luật: đúng 42/45 (93%) ở lần chấm đầu.
+- Sau khi chỉnh luật: đúng 206/207 mẫu trên toàn bộ dữ liệu, 0 bài thật bị đánh "Nguy hiểm" ở lần chấm gần nhất. Bộ dùng để chỉnh luật và bộ thử độc lập được ghi tách riêng.
 
 ## Công cụ AI đã dùng khi phát triển
 
 - **Claude Code** (Anthropic), model Claude Opus 5.5 và Claude Sonnet 5.5: lập kế hoạch, viết và review mã, chạy test.
 - **Claude Code subagent** (Claude Sonnet): tìm nguồn cảnh báo cho kho tri thức; câu trích được đối chiếu với trang gốc bằng script.
-- **Antigravity CLI (agy)**, model gemini-4-hydrogen-high: viết module phân tích link (`packages/core/src/url`) và cầu nối gọi máy chủ của tiện ích (`apps/extension/lib/relay.ts`, `transport.ts`), đã được review và chạy test.
+- **Antigravity CLI (agy)**, model gemini-4-hydrogen-high: viết module phân tích link (`packages/core/src/url`) và cầu nối gọi máy chủ của tiện ích (`apps/extension/lib/relay.ts`, `transport.ts`), đã được review và chạy test; viết bộ mẫu đánh giá `mau_agy_lua.jsonl`, `mau_agy_that.jsonl`.
+- **Claude Code subagent** (Claude Sonnet 5.5): viết bộ thử độc lập `mau_thu_moi.jsonl`, không được đọc mã luật.
+- **DeepSeek** (qua AI SDK): là thành phần AI của sản phẩm (mục trên); cũng dùng khi chấm bộ mẫu.
