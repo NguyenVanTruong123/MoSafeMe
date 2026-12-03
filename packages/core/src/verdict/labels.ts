@@ -274,6 +274,21 @@ export function mentionsWarningTalk(text: string): boolean {
   return WARNING_TALK.test(plain);
 }
 
+/**
+ * AI hay trích kịch bản bằng cách ghép nhiều câu ("…", nối hai tin nhắn). Nếu cả câu trích không khớp
+ * nguyên văn mà mọi mảnh đều có thật trong bài, lấy mảnh dài nhất làm câu trích. Câu hiện cho người
+ * dùng vẫn luôn là nguyên văn.
+ */
+export function verbatimPart(source: string, quote: string): string {
+  if (quote.length === 0 || quoteAppearsIn(source, quote)) return quote;
+  const parts = quote
+    .split(/\s*(?:\.\.\.|…|\n)\s*|(?<=[.!?])\s+/)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 1);
+  if (parts.length < 2 || !parts.every((p) => quoteAppearsIn(source, p))) return quote;
+  return parts.reduce((a, b) => (b.split(/\s+/).length > a.split(/\s+/).length ? b : a));
+}
+
 function squashBrand(s: string | null | undefined): string {
   return (s ?? "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
@@ -354,7 +369,7 @@ export function verifyLabels(
   let scenario: VerifiedLabels["scenario"] = null;
   const entry = knowledge.find((e) => e.id === (raw.kich_ban ?? "").trim());
   if (entry) {
-    const quote = (raw.trich_kb ?? "").trim();
+    const quote = verbatimPart(source, (raw.trich_kb ?? "").trim());
     const keys = SCENARIO_KEY_FACTS[entry.id] ?? [];
     const hasKeyFact = keys.length === 0 || keys.some((k) => factMap.has(k));
     if (!ok(quote) || quote.split(/\s+/).length < MIN_SCENARIO_WORDS) dropped++;

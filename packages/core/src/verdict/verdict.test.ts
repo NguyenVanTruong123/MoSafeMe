@@ -5,7 +5,7 @@ import type { Evidence } from "../schema";
 import { composeResult } from "./compose";
 import { findAccounts, findEmails, findPhones } from "./contacts";
 import { collectFacts, type FactLookups, type GoogleLookup } from "./facts";
-import { AiLabelsSchema, SCENARIO_KEY_FACTS, buildLabelPrompt, mentionsOtherApp, mentionsRemoteWork, mentionsWarningTalk, verifyLabels, type AiLabels } from "./labels";
+import { AiLabelsSchema, SCENARIO_KEY_FACTS, buildLabelPrompt, mentionsOtherApp, mentionsRemoteWork, mentionsWarningTalk, verbatimPart, verifyLabels, type AiLabels } from "./labels";
 import { DEMO_WARNED_PHONES } from "./phone-list";
 import { KNOWLEDGE_ENTRIES as KNOWLEDGE } from "../knowledge-data";
 import { applyRules, isSwappedBrand } from "./rules";
@@ -489,5 +489,19 @@ describe("nhận ra bài cảnh báo bằng code khi AI không gắn nhãn", () 
     const text = "[CẢNH BÁO] Tài khoản của quý khách bị khoá. Gọi ngay 0123456781 để mở khoá.";
     const { outcome } = await run(text, { su_kien: [{ ma: "HD5", trich: "Gọi ngay" }] });
     expect(outcome.level).toBe("danger");
+  });
+});
+
+describe("câu trích kịch bản ghép nhiều mảnh", () => {
+  const source = "Người kia: Chị ơi em shipper gửi hàng ở bảo vệ rồi nha.\nNgười kia: Chị ck giúp em 285k vào STK 123 nhé.";
+  it("mọi mảnh có thật: lấy mảnh dài nhất, vẫn là nguyên văn", () => {
+    expect(verbatimPart(source, "Chị ơi em shipper gửi hàng ở bảo vệ rồi nha. Chị ck giúp em 285k vào STK 123 nhé.")).toBe(
+      "Chị ơi em shipper gửi hàng ở bảo vệ rồi nha.",
+    );
+    expect(verbatimPart(source, "em shipper ... Chị ck giúp em 285k")).toBe("Chị ck giúp em 285k");
+  });
+  it("có mảnh bịa thì giữ nguyên để bị loại", () => {
+    const fake = "Chị ơi em shipper gửi hàng ở bảo vệ rồi nha. Chị đóng phí 50k nhé.";
+    expect(verbatimPart(source, fake)).toBe(fake);
   });
 });
