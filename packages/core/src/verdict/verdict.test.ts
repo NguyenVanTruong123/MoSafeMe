@@ -478,3 +478,16 @@ describe("bài cảnh báo nêu số, tài khoản của kẻ gian", () => {
     expect(outcome.level).toBe("danger");
   });
 });
+
+describe("nhận ra bài cảnh báo bằng code khi AI không gắn nhãn", () => {
+  it("AI không thấy lời đòi hỏi nào, bài có lời cảnh báo: không kết luận Nguy hiểm vì số kẻ gian", async () => {
+    const text = "CẢNH BÁO LỪA ĐẢO: kẻ gian hay gọi từ số 0123456781 rồi bảo chuyển vào tài khoản 000011112222 Vietcombank. Mọi người cẩn thận.";
+    const { outcome } = await run(text, { su_kien: [] });
+    expect(codes(outcome)).toEqual([]);
+  });
+  it("tin lừa có chữ cảnh báo nhưng có lời đòi hỏi vẫn Nguy hiểm", async () => {
+    const text = "[CẢNH BÁO] Tài khoản của quý khách bị khoá. Gọi ngay 0123456781 để mở khoá.";
+    const { outcome } = await run(text, { su_kien: [{ ma: "HD5", trich: "Gọi ngay" }] });
+    expect(outcome.level).toBe("danger");
+  });
+});

@@ -3,7 +3,7 @@ import { GOOGLE_ADVISORY_NAME, GOOGLE_ADVISORY_URL } from "../safe-browsing";
 import { toSkeleton } from "../url/confusables";
 import { BANK_NAMES } from "../vietqr";
 import type { AccountFact, AddressFact, EmailFact, Facts, LinkFact, PhoneFact } from "./facts";
-import { CONTENT_FACTS, type ContentFactCode, type VerifiedLabels } from "./labels";
+import { CONTENT_FACTS, mentionsWarningTalk, type ContentFactCode, type VerifiedLabels } from "./labels";
 import type { Basis, CheckGroup, CheckItem, CheckStep, RuleHit } from "./schema";
 
 /**
@@ -54,7 +54,7 @@ type Speaker = {
   quote?: string | undefined;
 };
 
-function readSpeaker(labels: VerifiedLabels | null): Speaker {
+function readSpeaker(labels: VerifiedLabels | null, text: string): Speaker {
   if (!labels) return { trusted: false, government: false, warning: false };
   const nc1 = labels.facts.get("NC1");
   const s = labels.speaker;
@@ -63,7 +63,9 @@ function readSpeaker(labels: VerifiedLabels | null): Speaker {
     (nc1?.orgKind !== undefined && nc1.orgKind !== "khac") ||
     (orgSpeaks && ["ngan_hang", "vi_dien_tu", "co_quan_nha_nuoc"].includes(s.orgType));
   const government = nc1?.orgKind === "co_quan" || (orgSpeaks && s.orgType === "co_quan_nha_nuoc");
-  const warning = labels.facts.has("NC3") || s?.role === "ke_lai";
+  // Bài cảnh báo: AI gắn nhãn, hoặc AI không thấy lời đòi hỏi, doạ dẫm, dụ dỗ nào mà bài có lời cảnh báo.
+  const noAsk = ![...labels.facts.keys()].some((c) => /^(TI|BM|HD|AL|DU)/.test(c));
+  const warning = labels.facts.has("NC3") || s?.role === "ke_lai" || (noAsk && mentionsWarningTalk(text));
   return { trusted, government, warning, quote: nc1?.quote ?? s?.quote };
 }
 
@@ -614,7 +616,7 @@ export type RulesOutcome = {
 
 /** Áp toàn bộ luật. Mức chung = mức cao nhất của mọi luật khớp. */
 export function applyRules(facts: Facts, labels: VerifiedLabels | null, demoPhones: boolean): RulesOutcome {
-  const speaker = readSpeaker(labels);
+  const speaker = readSpeaker(labels, facts.redactedText);
   const speakerBrand = labels?.speaker?.brand ?? "";
   const droppedLabel =
     labels && labels.dropped > 0
