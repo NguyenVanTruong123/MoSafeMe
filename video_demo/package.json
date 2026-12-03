@@ -1,0 +1,10 @@
+{
+  "name": "mosafeme-video-demo",
+  "private": true,
+  "type": "module",
+  "description": "Script quay video demo MoSafeMe (không thuộc workspaces)",
+  "devDependencies": {
+    "marked": "^18.4.0",
+    "playwright": "^1.65.2"
+  }
+}

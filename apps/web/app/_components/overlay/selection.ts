@@ -18,6 +18,12 @@ export type SelectionInfo = {
 /** Phần tử thuộc giao diện của MoSafeMe: không bắt bôi đen bên trong. */
 export const SCAMLENS_UI_ATTR = "data-scamlens-ui";
 
+/**
+ * Gắn trên thẻ <html> của trang demo MoSafeMe. Trang đã có sẵn MoSafeMe, nên tiện ích thấy thuộc tính này
+ * thì không chạy, tránh hai khung chụp hay hai nút khiên chồng nhau.
+ */
+export const MOSAFEME_PAGE_ATTR = "data-mosafeme-page";
+
 function isIgnoredNode(node: Node | null): boolean {
   const el = node instanceof Element ? node : node?.parentElement;
   if (!el) return true;

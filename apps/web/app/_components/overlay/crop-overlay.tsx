@@ -120,14 +120,19 @@ export function CropOverlay({ frame, onCrop, onCancel, confirmLabel }: Props) {
     const bounds = imageBounds();
     if (!image || !bounds || !box) return;
     const scale = image.naturalWidth / bounds.width;
-    onCrop(
-      await cropImage(image, {
-        x: (box.left - bounds.left) * scale,
-        y: (box.top - bounds.top) * scale,
-        width: box.width * scale,
-        height: box.height * scale,
-      }),
-    );
+    try {
+      onCrop(
+        await cropImage(image, {
+          x: (box.left - bounds.left) * scale,
+          y: (box.top - bounds.top) * scale,
+          width: box.width * scale,
+          height: box.height * scale,
+        }),
+      );
+    } catch {
+      // Không cắt được ảnh thì đóng khung chụp, không để màn hình tối kẹt lại.
+      onCancel();
+    }
   };
 
   return (

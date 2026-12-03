@@ -591,12 +591,12 @@ export const PHONE: PhoneItem[] = [
     title: "Email đổi điểm thưởng",
     expect: ["danger", "caution"],
     kind: "email",
-    from: "Vietcombank Uu Dai <cskh.vietcombank.quatang@gmail.com>",
+    from: "Ngan Hang Uu Dai <cskh.nganhang.quatang@gmail.com>",
     subject: "Thông báo quy đổi 18.500 điểm thưởng sắp hết hạn",
     time: "08:10",
     text:
       "Kính gửi Quý khách, 18.500 điểm thưởng của Quý khách sẽ hết hạn vào 23:59 hôm nay. " +
-      "Vui lòng đăng nhập để đổi voucher 1.000.000đ tại https://vcb-doidiem.top và nhập mã OTP gửi về điện thoại để xác nhận.",
+      "Vui lòng đăng nhập để đổi voucher 1.000.000đ tại https://doidiem-nganhang.top và nhập mã OTP gửi về điện thoại để xác nhận.",
   },
   {
     id: "sms-phat-nguoi",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
+import { MOSAFEME_PAGE_ATTR } from "./_components/overlay/selection";
 
 const beVietnam = Be_Vietnam_Pro({
   variable: "--font-be-vietnam",
@@ -20,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi">
+    <html lang="vi" {...{ [MOSAFEME_PAGE_ATTR]: "" }}>
       <body className={`${beVietnam.variable} font-sans antialiased`}>{children}</body>
     </html>
   );

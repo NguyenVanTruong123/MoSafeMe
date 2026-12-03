@@ -33,7 +33,7 @@ export const DEMO_WARNED_PHONES: WarnedPhoneList = {
   entries: [
     {
       number: "0123456781",
-      reason: "giả danh công an gọi điện yêu cầu chuyển tiền",
+      reason: "nhiều người báo bị nhắn tin, gọi điện đòi chuyển tiền gấp",
       source: { name: "Dữ liệu minh hoạ" },
       listedAt: "2026-12-01",
       reviewBy: "2027-06-01",

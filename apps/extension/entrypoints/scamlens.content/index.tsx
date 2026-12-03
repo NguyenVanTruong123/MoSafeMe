@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { createShadowRootUi } from "wxt/utils/content-script-ui/shadow-root";
 import { defineContentScript } from "wxt/utils/define-content-script";
 import { ScamLensOverlay } from "@/app/_components/overlay/scamlens-overlay";
-import { SCAMLENS_UI_ATTR } from "@/app/_components/overlay/selection";
+import { MOSAFEME_PAGE_ATTR, SCAMLENS_UI_ATTR } from "@/app/_components/overlay/selection";
 // Nhúng CSS vào mã: tải file riêng bị một số trang (ví dụ YouTube) chặn.
 import styles from "./style.css?inline";
 
@@ -21,6 +21,8 @@ export default defineContentScript({
   matches: ["<all_urls>"],
   cssInjectionMode: "manual",
   async main(context) {
+    // Trang demo MoSafeMe đã có sẵn MoSafeMe: chạy thêm tiện ích thì hai khung chụp chồng nhau.
+    if (document.documentElement.hasAttribute(MOSAFEME_PAGE_ATTR)) return;
     const ui = await createShadowRootUi(context, {
       name: "scamlens-ui",
       css: styles,

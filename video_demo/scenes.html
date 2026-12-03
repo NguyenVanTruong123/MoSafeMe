@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>MoSafeMe – cảnh dựng cho video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* Khung 1920x1080. Mọi chuyển động là CSS animation, script quay tua từng khung hình nên mượt tuyệt đối. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0614; }
+  body { font-family: "Be Vietnam Pro", system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  .scene { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .scene.on { display: block; }
+  .anim { animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+
+  /* Nền chung: lưới mờ, quầng sáng hồng tím trôi chậm. */
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(1200px 700px at 20% 20%, rgba(165,0,100,.35), transparent 60%),
+      radial-gradient(900px 600px at 85% 80%, rgba(88,28,180,.35), transparent 60%), #0b0614; }
+  .grid { position: absolute; inset: -200px; background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 64px 64px; animation: drift 40s linear both; }
+  @keyframes drift { from { transform: translate(0,0); } to { transform: translate(-128px,-64px); } }
+  .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; filter: blur(80px); opacity: .5;
+      background: radial-gradient(circle, #ff4fae55, transparent 65%); animation: float 30s ease-in-out both; }
+  @keyframes float { 0% { transform: translate(-200px, 100px); } 50% { transform: translate(900px, -150px); } 100% { transform: translate(1300px, 300px); } }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes fadeOut { to { opacity: 0; transform: translateY(-30px); filter: blur(6px); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes sceneOut { to { opacity: 0; } }
+
+  /* ---------- Cảnh 1: tin nhắn lừa đảo trôi tới ---------- */
+  .bubbles { position: absolute; inset: 0; }
+  .bubble { position: absolute; max-width: 560px; padding: 22px 28px; border-radius: 26px 26px 26px 8px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px);
+      font-size: 27px; line-height: 1.45; color: #f3e8f0; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .bubble small { display: block; font-size: 19px; color: #c9a9bd; margin-bottom: 6px; font-weight: 600; }
+  .bubble .flag { position: absolute; top: -16px; right: -16px; background: #e11d48; color: #fff; font-weight: 800;
+      font-size: 18px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 8px 30px #e11d4888; }
+  .bubble mark { background: transparent; color: inherit; background-image: linear-gradient(#e11d4866, #e11d4866);
+      background-repeat: no-repeat; background-size: 0% 100%; border-radius: 4px; }
+  @keyframes sweep { to { background-size: 100% 100%; } }
+  @keyframes bubbleIn { from { opacity: 0; transform: translateY(80px) scale(.92); } to { opacity: 1; transform: none; } }
+  @keyframes dim { to { opacity: .16; filter: blur(3px); } }
+  .headline { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
+  .headline p { font-size: 86px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+  .headline p.soft { font-size: 46px; font-weight: 500; color: #e8cfe0; margin-top: 26px; letter-spacing: 0; }
+  .accent { background: linear-gradient(90deg, #ff4fae, #c084fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- Cảnh 2: thương hiệu ---------- */
+  .brand { position: absolute; left: 0; right: 0; top: 110px; display: flex; flex-direction: column; align-items: center; }
+  .logo { width: 260px; height: 260px; overflow: visible; filter: drop-shadow(0 30px 60px #a5006488); }
+  .logo .shield { stroke-dasharray: 220; stroke-dashoffset: 220; fill-opacity: 0; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fillIn { to { fill-opacity: 1; } }
+  .logo .lens { transform-origin: 32px 32px; }
+  @keyframes scan { 0% { opacity: 0; transform: translate(-14px, 6px) rotate(-20deg); } 30% { opacity: 1; }
+      60% { transform: translate(8px, -4px) rotate(8deg); } 100% { opacity: 1; transform: none; } }
+  .title { font-size: 150px; font-weight: 800; letter-spacing: -4px; margin-top: 30px; }
+  .title span { display: inline-block; }
+  .tagline { font-size: 44px; color: #ecd5e5; font-weight: 500; margin-top: 6px; }
+  .mock { position: absolute; left: 350px; top: 850px; width: 1220px; }
+  .mock .line { font-size: 34px; color: #f5e9f1; padding: 26px 34px; border-radius: 20px; background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12); position: relative; }
+  .mock .line mark { background: transparent; color: inherit; background-image: linear-gradient(#3b82f699, #3b82f699);
+      background-repeat: no-repeat; background-size: 0% 100%; }
+  .mock .dot { position: absolute; right: -26px; top: 50%; width: 58px; height: 58px; margin-top: -29px; border-radius: 50%;
+      background: #a50064; box-shadow: 0 0 0 8px #a5006444, 0 12px 30px #a5006499; display: grid; place-items: center; }
+  .mock .chip { position: absolute; right: 0; top: -92px; background: #fff; color: #111; border-radius: 18px; padding: 14px 22px;
+      font-size: 27px; font-weight: 700; box-shadow: 0 25px 60px rgba(0,0,0,.45); display: flex; gap: 12px; align-items: center; }
+  .chip .pill { background: #e11d48; color: #fff; border-radius: 999px; padding: 4px 14px; font-size: 22px; }
+  .chip .ev { color: #15803d; background: #dcfce7; border-radius: 10px; padding: 3px 10px; font-size: 20px; }
+
+  /* ---------- Cảnh 9: cách hoạt động ---------- */
+  .h2 { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font-size: 64px; font-weight: 800; letter-spacing: -1px; }
+  .pipe { position: absolute; left: 110px; right: 110px; top: 330px; display: flex; align-items: stretch; gap: 0; }
+  .node { flex: 1; padding: 30px 26px; border-radius: 26px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+  .node .ic { font-size: 50px; }
+  .node h3 { font-size: 31px; margin: 12px 0 10px; font-weight: 700; }
+  .node p { font-size: 22px; line-height: 1.45; color: #e3cfdc; }
+  .node.hot { background: linear-gradient(160deg, #a50064cc, #5b1aa8cc); border-color: #ff8fcf88; }
+  .arrow { width: 70px; display: grid; place-items: center; font-size: 44px; color: #ff8fcf; }
+  .levels { position: absolute; left: 110px; right: 110px; top: 720px; display: flex; gap: 26px; }
+  .lv { flex: 1; border-radius: 22px; padding: 24px 28px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .lv b { font-size: 28px; display: block; margin-bottom: 6px; }
+  .lv span { font-size: 22px; color: #e3cfdc; line-height: 1.4; }
+  .tag { display: inline-block; font-size: 19px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-right: 8px; vertical-align: middle; }
+  .stats { position: absolute; left: 110px; right: 110px; top: 330px; display: flex; gap: 34px; }
+  .stat { flex: 1 1 0; min-width: 0; text-align: center; padding: 50px 30px; border-radius: 30px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+  .stat .num { font-size: 150px; font-weight: 800; letter-spacing: -4px; line-height: 1; }
+  .stat .lbl { font-size: 30px; font-weight: 600; margin-top: 18px; }
+  .stat .sub { font-size: 22px; color: #d9c2d1; margin-top: 10px; line-height: 1.4; }
+  .note { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-size: 24px; color: #cbb3c3; }
+
+  /* ---------- Kết ---------- */
+  .outro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .outro .slogan { font-size: 60px; font-weight: 700; margin-top: 34px; }
+  .outro .url { font-size: 32px; color: #f0c9e1; margin-top: 30px; font-weight: 500; }
+  .outro .contest { font-size: 24px; color: #b99bb0; margin-top: 70px; letter-spacing: 6px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- Logo dùng chung (giống ShieldIcon của ứng dụng). -->
+<template id="logo">
+  <svg viewBox="0 0 64 64" class="logo">
+    <path class="shield anim" d="M32 3c8 6.2 17 8.8 25 9.4V30c0 15.5-10 26-25 31.5C17 56 7 45.5 7 30V12.4C15 11.8 24 9.2 32 3z"
+      fill="#a50064" stroke="#ff4fae" stroke-width="2" />
+    <g class="lens anim" fill="none" stroke="#fff" stroke-linecap="round">
+      <circle cx="29" cy="28" r="11" stroke-width="6" />
+      <path d="M37.5 36.5l9 9" stroke-width="7" />
+    </g>
+  </svg>
+</template>
+
+<!-- Cảnh 1 (khoảng 20 giây) -->
+<section class="scene" id="intro">
+  <div class="bg"></div><div class="grid"></div><div class="glow anim"></div>
+  <div class="bubbles anim" style="animation: dim 1.2s 10.5s both">
+    <div class="bubble anim" style="left:120px; top:110px; animation: bubbleIn 1s .4s both">
+      <small>Cô giáo chủ nhiệm</small>Con chị bị ngã ở trường, đang <mark class="anim" style="animation: sweep .7s 6.2s both">cấp cứu, chị chuyển gấp 6 triệu</mark> để làm thủ tục.
+      <span class="flag anim" style="animation: pop .5s 6.6s both">Lừa đảo</span>
+    </div>
+    <div class="bubble anim" style="right:140px; top:150px; animation: bubbleIn 1s 1.5s both">
+      <small>SMS · NganHang</small>Tài khoản của quý khách bị tạm khoá. <mark class="anim" style="animation: sweep .7s 7s both">Xác thực tại xacthuc-taikhoan.top</mark> trong 24 giờ.
+      <span class="flag anim" style="animation: pop .5s 7.4s both">Link giả</span>
+    </div>
+    <div class="bubble anim" style="left:300px; top:470px; animation: bubbleIn 1s 2.6s both">
+      <small>Cán bộ điều tra</small>Anh có liên quan đường dây rửa tiền. <mark class="anim" style="animation: sweep .7s 7.8s both">Không được nói với ai</mark>, làm theo hướng dẫn.
+      <span class="flag anim" style="animation: pop .5s 8.2s both">Mạo danh</span>
+    </div>
+    <div class="bubble anim" style="right:220px; top:520px; animation: bubbleIn 1s 3.6s both">
+      <small>Chợ mua bán</small>Xe thanh lý kho hải quan, <mark class="anim" style="animation: sweep .7s 8.6s both">cọc trước 2 triệu qua mã QR</mark>, chỉ còn 3 suất.
+      <span class="flag anim" style="animation: pop .5s 9s both">QR lạ</span>
+    </div>
+    <div class="bubble anim" style="left:760px; top:800px; animation: bubbleIn 1s 4.6s both">
+      <small>Tuyển cộng tác viên</small>Việc nhẹ lương cao, <mark class="anim" style="animation: sweep .7s 9.4s both">nạp 500k để nhận nhiệm vụ</mark> đầu tiên.
+      <span class="flag anim" style="animation: pop .5s 9.8s both">Việc ảo</span>
+    </div>
+  </div>
+  <div class="headline">
+    <p class="anim" style="animation: fadeUp 1s 11.2s both">Mỗi ngày, hàng trăm tin nhắn.</p>
+    <p class="anim" style="animation: fadeUp 1s 12.6s both"><span class="accent">Kẻ gian</span> lẫn trong số đó.</p>
+    <p class="soft anim" style="animation: fadeUp 1s 14.2s both">Và thường, khi nhận ra thì tiền đã chuyển đi.</p>
+  </div>
+  <div class="anim" style="position:absolute; inset:0; background:#0b0614; animation: fadeIn .8s 19.2s both"></div>
+</section>
+
+<!-- Cảnh 2 (khoảng 16 giây) -->
+<section class="scene" id="brand">
+  <div class="bg"></div><div class="grid"></div><div class="glow anim"></div>
+  <div class="anim" style="position:absolute; inset:0; background:#0b0614; animation: sceneOut .8s both"></div>
+  <div class="brand">
+    <div class="logo-slot"></div>
+    <div class="title"><span class="anim" style="animation: fadeUp .9s 1.9s both">Mo</span><span class="anim accent" style="animation: fadeUp .9s 2.1s both">Safe</span><span class="anim" style="animation: fadeUp .9s 2.3s both">Me</span></div>
+    <div class="tagline anim" style="animation: fadeUp 1s 3s both">Trợ lý nhận biết lừa đảo, ngay trên trang bạn đang đọc</div>
+  </div>
+  <div class="mock anim" style="animation: fadeUp 1s 5s both">
+    <div class="line"><mark class="anim" style="animation: sweep 1.2s 6.4s both">Chị chuyển gấp giúp em vào số 0123456781 để kịp làm thủ tục ạ.</mark>
+      <span class="dot anim" style="animation: pop .5s 7.8s both"><svg viewBox="0 0 64 64" width="34" height="34"><g fill="none" stroke="#fff" stroke-linecap="round"><circle cx="29" cy="28" r="11" stroke-width="6"/><path d="M37.5 36.5l9 9" stroke-width="7"/></g></svg></span>
+      <span class="chip anim" style="animation: pop .6s 9s both"><span class="pill">Nguy hiểm</span> Số này có trong danh sách cảnh báo <span class="ev">Đã kiểm chứng</span></span>
+    </div>
+  </div>
+  <div class="anim" style="position:absolute; inset:0; background:#0b0614; animation: fadeIn .8s 15.2s both"></div>
+</section>
+
+<!-- Cảnh 9a: cách hoạt động (khoảng 16 giây) -->
+<section class="scene" id="how">
+  <div class="bg"></div><div class="grid"></div>
+  <div class="anim" style="position:absolute; inset:0; background:#0b0614; animation: sceneOut .8s both"></div>
+  <div class="h2 anim" style="animation: fadeUp .9s .5s both">Bên trong MoSafeMe</div>
+  <div class="pipe">
+    <div class="node anim" style="animation: fadeUp .8s 1.4s both"><div class="ic">📝</div><h3>Nội dung</h3><p>Tin nhắn, bài đăng, email, ảnh chụp, mã QR.</p></div>
+    <div class="arrow anim" style="animation: fadeIn .5s 2.2s both">→</div>
+    <div class="node anim" style="animation: fadeUp .8s 2.4s both"><div class="ic">🙈</div><h3>Che thông tin</h3><p>Số thẻ, OTP, CCCD, số điện thoại, tài khoản được che trước khi gửi AI.</p></div>
+    <div class="arrow anim" style="animation: fadeIn .5s 3.2s both">→</div>
+    <div class="node hot anim" style="animation: fadeUp .8s 3.4s both"><div class="ic">📏</div><h3>Code đo đạc</h3><p>Danh sách cảnh báo, tên miền, địa chỉ thật của link, mã QR.</p></div>
+    <div class="arrow anim" style="animation: fadeIn .5s 4.2s both">→</div>
+    <div class="node anim" style="animation: fadeUp .8s 4.4s both"><div class="ic">🤖</div><h3>AI gắn nhãn</h3><p>Kèm trích dẫn; code kiểm tra trích dẫn khớp nguyên văn.</p></div>
+    <div class="arrow anim" style="animation: fadeIn .5s 5.2s both">→</div>
+    <div class="node hot anim" style="animation: fadeUp .8s 5.4s both"><div class="ic">⚖️</div><h3>Luật quyết định</h3><p>Ra mức rủi ro, kèm bằng chứng cho từng kết luận.</p></div>
+  </div>
+  <div class="levels">
+    <div class="lv anim" style="animation: fadeUp .8s 7s both"><b><span class="tag" style="background:#e11d48">Nguy hiểm</span></b><span>Chỉ khi có bằng chứng đo được hoặc có nguồn.</span></div>
+    <div class="lv anim" style="animation: fadeUp .8s 7.6s both"><b><span class="tag" style="background:#d97706">Đáng ngờ</span></b><span>Có dấu hiệu lừa đảo, nên hỏi lại người quen.</span></div>
+    <div class="lv anim" style="animation: fadeUp .8s 8.2s both"><b><span class="tag" style="background:#475569">Chưa thấy dấu hiệu</span></b><span>Không bao giờ nói "an toàn".</span></div>
+  </div>
+  <div class="anim" style="position:absolute; inset:0; background:#0b0614; animation: fadeIn .8s 15.2s both"></div>
+</section>
+
+<!-- Cảnh 9b: số liệu đánh giá (khoảng 12 giây) -->
+<section class="scene" id="stats">
+  <div class="bg"></div><div class="grid"></div>
+  <div class="anim" style="position:absolute; inset:0; background:#0b0614; animation: sceneOut .8s both"></div>
+  <div class="h2 anim" style="animation: fadeUp .9s .5s both">Đánh giá trên dữ liệu thử</div>
+  <div class="stats">
+    <div class="stat anim" style="animation: fadeUp .9s 1.4s both"><div class="num accent" data-count="93" data-suffix="%">93%</div><div class="lbl">đúng ngay lần đầu</div><div class="sub">Bộ thử độc lập 45 mẫu,<br>viết riêng, chưa từng dùng để chỉnh luật</div></div>
+    <div class="stat anim" style="animation: fadeUp .9s 2.2s both"><div class="num accent" data-count="206" data-suffix="/207" style="font-size:104px; line-height:150px; letter-spacing:-3px">206/207</div><div class="lbl">mẫu đúng sau khi chỉnh luật</div><div class="sub">Gồm mẫu lừa đảo, bài thật<br>và bài cảnh báo dễ nhầm</div></div>
+    <div class="stat anim" style="animation: fadeUp .9s 3s both"><div class="num accent" data-count="0" data-suffix="">0</div><div class="lbl">bài thật bị đánh đỏ</div><div class="sub">Trong lần chấm gần nhất</div></div>
+  </div>
+  <div class="anim" style="position:absolute; inset:0; background:#0b0614; animation: fadeIn .8s 11.2s both"></div>
+</section>
+
+<!-- Kết (khoảng 9 giây) -->
+<section class="scene" id="outro">
+  <div class="bg"></div><div class="grid"></div><div class="glow anim"></div>
+  <div class="anim" style="position:absolute; inset:0; background:#0b0614; animation: sceneOut .8s both"></div>
+  <div class="outro">
+    <div class="logo-slot small"></div>
+    <div class="title" style="font-size:120px; margin-top:10px"><span class="anim" style="animation: fadeUp .9s 1.6s both">Mo</span><span class="anim accent" style="animation: fadeUp .9s 1.8s both">Safe</span><span class="anim" style="animation: fadeUp .9s 2s both">Me</span></div>
+    <div class="slogan anim" style="animation: fadeUp 1s 2.8s both">Đọc giúp bạn, <span class="accent">trước khi bạn chuyển tiền.</span></div>
+    <div class="url anim" style="animation: fadeUp 1s 3.8s both">scamlens-seven-gamma.vercel.app · Tiện ích Chrome và Edge</div>
+    <div class="contest anim" style="animation: fadeIn 1s 4.8s both">MoMo Tech Contest 2026</div>
+  </div>
+</section>
+
+<script>
+  // Chọn cảnh theo #ten-canh; chèn logo có hiệu ứng vẽ khiên.
+  const id = location.hash.slice(1) || "intro";
+  const scene = document.getElementById(id);
+  scene.classList.add("on");
+  for (const slot of scene.querySelectorAll(".logo-slot")) {
+    const svg = document.getElementById("logo").content.firstElementChild.cloneNode(true);
+    const base = id === "outro" ? 0.4 : 0.5;
+    if (slot.classList.contains("small")) svg.style.cssText = "width:200px;height:200px";
+    svg.querySelector(".shield").style.animation = `draw 1.2s ${base}s both, fillIn .6s ${base + 0.9}s both`;
+    svg.querySelector(".lens").style.animation = `scan 1.4s ${base + 1.2}s both`;
+    slot.append(svg);
+  }
+  // Số chạy từ 0 lên (tua được theo thời gian, không dùng setInterval).
+  window.__seek = (t) => {
+    for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; }
+    for (const el of scene.querySelectorAll("[data-count]")) {
+      const end = Number(el.dataset.count), start = 1.6, dur = 1.6;
+      const k = Math.min(1, Math.max(0, (t - start) / dur)), eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * eased) + el.dataset.suffix;
+    }
+  };
+  window.__ready = document.fonts.ready;
+</script>
+</body>
+</html>

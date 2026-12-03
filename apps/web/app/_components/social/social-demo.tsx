@@ -8,6 +8,9 @@ import { MarketView, VideoView } from "./market-video";
 import { MessagesView, PhoneView } from "./messages-phone";
 import { Avatar } from "./parts";
 
+/** Gói tiện ích bản gọi máy chủ này, đặt trong apps/web/public. */
+const EXTENSION_ZIP = "/MoSafeMe-extension.zip";
+
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "feed", label: "Bảng tin", icon: "🏠" },
   { id: "groups", label: "Nhóm", icon: "👥" },
@@ -123,7 +126,10 @@ function DemoNotice() {
     <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-[13px] text-amber-900">
       <ShieldIcon className="mr-1 inline size-4 align-[-3px]" />
       Đây là <b>mạng xã hội giả lập</b>, mọi tên, số điện thoại, số tài khoản là <b>dữ liệu minh hoạ</b>. Bôi đen chữ bất kỳ rồi
-      bấm <b>biểu tượng khiên</b> ở cuối đoạn, hoặc bấm nút <b>Kiểm tra</b> trên từng bài.
+      bấm <b>biểu tượng khiên</b> ở cuối đoạn, hoặc bấm nút <b>Kiểm tra</b> trên từng bài.{" "}
+      <a href={EXTENSION_ZIP} download className="font-semibold whitespace-nowrap text-[#a50064] underline">
+        Tải tiện ích Chrome/Edge
+      </a>
     </div>
   );
 }
@@ -238,6 +244,53 @@ function RightRail() {
           </div>
         ))}
       </section>
+      <HowToCard />
     </aside>
+  );
+}
+
+const HOW_TO_STEPS = [
+  <>Bôi đen chữ bất kỳ rồi bấm <b>biểu tượng khiên</b> hiện ở cuối đoạn.</>,
+  <>Bấm <b>Kiểm tra</b> trên bài đăng, bình luận hoặc cuộc trò chuyện.</>,
+  <>Ảnh và mã QR: bấm <b>Kiểm tra ảnh</b>, dán ảnh vào ô đầu trang, hoặc <b>Alt + A</b> để chụp vùng.</>,
+  <>Bấm vào kết quả để xem bằng chứng: số đã bị cảnh báo, link, kịch bản lừa đảo đã biết.</>,
+];
+
+/** Thẻ hướng dẫn dính ở cột phải khi cuộn. Chỉ nói cách dùng, không liệt kê tình huống. */
+function HowToCard() {
+  const [open, setOpen] = useState(true);
+  return (
+    <section className="sticky top-32 rounded-xl bg-white p-3 shadow-sm text-[13px]" aria-label="Cách dùng MoSafeMe">
+      <div className="flex items-center gap-2">
+        <ShieldIcon className="size-5" />
+        <p className="flex-1 text-sm font-semibold text-slate-700">Cách dùng MoSafeMe</p>
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="rounded px-1.5 text-xs text-slate-500 hover:bg-slate-100">
+          {open ? "Ẩn" : "Hiện"}
+        </button>
+      </div>
+      {open && (
+        <>
+          <ol className="mt-2 flex flex-col gap-1.5">
+            {HOW_TO_STEPS.map((step, i) => (
+              <li key={i} className="flex gap-2 leading-snug text-slate-700">
+                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[11px] font-semibold text-indigo-700">{i + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-2.5 flex flex-col gap-1 border-t border-slate-100 pt-2 text-xs">
+            <p>
+              🔴 <b>Nguy hiểm</b>: có bằng chứng đo được hoặc có nguồn.
+            </p>
+            <p>
+              🟡 <b>Đáng ngờ</b>: có dấu hiệu, nên hỏi lại người quen.
+            </p>
+            <p>
+              ⚪ <b>Chưa thấy dấu hiệu</b>: không có nghĩa là an toàn.
+            </p>
+          </div>
+        </>
+      )}
+    </section>
   );
 }

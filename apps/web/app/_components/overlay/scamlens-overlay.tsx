@@ -231,15 +231,15 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
     else close();
     setSelection(null);
     try {
+      // Cờ `capturing` giữ nguyên tới khi khung chụp đóng, để bấm lại Alt + A không chụp đè lên chính khung chụp.
       setFrame(await captureScreenFrame());
     } catch (err) {
+      capturing.current = false;
       setWindowHidden(false);
       // Người dùng bấm "Huỷ" ở hộp thoại xin phép thì im lặng.
       if (!(err instanceof DOMException && err.name === "NotAllowedError")) {
         report("Chưa chụp được màn hình. Hãy thử lại hoặc tải ảnh lên.");
       }
-    } finally {
-      capturing.current = false;
     }
   }, [openWindow, close]);
 
@@ -260,6 +260,7 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
   }, []);
 
   const cancelCrop = useCallback(() => {
+    capturing.current = false;
     setFrame(null);
     setWindowHidden(false);
   }, []);
@@ -292,7 +293,7 @@ export function ScamLensOverlay({ children }: { children: ReactNode }) {
       )}
 
       {win && (
-        <div key={win.id} className={windowHidden ? "hidden" : "contents"}>
+        <div key={win.id} className={windowHidden || frame ? "hidden" : "contents"}>
           <FloatingWindow anchor={win.anchor} onClose={close}>
             <ChatPresenceContext.Provider value={registerChat}>
               <WindowBody status={win.status} onRestartSession={(retry) => void restartSession(retry)} />

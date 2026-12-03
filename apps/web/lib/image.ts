@@ -48,6 +48,24 @@ export function canCaptureScreen(): boolean {
 
 /** Đợi vài khung hình để hộp thoại xin phép hoặc cửa sổ kết quả biến mất khỏi ảnh chụp. */
 const SETTLE_MS = 350;
+/** Chờ khung hình mới tối đa chừng này; trang đứng yên thì trình duyệt có thể không gửi khung mới. */
+const FRESH_FRAME_TIMEOUT_MS = 400;
+
+/**
+ * Đợi luồng chia sẻ đưa ra một khung hình mới, để ảnh chụp không phải khung cũ còn cửa sổ kết quả
+ * hay khung chụp lần trước. Trình duyệt không hỗ trợ thì bỏ qua.
+ */
+function nextVideoFrame(video: HTMLVideoElement): Promise<void> {
+  if (typeof video.requestVideoFrameCallback !== "function") return Promise.resolve();
+  return new Promise((resolve) => {
+    const timer = window.setTimeout(resolve, FRESH_FRAME_TIMEOUT_MS);
+    video.requestVideoFrameCallback(() => {
+      window.clearTimeout(timer);
+      resolve();
+    });
+  });
+}
+
 /** Chỉ cần ảnh tĩnh, nên quay ít khung hình cho nhẹ máy. */
 const FRAME_RATE = 5;
 
@@ -111,6 +129,7 @@ async function startSharing(): Promise<HTMLVideoElement> {
 export async function captureScreenFrame(): Promise<string> {
   const video = sharing?.video ?? (await startSharing());
   await new Promise((resolve) => window.setTimeout(resolve, SETTLE_MS));
+  await nextVideoFrame(video);
   const size = { x: 0, y: 0, width: video.videoWidth, height: video.videoHeight };
   return drawToCanvas(video, size, 1).toDataURL("image/png");
 }
