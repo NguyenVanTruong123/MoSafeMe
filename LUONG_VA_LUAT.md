@@ -249,7 +249,7 @@ Luật số điện thoại
 
 | Mã | Nếu | Mức |
 |---|---|---|
-| N3 | Khớp đúng cả số trong danh sách cảnh báo còn hạn | 🔴 |
+| N3 | Khớp đúng cả số trong danh sách cảnh báo còn hạn (bài cảnh báo nêu số này thì chỉ ghi lại, không tính) | 🔴 |
 | DT1 | Người gửi tự xưng cơ quan nhà nước, ngân hàng, ví **và** bảo liên hệ qua số di động (bài có lời đòi tiền, bí mật, hay bảo gọi, nhắn) | 🟡 |
 | DT2 | Người gửi tự xưng cơ quan trong nước **và** dùng số nước ngoài | 🟡 |
 | DT3 | Bảo gọi số 1900 để nhận quà, nhận tiền (có lời bảo gọi, không chỉ ghi số tổng đài) | 🟡 |
@@ -290,7 +290,7 @@ Phiếu tài khoản (số đã che) ─► Gộp ─► AI ghi: ai đang nói, 
 
 | Mã | Nếu | Mức |
 |---|---|---|
-| N4 | Khớp cả ngân hàng và số trong danh sách cảnh báo còn hạn | 🔴 |
+| N4 | Khớp cả ngân hàng và số trong danh sách cảnh báo còn hạn (bài cảnh báo nêu tài khoản này thì chỉ ghi lại, không tính) | 🔴 |
 | TK1 | Chỉ khớp số, chưa rõ ngân hàng | 🟡 |
 | TK2 | Người gửi tự xưng cơ quan nhà nước, ngân hàng, ví **và** đòi người đọc chuyển tiền **và** người nhận là cá nhân | 🟡 |
 | TK3 | Tin ghi đúng một số tài khoản và số đó khác số trong QR | 🟡 |

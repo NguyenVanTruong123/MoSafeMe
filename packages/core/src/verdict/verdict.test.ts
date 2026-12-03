@@ -461,3 +461,20 @@ describe("chỉ tin nhãn \"kể lại\" khi bài có lời cảnh báo, hỏi h
     expect(codes(outcome)).toEqual([]);
   });
 });
+
+describe("bài cảnh báo nêu số, tài khoản của kẻ gian", () => {
+  it("vẫn ghi số bị cảnh báo nhưng không kết luận Nguy hiểm", async () => {
+    const text = "CẢNH BÁO LỪA ĐẢO: kẻ gian giả nhân viên điện lực hay dùng số 0123456781 và tài khoản 000011112222 Vietcombank. Mọi người cẩn thận.";
+    const { outcome } = await run(text, {
+      su_kien: [{ ma: "NC3", trich: "CẢNH BÁO LỪA ĐẢO: kẻ gian giả nhân viên điện lực" }],
+    });
+    expect(codes(outcome)).toEqual([]);
+    const steps = outcome.groups.flatMap((g) => g.items.flatMap((i) => i.steps));
+    expect(steps.some((s) => s.result.includes("Bài đang cảnh báo về số này"))).toBe(true);
+    expect(steps.some((s) => s.result.includes("Bài đang cảnh báo về tài khoản này"))).toBe(true);
+  });
+  it("tin lừa dùng số bị cảnh báo vẫn Nguy hiểm", async () => {
+    const { outcome } = await run("Chuyển gấp vào STK 000011112222 Vietcombank để mở khoá", { su_kien: [] });
+    expect(outcome.level).toBe("danger");
+  });
+});

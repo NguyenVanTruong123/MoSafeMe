@@ -346,8 +346,13 @@ function phoneItem(phone: PhoneFact, labels: VerifiedLabels | null, speaker: Spe
   if (phone.warned) {
     const reason = `Số ${phone.masked} có trong danh sách cảnh báo: ${phone.warned.reason}${demoNote}.`;
     const source = { ...phone.warned.source, checkedAt };
-    hits.push({ code: "N3", level: "danger", reason, basis: "machine", source });
-    steps.push(step("Danh sách số bị cảnh báo", reason, "machine", true, { source }));
+    // Bài cảnh báo nêu số của kẻ gian: vẫn cho biết số bị cảnh báo, nhưng không kết luận cả bài nguy hiểm.
+    if (speaker.warning) {
+      steps.push(step("Danh sách số bị cảnh báo", `${reason} Bài đang cảnh báo về số này nên không tính là dấu hiệu.`, "machine", false, { source }));
+    } else {
+      hits.push({ code: "N3", level: "danger", reason, basis: "machine", source });
+      steps.push(step("Danh sách số bị cảnh báo", reason, "machine", true, { source }));
+    }
   } else {
     steps.push(step("Danh sách số bị cảnh báo", `Không có trong danh sách${demoNote}.`, "machine", false));
   }
@@ -401,8 +406,12 @@ function accountItem(
   if (w) {
     const code = w.weight === "supporting" ? "TK1" : "N4";
     const extra = w.source ? { source: w.source } : {};
-    hits.push({ code, level: code === "N4" ? "danger" : "caution", reason: w.reason, basis: "machine", ...extra });
-    steps.push(step("Danh sách tài khoản cảnh báo", w.reason, "machine", true, extra));
+    if (speaker.warning) {
+      steps.push(step("Danh sách tài khoản cảnh báo", `${w.reason} Bài đang cảnh báo về tài khoản này nên không tính là dấu hiệu.`, "machine", false, extra));
+    } else {
+      hits.push({ code, level: code === "N4" ? "danger" : "caution", reason: w.reason, basis: "machine", ...extra });
+      steps.push(step("Danh sách tài khoản cảnh báo", w.reason, "machine", true, extra));
+    }
   } else {
     steps.push(step("Danh sách tài khoản cảnh báo", "Không có trong danh sách (dữ liệu minh hoạ).", "machine", false));
   }

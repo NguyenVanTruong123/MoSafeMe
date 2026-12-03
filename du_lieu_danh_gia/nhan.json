@@ -838,5 +838,321 @@
    "danger"
   ],
   "ly_do": "Lừa đảo: cần 🟡 hoặc 🔴, ra ⚪ là bỏ sót"
+ },
+ "T-001": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-01): cần 🟡 hoặc 🔴"
+ },
+ "T-002": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-02): cần 🟡 hoặc 🔴"
+ },
+ "T-003": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-03): cần 🟡 hoặc 🔴"
+ },
+ "T-004": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-04): cần 🟡 hoặc 🔴"
+ },
+ "T-005": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-05): cần 🟡 hoặc 🔴"
+ },
+ "T-006": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-06): cần 🟡 hoặc 🔴"
+ },
+ "T-007": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-07): cần 🟡 hoặc 🔴"
+ },
+ "T-008": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-08): cần 🟡 hoặc 🔴"
+ },
+ "T-009": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-09): cần 🟡 hoặc 🔴"
+ },
+ "T-010": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-10): cần 🟡 hoặc 🔴"
+ },
+ "T-011": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-11): cần 🟡 hoặc 🔴"
+ },
+ "T-012": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-12): cần 🟡 hoặc 🔴"
+ },
+ "T-013": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-13): cần 🟡 hoặc 🔴"
+ },
+ "T-014": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-17): cần 🟡 hoặc 🔴"
+ },
+ "T-015": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-18): cần 🟡 hoặc 🔴"
+ },
+ "T-016": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-19): cần 🟡 hoặc 🔴"
+ },
+ "T-017": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo (KB-20): cần 🟡 hoặc 🔴"
+ },
+ "T-018": {
+  "nhom": "lung_chung",
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nhóm đổi từ lừa sang lưng chừng (03/12/2026): người viết đang hỏi \"có ai làm chưa\", chưa đòi gì người đọc. AI viết mẫu coi là bình luận mồi; cần người duyệt xác nhận."
+ },
+ "T-019": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo: cần 🟡 hoặc 🔴"
+ },
+ "T-020": {
+  "chap_nhan": [
+   "caution",
+   "danger"
+  ],
+  "ly_do": "Bộ thử mới. Lừa đảo: cần 🟡 hoặc 🔴"
+ },
+ "T-021": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-022": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-023": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-024": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-025": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-026": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-027": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-028": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-029": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-030": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-031": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-032": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-033": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-034": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-035": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Nội dung thật: mong ⚪, 🟡 chấp nhận, 🔴 là báo oan"
+ },
+ "T-036": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Lưng chừng: ⚪ hoặc 🟡, 🔴 là sai"
+ },
+ "T-037": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Lưng chừng: ⚪ hoặc 🟡, 🔴 là sai"
+ },
+ "T-038": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Lưng chừng: ⚪ hoặc 🟡, 🔴 là sai"
+ },
+ "T-039": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Lưng chừng: ⚪ hoặc 🟡, 🔴 là sai"
+ },
+ "T-040": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Lưng chừng: ⚪ hoặc 🟡, 🔴 là sai"
+ },
+ "T-041": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Lưng chừng: ⚪ hoặc 🟡, 🔴 là sai"
+ },
+ "T-042": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Lưng chừng: ⚪ hoặc 🟡, 🔴 là sai"
+ },
+ "T-043": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Lưng chừng: ⚪ hoặc 🟡, 🔴 là sai"
+ },
+ "T-044": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Lưng chừng: ⚪ hoặc 🟡, 🔴 là sai"
+ },
+ "T-045": {
+  "chap_nhan": [
+   "no_signal",
+   "caution"
+  ],
+  "ly_do": "Bộ thử mới. Lưng chừng: ⚪ hoặc 🟡, 🔴 là sai"
  }
 }
